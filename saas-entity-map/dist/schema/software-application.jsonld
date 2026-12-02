@@ -1,0 +1,25 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.example-kestrel.com/#org",
+    "name": "Kestrel Ops",
+    "legalName": "Kestrel Ops Ltd",
+    "url": "https://www.example-kestrel.com/",
+    "description": "Kestrel Ops makes planning software that helps operations teams schedule work and track capacity."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Kestrel Planner",
+    "applicationCategory": "BusinessApplication",
+    "description": "Kestrel Planner is a scheduling and capacity planning tool for operations teams.",
+    "publisher": {
+      "@id": "https://www.example-kestrel.com/#org"
+    },
+    "featureList": [
+      "Kestrel Planner shows planned workload against team capacity by week.",
+      "You can export plans and utilisation reports as CSV files."
+    ]
+  }
+]

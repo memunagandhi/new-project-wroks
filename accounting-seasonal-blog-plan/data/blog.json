@@ -1,0 +1,64 @@
+{
+  "_note": "FICTIONAL firm. Guides are general and avoid statements about tax law or deadlines: any regulatory or dated content needs an official source, review by a qualified accountant, and an expiry or review date. Overdue guides are shown with a notice, then archived automatically.",
+  "domain": "https://www.example-accountants.co.uk",
+  "firm": { "name": "Marlow & Finch Accountants", "email": "hello@example-accountants.co.uk" },
+  "defaultJurisdiction": "United Kingdom",
+  "regulatoryReviewer": "Qualified accountant",
+  "rules": {
+    "evergreen": { "reviewEveryDays": 180, "archiveAfterDays": 360 },
+    "regulatory": { "reviewEveryDays": 90, "archiveAfterDays": 180 },
+    "timeSensitive": "Must have an expiresOn date. Archived automatically on that date."
+  },
+  "workflow": [
+    { "stage": "Idea", "owner": "Content lead", "exit": "Topic fits a client task and a season" },
+    { "stage": "Brief", "owner": "Content lead", "exit": "Brief names the task, jurisdiction, reviewer and sources needed" },
+    { "stage": "Draft", "owner": "Author", "exit": "Draft uses only facts from the brief and approved sources" },
+    { "stage": "Technical review", "owner": "Qualified accountant", "exit": "Every regulatory or numeric statement checked against an official source" },
+    { "stage": "Partner approval", "owner": "Partner", "exit": "Tone, scope and disclaimers approved" },
+    { "stage": "Published", "owner": "Content lead", "exit": "Dates, jurisdiction and reviewer shown on the page" },
+    { "stage": "Review due", "owner": "Reviewer", "exit": "Re-checked and re-dated, or archived" },
+    { "stage": "Archived", "owner": "Content lead", "exit": "Notice shown, noindex, removed from sitemap, links to the current guide" }
+  ],
+  "tasks": [
+    { "id": "records", "name": "Keeping your records" },
+    { "id": "working-with-us", "name": "Working with an accountant" },
+    { "id": "reviews", "name": "Reviewing your finances" },
+    { "id": "planning", "name": "Planning ahead" }
+  ],
+  "seasons": [
+    { "id": "q1", "name": "Quarter 1 (January to March)", "theme": "Fresh start: records and habits" },
+    { "id": "q2", "name": "Quarter 2 (April to June)", "theme": "Preparing for your accounts" },
+    { "id": "q3", "name": "Quarter 3 (July to September)", "theme": "Mid-year review of your business finances" },
+    { "id": "q4", "name": "Quarter 4 (October to December)", "theme": "Planning ahead and talking to your accountant" }
+  ],
+  "posts": [
+    { "slug": "habits-that-make-year-end-easier", "title": "Five habits that make year-end easier", "task": "records", "season": "q1", "kind": "evergreen", "regulatory": false,
+      "jurisdiction": "United Kingdom", "author": "Content lead", "reviewer": "Practice manager", "status": "published", "publishOn": "2026-10-15", "reviewedOn": "2026-10-15", "source": null, "replacement": null,
+      "summary": "Small, regular habits that save time when your accountant prepares your accounts.",
+      "body": [ { "h": "Keep records as you go", "p": "Save invoices and receipts as soon as you get them, instead of collecting them at the end." }, { "h": "Separate business and personal spending", "p": "Using a separate bank account for the business makes your records easier to follow." }, { "h": "Set a regular time", "p": "A short weekly slot to update your records is easier to keep up than one long session." }, { "h": "Label what you are unsure about", "p": "Note anything you are unsure about so your accountant can ask you about it." }, { "h": "Back up your files", "p": "Keep digital copies somewhere safe, using the secure upload method your accountant recommends." } ] },
+    { "slug": "first-meeting-with-an-accountant", "title": "What to bring to your first meeting with an accountant", "task": "working-with-us", "season": "q1", "kind": "evergreen", "regulatory": false,
+      "jurisdiction": "United Kingdom", "author": "Content lead", "reviewer": "Practice manager", "status": "published", "publishOn": "2026-11-02", "reviewedOn": "2026-11-02", "source": null, "replacement": null,
+      "summary": "A short checklist so your first meeting is useful.",
+      "body": [ { "h": "Your business details", "p": "Bring the basic details of your business, such as its name, structure and what it does." }, { "h": "Recent records", "p": "Bring recent bank statements and any sales and purchase records you keep." }, { "h": "Your questions", "p": "Write down what you want help with, so we can agree the right services." } ] },
+    { "slug": "organising-receipts-and-invoices", "title": "How to organise receipts and invoices", "task": "records", "season": "q2", "kind": "evergreen", "regulatory": false,
+      "jurisdiction": "United Kingdom", "author": "Content lead", "reviewer": "Practice manager", "status": "published", "publishOn": "2026-09-01", "reviewedOn": "2026-09-01", "source": null, "replacement": null,
+      "summary": "A simple way to keep receipts and invoices in order.",
+      "body": [ { "h": "Pick one system", "p": "Choose a single place for receipts, such as a folder or an app, and use it every time." }, { "h": "Name files clearly", "p": "Include the date and the supplier in the file name so records are easy to find." }, { "h": "Match to the bank", "p": "Tick off each bank transaction against its receipt or invoice as you go." } ] },
+    { "slug": "questions-to-ask-before-choosing-an-accountant", "title": "Questions to ask before choosing an accountant", "task": "working-with-us", "season": "q4", "kind": "evergreen", "regulatory": false,
+      "jurisdiction": "United Kingdom", "author": "Content lead", "reviewer": "Practice manager", "status": "published", "publishOn": "2026-11-20", "reviewedOn": "2026-11-20", "source": null, "replacement": null,
+      "summary": "Questions that help you compare accountants on service, communication and fees.",
+      "body": [ { "h": "Services", "p": "Ask exactly which services are included and which are charged separately." }, { "h": "Communication", "p": "Ask how quickly they reply and who your main contact will be." }, { "h": "Fees", "p": "Ask for the fee in writing, and how extra work is agreed." } ] },
+    { "slug": "mid-year-review-of-your-business-finances", "title": "A mid-year review of your business finances", "task": "reviews", "season": "q3", "kind": "evergreen", "regulatory": false,
+      "jurisdiction": "United Kingdom", "author": "Content lead", "reviewer": "Practice manager", "status": "published", "publishOn": "2026-03-10", "reviewedOn": "2026-03-10", "source": null, "replacement": null,
+      "summary": "Questions to ask yourself halfway through the year.",
+      "body": [ { "h": "Look at the trend", "p": "Compare your income and spending now with the same period last year, if you have it." }, { "h": "Check your records are up to date", "p": "A review is much easier when records are current." }, { "h": "List questions for your accountant", "p": "Write down anything that has changed in your business so you can discuss it." } ] },
+    { "slug": "planning-ahead-for-the-quarter", "title": "Planning ahead for the quarter: a seasonal checklist", "task": "planning", "season": "q3", "kind": "time-sensitive", "regulatory": false,
+      "jurisdiction": "United Kingdom", "author": "Content lead", "reviewer": "Practice manager", "status": "published", "publishOn": "2026-07-01", "reviewedOn": "2026-07-01", "expiresOn": "2026-09-30", "source": null, "replacement": "mid-year-review-of-your-business-finances",
+      "summary": "A short checklist for the quarter, valid for this quarter only.",
+      "body": [ { "h": "Update your records", "p": "Bring your records up to date before the quarter ends." }, { "h": "Book time with your accountant", "p": "Our diary fills up at busy times, so arrange meetings early." } ] },
+    { "slug": "filing-deadline-reminders", "title": "Reminders for filing deadlines", "task": "planning", "season": "q4", "kind": "time-sensitive", "regulatory": true,
+      "jurisdiction": "United Kingdom", "author": "Content lead", "reviewer": "Practice manager", "status": "draft", "publishOn": null, "reviewedOn": null, "expiresOn": null, "source": null, "replacement": null,
+      "summary": "(Draft: needs official dates, cited, and review by a qualified accountant.)",
+      "body": [ { "h": "Draft", "p": "Not published." } ] }
+  ]
+}

@@ -22,3 +22,6 @@ Sample concept projects (single-file dashboards and tools). Open any `index.html
 | `online-learning-aeo` | AEO question map for an online learning platform with a content freshness checklist |
 | `accounting-faq-hub` | FAQ knowledge hub for an accounting practice with answer ownership and review gate |
 | `surat-weekend-guide` | Surat weekend guide topic cluster with named reviewer, update dates and fact-check checklist |
+| `solar-answer-pages` | Answer-ready solar installer pages: question map, answer blocks, source and review checklist (financial claims gated) |
+| `saas-entity-map` | Entity and source map for a B2B software brand: consistency audit, source inventory, priority page briefs |
+| `accounting-seasonal-blog-plan` | Seasonal blog plan for an accounting practice: editorial calendar, review workflow, automatic archive rules |

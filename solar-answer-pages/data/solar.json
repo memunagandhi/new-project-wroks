@@ -1,0 +1,85 @@
+{
+  "_note": "FICTIONAL installer ('Sunrise Home Solar'). Every statement is an atomic claim with a type, a source and a review. Financial claims (prices, savings, payback, incentives, warranties) are published only when verified by the finance reviewer within 90 days; otherwise the page shows a plain 'we confirm this in your written proposal' note. Ship nothing numeric about money without an approved source.",
+  "domain": "https://www.example-sunrisesolar.com",
+  "company": { "name": "Sunrise Home Solar", "email": "hello@example-sunrisesolar.com", "phone": "+44 20 7946 0600" },
+  "reviewers": { "technical": "Lead installer", "process": "Operations manager", "financial": "Finance manager" },
+  "staleAfterDays": { "technical": 180, "process": 180, "financial": 90 },
+  "sources": {
+    "T1": "Installer technical guide v4 (sample)",
+    "O1": "Operations manual v7 (sample)",
+    "F1": "Pricing and finance sheet (NOT yet approved)"
+  },
+  "stages": ["Understand", "Assess", "Decide", "Install", "Live with it"],
+  "claims": {
+    "sa1": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "A surveyor visits your home to look at the roof, any shade around it, your electrical set-up and where the equipment could go." },
+    "sa2": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "The visit is also a chance to ask questions and talk through your options." },
+    "sa3": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "After the visit we send you a written proposal." },
+    "sa4": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "Most assessments take about an hour, depending on the size and complexity of the property." },
+    "sa5": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "Have a recent electricity bill to hand, and know where your electricity meter and main fuse board are." },
+    "sa6": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "If your roof is hard to reach, tell us in advance so we can arrange safe access." },
+
+    "r1": { "type": "technical", "status": "verified", "source": "T1", "verifiedOn": "2026-09-22", "text": "Suitability depends mainly on the roof's direction, angle, available space, shade and condition." },
+    "r2": { "type": "technical", "status": "verified", "source": "T1", "verifiedOn": "2026-09-22", "text": "A survey is needed to confirm whether solar panels suit your roof." },
+    "r3": { "type": "technical", "status": "verified", "source": "T1", "verifiedOn": "2026-09-22", "text": "In the northern hemisphere, south-facing panels usually generate the most electricity over a year. East and west-facing roofs can still generate useful amounts." },
+    "r4": { "type": "technical", "status": "verified", "source": "T1", "verifiedOn": "2026-09-22", "text": "Your surveyor will estimate how the direction of your roof affects the system." },
+    "r5": { "type": "technical", "status": "verified", "source": "T1", "verifiedOn": "2026-09-22", "text": "Shade from trees, chimneys or nearby buildings can reduce how much electricity panels produce." },
+    "r6": { "type": "technical", "status": "verified", "source": "T1", "verifiedOn": "2026-09-22", "text": "We check for shade at different times of day and year during the assessment." },
+    "r7": { "type": "technical", "status": "verified", "source": "T1", "verifiedOn": "2026-09-22", "text": "The roof needs to be sound enough to carry the panels for the life of the system, so any repairs are usually carried out before installation." },
+    "r8": { "type": "technical", "status": "verified", "source": "T1", "verifiedOn": "2026-09-22", "text": "For some roofs we recommend a structural check." },
+
+    "i1": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "The usual steps are: enquiry, site assessment, written proposal, agreeing the plan, installation, connection and handover." },
+    "i2": { "type": "process", "status": "needs-check", "source": null, "verifiedOn": null, "text": "(installation duration)", "heldNote": "We confirm the expected installation time in your written proposal, because it depends on your roof and the size of the system." },
+    "i3": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "Many installations need scaffolding or access equipment so the work can be done safely at height. We include this in the plan." },
+    "i4": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "When the work is finished we test the system, show you how to read its monitoring and give you the paperwork." },
+
+    "c1": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "The main things that affect the cost are the size of the system, the type of roof and access to it, the equipment chosen and any electrical work needed." },
+    "f1": { "type": "financial", "status": "needs-check", "source": "F1", "verifiedOn": null, "text": "(price range)", "heldNote": "We do not publish prices here because they depend on your home, the size of the system and the equipment. You receive a written quote after a site assessment." },
+    "c2": { "type": "process", "status": "verified", "source": "O1", "verifiedOn": "2026-10-10", "text": "What you save depends on how much of the electricity you generate you use at home, your tariff and energy prices." },
+    "f2": { "type": "financial", "status": "needs-check", "source": "F1", "verifiedOn": null, "text": "(savings estimate)", "heldNote": "We do not publish savings estimates here because they depend on your own usage and on prices that change. Your proposal sets out an estimate based on your home." },
+    "f3": { "type": "financial", "status": "needs-check", "source": null, "verifiedOn": null, "text": "(incentives)", "heldNote": "Rules and support schemes differ by country and change over time, so we do not list them here. Ask us at your assessment and check official government sources." },
+    "f4": { "type": "financial", "status": "needs-check", "source": null, "verifiedOn": null, "text": "(payback period)", "heldNote": "We do not publish payback periods here because they depend on your costs, your usage and energy prices." },
+
+    "m1": { "type": "technical", "status": "verified", "source": "T1", "verifiedOn": "2026-09-22", "text": "Panels need little routine care. It helps to check them from time to time, keep them clear of debris and follow your installer's guidance." },
+    "m2": { "type": "technical", "status": "verified", "source": "T1", "verifiedOn": "2026-09-22", "text": "A monitoring system can show you if output drops unexpectedly." },
+    "w1": { "type": "financial", "status": "needs-check", "source": null, "verifiedOn": null, "text": "(warranty terms)", "heldNote": "Warranty terms depend on the equipment and are listed in your written proposal. We do not summarise them here." }
+  },
+  "pages": [
+    { "slug": "site-assessment", "title": "Solar site assessment: what to expect", "topic": "site assessment", "updatedOn": "2026-11-18",
+      "intro": "A site assessment is the first step before any solar installation. This page explains what happens and how to prepare.",
+      "blocks": [
+        { "id": "what-happens", "stage": "Assess", "question": "What happens during a solar site assessment?", "claims": ["sa1", "sa2", "sa3"] },
+        { "id": "how-long", "stage": "Assess", "question": "How long does a site assessment take?", "claims": ["sa4"] },
+        { "id": "prepare", "stage": "Assess", "question": "What should I prepare before the assessment?", "claims": ["sa5", "sa6"] }
+      ] },
+    { "slug": "roof-suitability", "title": "Is your roof suitable for solar panels?", "topic": "roof suitability", "updatedOn": "2026-11-18",
+      "intro": "Whether panels suit your home starts with the roof. These are the main things we look at.",
+      "blocks": [
+        { "id": "suitable-roof", "stage": "Understand", "question": "Is my roof suitable for solar panels?", "claims": ["r1", "r2"] },
+        { "id": "direction", "stage": "Understand", "question": "Which direction should my roof face?", "claims": ["r3", "r4"] },
+        { "id": "shade", "stage": "Understand", "question": "Does shade matter?", "claims": ["r5", "r6"] },
+        { "id": "roof-condition", "stage": "Understand", "question": "Does my roof need to be in good condition?", "claims": ["r7", "r8"] }
+      ] },
+    { "slug": "installation-steps", "title": "Solar installation: the steps from enquiry to handover", "topic": "installation steps", "updatedOn": "2026-11-18",
+      "intro": "Knowing the steps in advance makes it easier to plan. This is how a typical installation with us works.",
+      "blocks": [
+        { "id": "steps", "stage": "Install", "question": "What are the steps from enquiry to switch-on?", "claims": ["i1"] },
+        { "id": "install-time", "stage": "Install", "question": "How long does installation take?", "claims": ["i2"] },
+        { "id": "scaffolding", "stage": "Install", "question": "Will I need scaffolding?", "claims": ["i3"] },
+        { "id": "after-install", "stage": "Install", "question": "What happens after installation?", "claims": ["i4"] }
+      ] },
+    { "slug": "costs-and-savings", "title": "Solar costs, savings and what affects them", "topic": "costs and savings", "updatedOn": "2026-11-18",
+      "intro": "Money questions come up early. We explain what affects them, and we only publish figures that have been approved.",
+      "blocks": [
+        { "id": "cost", "stage": "Decide", "question": "How much does a solar installation cost?", "claims": ["c1", "f1"] },
+        { "id": "savings", "stage": "Decide", "question": "How much could I save?", "claims": ["c2", "f2"] },
+        { "id": "incentives", "stage": "Decide", "question": "Are there grants or incentives available?", "claims": ["f3"] },
+        { "id": "payback", "stage": "Decide", "question": "How long will it take to pay for itself?", "claims": ["f4"] }
+      ] },
+    { "slug": "maintenance-and-warranty", "title": "Solar maintenance and warranties", "topic": "maintenance and warranties", "updatedOn": "2026-11-18",
+      "intro": "What to expect once the system is installed.",
+      "blocks": [
+        { "id": "maintenance", "stage": "Live with it", "question": "Do solar panels need maintenance?", "claims": ["m1", "m2"] },
+        { "id": "warranty", "stage": "Live with it", "question": "What warranties come with the system?", "claims": ["w1"] }
+      ] }
+  ]
+}

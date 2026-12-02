@@ -1,0 +1,62 @@
+{
+  "_note": "FICTIONAL brand ('Kestrel Ops'). The surfaces list contains DELIBERATE inconsistencies so the audit has something to find; replace it with a real review of your homepage, feature pages and external profiles. Claims need an approved source before any page or profile may use them.",
+  "domain": "https://www.example-kestrel.com",
+  "staleAfterDays": 180,
+  "brand": {
+    "name": "Kestrel Ops", "legalName": "Kestrel Ops Ltd", "url": "https://www.example-kestrel.com/", "hq": "Leeds, UK",
+    "category": "Operations planning software",
+    "oneLiner": "Kestrel Ops makes planning software that helps operations teams schedule work and track capacity.",
+    "audiences": ["Operations managers", "Delivery leads"]
+  },
+  "products": [
+    {
+      "id": "planner", "name": "Kestrel Planner", "category": "Operations planning software",
+      "oneLiner": "Kestrel Planner is a scheduling and capacity planning tool for operations teams.",
+      "approvedShortVariants": ["Scheduling and capacity planning for operations teams."],
+      "audiences": ["Operations managers", "Delivery leads"],
+      "useCases": ["Weekly capacity planning", "Resource scheduling across teams", "Reporting on planned versus actual work"],
+      "integrations": [{ "name": "Google Calendar", "claim": "int-gcal" }, { "name": "Slack", "claim": "int-slack" }],
+      "claims": ["feat-capacity", "feat-reports", "int-gcal"]
+    }
+  ],
+  "sources": [
+    { "id": "S-docs", "title": "Product documentation", "type": "documentation", "owner": "Product manager", "reviewedOn": "2026-10-05" },
+    { "id": "S-release", "title": "Release notes", "type": "documentation", "owner": "Product manager", "reviewedOn": "2026-09-01" },
+    { "id": "S-pricing", "title": "Pricing page", "type": "pricing", "owner": "Marketing lead", "reviewedOn": "2026-05-12" },
+    { "id": "S-security", "title": "Security policy page", "type": "policy", "owner": "Head of engineering", "reviewedOn": "2026-08-20" }
+  ],
+  "claims": {
+    "feat-capacity": { "type": "product", "status": "verified", "source": "S-docs", "verifiedOn": "2026-10-05", "text": "Kestrel Planner shows planned workload against team capacity by week." },
+    "feat-reports": { "type": "product", "status": "verified", "source": "S-docs", "verifiedOn": "2026-10-05", "text": "You can export plans and utilisation reports as CSV files." },
+    "int-gcal": { "type": "integration", "status": "verified", "source": "S-docs", "verifiedOn": "2026-10-05", "text": "Kestrel Planner connects to Google Calendar." },
+    "int-slack": { "type": "integration", "status": "needs-check", "source": null, "verifiedOn": null, "text": "Kestrel Planner connects to Slack for notifications." },
+    "sec-cert": { "type": "security", "status": "needs-check", "source": null, "verifiedOn": null, "text": "Kestrel Ops holds an independent security certification." },
+    "sec-sso": { "type": "security", "status": "needs-check", "source": null, "verifiedOn": null, "text": "Single sign-on is available." },
+    "cust-ref": { "type": "customer", "status": "needs-check", "source": null, "verifiedOn": null, "text": "Operations teams use Kestrel Planner every week." },
+    "price-start": { "type": "pricing", "status": "needs-check", "source": "S-pricing", "verifiedOn": null, "text": "Pricing starts per user per month." }
+  },
+  "claimSourceRules": {
+    "product": ["documentation"], "integration": ["documentation"], "pricing": ["pricing"],
+    "security": ["certificate", "audit-report"], "customer": ["approved-reference"]
+  },
+  "surfaces": [
+    { "id": "homepage", "name": "Homepage", "kind": "own", "url": "/", "describes": { "brandName": "Kestrel Ops", "productName": "Kestrel Planner", "category": "Operations planning software", "oneLiner": "Kestrel Planner is a scheduling and capacity planning tool for operations teams.", "audiences": ["Operations managers"] }, "claimsUsed": ["feat-capacity"] },
+    { "id": "features", "name": "Features page", "kind": "own", "url": "/features/", "describes": { "brandName": "Kestrel Ops", "productName": "Kestrel Plan", "category": "Operations planning software", "oneLiner": "Kestrel Plan is a scheduling and capacity planning tool for operations teams.", "audiences": ["Operations managers", "Delivery leads"] }, "claimsUsed": ["feat-capacity", "feat-reports", "int-gcal"] },
+    { "id": "docs", "name": "Documentation site", "kind": "own", "url": "/docs/", "describes": { "brandName": "Kestrel Ops", "productName": "Kestrel Planner", "category": "Operations planning software", "oneLiner": "Scheduling and capacity planning for operations teams.", "audiences": ["Operations managers", "Delivery leads"] }, "claimsUsed": ["feat-capacity", "int-gcal"] },
+    { "id": "linkedin", "name": "LinkedIn company page", "kind": "external", "url": "https://www.linkedin.com/company/example-kestrel", "describes": { "brandName": "Kestrel Ops", "productName": "Kestrel Planner", "category": "Project management software", "oneLiner": "We build project software.", "audiences": ["Project managers"] }, "claimsUsed": [] },
+    { "id": "directory", "name": "Software review directory", "kind": "external", "url": "https://directory.example.com/kestrel", "describes": { "brandName": "Kestrel Ops", "productName": "Kestrel Planner v1", "category": "Operations planning software", "oneLiner": "Kestrel Planner is a scheduling and capacity planning tool for operations teams.", "audiences": ["Operations managers"] }, "claimsUsed": ["int-slack", "sec-cert"] }
+  ],
+  "buyerQuestions": [
+    { "id": "q1", "stage": "understand", "importance": 5, "question": "What does Kestrel Planner do?", "answeredBy": ["homepage", "features"] },
+    { "id": "q2", "stage": "compare", "importance": 4, "question": "Does Kestrel Planner integrate with Google Calendar?", "answeredBy": ["features", "docs"] },
+    { "id": "q3", "stage": "compare", "importance": 3, "question": "Does Kestrel Planner integrate with Slack?", "answeredBy": [] },
+    { "id": "q4", "stage": "compare", "importance": 5, "question": "How does Kestrel Planner compare with planning in spreadsheets?", "answeredBy": [] },
+    { "id": "q5", "stage": "understand", "importance": 4, "question": "Who is Kestrel Planner for?", "answeredBy": ["homepage"] },
+    { "id": "q6", "stage": "decide", "importance": 5, "question": "How does Kestrel Ops handle security?", "answeredBy": [] },
+    { "id": "q7", "stage": "decide", "importance": 5, "question": "How is Kestrel Planner priced?", "answeredBy": [] },
+    { "id": "q8", "stage": "decide", "importance": 3, "question": "How do I move from spreadsheets to Kestrel Planner?", "answeredBy": [] },
+    { "id": "q9", "stage": "compare", "importance": 3, "question": "Can I export reports from Kestrel Planner?", "answeredBy": ["features"] },
+    { "id": "q10", "stage": "onboard", "importance": 3, "question": "What support is there when I start?", "answeredBy": [] }
+  ],
+  "briefCount": 5
+}
