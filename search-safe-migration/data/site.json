@@ -1,0 +1,7 @@
+{
+  "_note": "FICTIONAL redesign. The CSVs are sample inputs (clicks and backlinks are made-up numbers standing in for a Search Console / link export). The redirect map contains DELIBERATE faults so the checks have something to find.",
+  "domain": "https://www.example-reno.co.uk",
+  "highValue": { "clicks90d": 20, "backlinks": 3 },
+  "homepageDumpLimit": 2,
+  "manyToOneLimit": 4
+}

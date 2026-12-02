@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}History | Passage scorer{% endblock %}
+{% block body %}
+<h1>History</h1>
+<div class="tw"><table>
+<thead><tr><th>Run</th><th>Date (UTC)</th><th>Question</th><th>Engine</th><th>Top score</th><th>Verdict</th></tr></thead>
+<tbody>{% for r in rows %}<tr><td><a href="{{ url_for('run_detail', run_id=r['id']) }}">#{{ r['id'] }}</a></td><td>{{ r['created_at'] }}</td><td>{{ r['question'] }}</td><td>{{ r['engine'] }}</td><td>{{ r['top_score'] }}%</td><td><span class="pill {{ r['verdict'] }}">{{ r['verdict'] }}</span></td></tr>
+{% else %}<tr><td colspan="6">No runs yet. <a href="{{ url_for('index') }}">Analyse your first question.</a></td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

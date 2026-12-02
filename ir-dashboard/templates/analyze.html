@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Analyse | Passage scorer{% endblock %}
+{% block body %}
+<h1>Which passage best answers the question?</h1>
+<p class="sub">Compare {{ min_p }} to {{ max_p }} draft passages for one search question.
+  Engine: <span class="badge" id="engine">{{ engine_name }}</span>
+  <span class="note">A built-in lexical engine (words and phrases, no neural embeddings). Scores compare drafts; they do not predict citations by any search engine or AI assistant.</span></p>
+<form id="form" class="card" data-min="{{ min_p }}" data-max="{{ max_p }}" data-csrf="{{ csrf_token() }}">
+  <label for="q">Search question</label>
+  <input id="q" maxlength="300" placeholder="e.g. How do I choose a solar panel installer?" required>
+  <div id="boxes"></div>
+  <p><button type="button" class="btn ghost" id="add">+ Add passage</button> <button type="button" class="btn ghost" id="sample">Load sample data</button></p>
+  <div id="err" class="err" role="alert"></div>
+  <button class="btn" id="go">Analyse</button>
+</form>
+<section id="out" hidden aria-live="polite">
+  <div class="card">
+    <div class="big"><span id="score"></span>% <span id="verdict" class="pill"></span></div>
+    <p>Top passage: <b id="top"></b></p>
+    <p id="suggestion"></p>
+    <p>Words from the question the top passage does not use: <b id="missing"></b></p>
+  </div>
+  <div class="tw"><table id="table"><thead><tr><th>#</th><th>Passage</th><th>Similarity %</th><th>Dense rank</th><th>Rerank score %</th><th>New position</th><th>Shift</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Verdict: high from 80%, moderate from 50%, otherwise low. Saved to <a href="{{ url_for('history') }}">History</a> (<span id="runlink"></span>).</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

@@ -1,0 +1,8 @@
+{
+  "name": "ecommerce-seo-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo store with one address per page, canonicals, redirects and an automated checker (no dependencies)",
+  "scripts": { "start": "node server.js", "audit": "node audit.js", "test": "node test/seo.test.js" },
+  "engines": { "node": ">=18" }
+}

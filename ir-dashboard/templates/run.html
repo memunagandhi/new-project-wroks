@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Run #{{ run['id'] }} | Passage scorer{% endblock %}
+{% block body %}
+<p><a href="{{ url_for('history') }}">← History</a></p>
+<h1>Run #{{ run['id'] }}</h1>
+<div class="card">
+  <p><b>Question:</b> {{ run['question'] }}</p>
+  <p><b>Engine:</b> {{ run['engine'] }} · <b>Date (UTC):</b> {{ run['created_at'] }}</p>
+  <div class="big">{{ result['top_score'] }}% <span class="pill {{ result['verdict'] }}">{{ result['verdict'] }}</span></div>
+  <p>{{ result['suggestion'] }}</p>
+  <p>Missing words: <b>{{ result['missing_words']|join(', ') or 'none' }}</b></p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>New position</th><th>#</th><th>Passage</th><th>Similarity %</th><th>Dense rank</th><th>Rerank score %</th><th>Shift</th></tr></thead>
+<tbody>{% for x in result['rows'] %}<tr><td>{{ x['new_position'] }}</td><td>{{ x['index'] }}</td><td>{{ x['passage'] }}</td><td>{{ x['similarity'] }}</td><td>{{ x['dense_rank'] }}</td><td>{{ x['rerank_score'] }}</td><td>{% if x['arrow']=='up' %}▲ {{ x['shift'] }}{% elif x['arrow']=='down' %}▼ {{ -x['shift'] }}{% else %}–{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -25,3 +25,6 @@ Sample concept projects (single-file dashboards and tools). Open any `index.html
 | `solar-answer-pages` | Answer-ready solar installer pages: question map, answer blocks, source and review checklist (financial claims gated) |
 | `saas-entity-map` | Entity and source map for a B2B software brand: consistency audit, source inventory, priority page briefs |
 | `accounting-seasonal-blog-plan` | Seasonal blog plan for an accounting practice: editorial calendar, review workflow, automatic archive rules |
+| `search-safe-migration` | Search-safe migration plan: URL mapping sheet, redirect review audit, launch validation plan and a live redirect validator with tests |
+| `ecommerce-seo-demo` | Ecommerce SEO: one address per page, canonicals, redirects, filters that create no URLs, with an HTTP checker and tests (Node server, no dependencies) |
+| `ir-dashboard` | Password-protected Flask dashboard that scores which passage best answers a search question (local lexical engine, history, Excel export, tests) |

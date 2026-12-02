@@ -1,0 +1,20 @@
+old_url,new_url,status,note
+/index.php,/,301,duplicate of the homepage
+/about-us.html,/about/,301,
+/services.html,/services/,301,
+/services/kitchens.html,/services/kitchens/,301,
+/services/bathrooms.html,/services/bathrooms/,301,
+/services/loft-conversions.html,/services/lofts/,301,was unmapped: high-value page
+/gallery.php?cat=kitchens,/projects/kitchens/,301,was 302
+/gallery.php?cat=bathrooms,/projects/bathrooms/,301,
+/blog/2023/kitchen-planning-tips/,/guides/kitchen-planning/,301,
+/blog/2022/budget-for-a-bathroom/,/guides/bathroom-budget/,301,was a chain
+/blog/budget-bathroom/,/guides/bathroom-budget/,301,
+/blog/2021/old-news/,,410,obsolete news with no replacement
+/category/news/,,410,archive page with no replacement
+/tag/kitchen/,/projects/kitchens/,301,closest matching page
+/contact-us.html,/contact/,301,
+/Services/Kitchens.html,/services/kitchens/,301,case variant
+/testimonials.html,/reviews/,301,target was mistyped
+/privacy.html,/privacy/,301,
+/wp-content/uploads/brochure.pdf,/downloads/brochure.pdf,301,

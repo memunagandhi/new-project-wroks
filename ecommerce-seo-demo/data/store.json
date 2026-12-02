@@ -1,0 +1,28 @@
+{
+  "_note": "FICTIONAL fashion store. No review data exists, so the pages carry no rating markup.",
+  "store": { "name": "Loom & Lane", "locale": "en-IN", "currency": "INR" },
+  "categories": [
+    { "slug": "kurtas", "name": "Kurtas", "blurb": "Everyday and occasion kurtas in cotton, linen and silk blends." },
+    { "slug": "sarees", "name": "Sarees", "blurb": "Handloom and silk sarees in classic weaves." },
+    { "slug": "accessories", "name": "Accessories", "blurb": "Stoles, bags and small pieces to finish an outfit." }
+  ],
+  "products": [
+    { "id": 101, "name": "Cotton Kurta", "category": "kurtas", "color": "Indigo", "fabric": "Block-printed cotton", "price": 1499, "stock": 12, "blurb": "An indigo kurta with a hand block print and a relaxed fit." },
+    { "id": 102, "name": "Cotton Kurta", "category": "kurtas", "color": "White", "fabric": "Chikankari cotton", "price": 1899, "stock": 7, "blurb": "A white kurta with chikankari embroidery at the neckline." },
+    { "id": 103, "name": "Linen Straight Kurta", "category": "kurtas", "color": "Sand", "fabric": "Linen", "price": 1699, "stock": 9, "blurb": "A straight-cut linen kurta in a neutral sand shade." },
+    { "id": 104, "name": "Silk Blend Festive Kurta", "category": "kurtas", "color": "Maroon", "fabric": "Silk blend", "price": 2999, "stock": 4, "blurb": "A festive kurta in a silk blend with a subtle sheen." },
+    { "id": 105, "name": "Mandarin Collar Kurta", "category": "kurtas", "color": "Teal", "fabric": "Cotton", "price": 1399, "stock": 15, "blurb": "A teal kurta with a mandarin collar and side pockets." },
+    { "id": 201, "name": "Silk Saree", "category": "sarees", "color": "Maroon", "fabric": "Mulberry silk", "price": 7999, "stock": 3, "blurb": "A maroon silk saree with a woven gold border." },
+    { "id": 202, "name": "Silk Saree", "category": "sarees", "color": "Green", "fabric": "Mulberry silk", "price": 8499, "stock": 2, "blurb": "A green silk saree with a contrast pallu." },
+    { "id": 203, "name": "Handloom Cotton Saree", "category": "sarees", "color": "Ivory", "fabric": "Handloom cotton", "price": 3499, "stock": 8, "blurb": "A light ivory handloom saree for daily wear." },
+    { "id": 204, "name": "Linen Saree", "category": "sarees", "color": "Grey", "fabric": "Linen", "price": 3999, "stock": 6, "blurb": "A grey linen saree with a soft drape." },
+    { "id": 301, "name": "Cotton Stole", "category": "accessories", "color": "Mustard", "fabric": "Cotton", "price": 799, "stock": 20, "blurb": "A mustard cotton stole with a tasselled edge." },
+    { "id": 302, "name": "Jute Tote Bag", "category": "accessories", "color": "Natural", "fabric": "Jute", "price": 999, "stock": 14, "blurb": "A sturdy natural jute tote with a cotton lining." },
+    { "id": 303, "name": "Embroidered Potli Bag", "category": "accessories", "color": "Red", "fabric": "Silk", "price": 1299, "stock": 10, "blurb": "A small red potli bag with thread embroidery." }
+  ],
+  "posts": [
+    { "slug": "how-to-care-for-a-cotton-kurta", "title": "How to care for a cotton kurta", "blurb": "Simple washing and drying steps that help a cotton kurta keep its shape.", "products": [101, 102, 105], "updated": "2026-11-10" },
+    { "slug": "how-to-style-a-silk-saree", "title": "How to style a silk saree", "blurb": "Ideas for blouses, borders and accessories to go with a silk saree.", "products": [201, 202, 301], "updated": "2026-11-18" },
+    { "slug": "choosing-linen-for-warm-weather", "title": "Choosing linen for warm weather", "blurb": "What to look for in linen kurtas and sarees when the weather is warm.", "products": [103, 204], "updated": "2026-11-22" }
+  ]
+}

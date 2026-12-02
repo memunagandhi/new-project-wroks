@@ -1,0 +1,17 @@
+url,indexable,canonical
+/,yes,/
+/about/,yes,/about/
+/services/,yes,/services/
+/services/kitchens/,yes,/services/kitchens/
+/services/bathrooms/,yes,/services/bathrooms/
+/services/lofts/,yes,/services/lofts/
+/projects/,yes,/projects/
+/projects/kitchens/,yes,/projects/kitchens/
+/projects/bathrooms/,yes,/projects/bathrooms/
+/guides/kitchen-planning/,yes,/guides/kitchen-planning/
+/guides/bathroom-budget/,yes,/guides/bathroom-budget/
+/contact/,yes,/contact/
+/reviews/,yes,/reviews/
+/privacy/,yes,/privacy/
+/downloads/brochure.pdf,yes,/downloads/brochure.pdf
+/thank-you/,no,/thank-you/

@@ -1,0 +1,21 @@
+old_url,type,clicks_90d,backlinks,high_value,action,new_url,status,result
+/,page,900,40,yes,keep address,/,200,ok
+/index.php,page,25,2,yes,redirect,/,301,ok
+/about-us.html,page,60,5,yes,redirect,/about/,301,ok
+/services.html,page,150,8,yes,redirect,/services/,301,ok
+/services/kitchens.html,page,310,12,yes,redirect,/services/kitchens/,301,ok
+/services/bathrooms.html,page,240,9,yes,redirect,/services/bathrooms/,301,ok
+/services/loft-conversions.html,page,120,6,yes,UNMAPPED,,,FIX: missing mapping
+/gallery.php?cat=kitchens,page,80,3,yes,redirect,/projects/kitchens/,302,FIX: status
+/gallery.php?cat=bathrooms,page,55,1,yes,redirect,/projects/bathrooms/,301,ok
+/blog/2023/kitchen-planning-tips/,post,210,7,yes,redirect,/guides/kitchen-planning/,301,ok
+/blog/2022/budget-for-a-bathroom/,post,95,4,yes,redirect,/blog/budget-bathroom/,301,FIX: target; chain
+/blog/budget-bathroom/,post,5,2,no,redirect,/guides/bathroom-budget/,301,ok
+/blog/2021/old-news/,post,2,0,no,redirect,/,301,ok
+/category/news/,archive,1,0,no,redirect,/,301,ok
+/tag/kitchen/,archive,3,0,no,redirect,/,301,ok
+/contact-us.html,page,70,2,yes,redirect,/contact/,301,ok
+/Services/Kitchens.html,page,4,0,no,redirect,/services/kitchens/,301,ok
+/testimonials.html,page,35,1,yes,redirect,/review/,301,FIX: target
+/privacy.html,page,6,0,no,redirect,/privacy/,301,ok
+/wp-content/uploads/brochure.pdf,asset,28,5,yes,redirect,/downloads/brochure.pdf,301,ok
