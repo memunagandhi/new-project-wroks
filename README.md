@@ -10,3 +10,6 @@ Sample concept projects (single-file dashboards and tools). Open any `index.html
 | `seo-foundation` | Static site generator plus technical SEO audit (`node build.js`, `node audit.js`) |
 | `content-publishing-admin-workspace` | Content publishing admin workspace |
 | `salon-appointment-admin` | Salon appointment admin |
+| `parts-catalogue-app` | Next.js full-stack parts catalogue: SQLite database, admin login, quote emails (needs a Node server, see its README) |
+| `topic-clusters` | Two content clusters (inventory software, home renovation) with a build and link audit |
+| `clinic-local-seo` | Local SEO structure for a clinic: branch pages, location data checklist, profile audit |

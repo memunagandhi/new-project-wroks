@@ -1,0 +1,17 @@
+{
+  "_note": "SAMPLE data: what each business profile currently shows. Three deliberate mismatches are included so the audit has something to find. Replace with real exports or a manual review.",
+  "profiles": [
+    { "location": "riverside-north", "platform": "Google Business Profile", "name": "Riverside Community Clinic – North", "address": "24 Canal Road, Leeds LS2 7AA", "phone": "+44 113 496 0101",
+      "category": "Medical clinic", "website": "https://www.example-clinic.org/locations/riverside-north/",
+      "hours": [ { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" }, { "days": ["Saturday"], "opens": "09:00", "closes": "13:00" } ] },
+    { "location": "riverside-north", "platform": "Apple Business Connect", "name": "Riverside Clinic North", "address": "24 Canal Rd, Leeds LS2 7AA", "phone": "+44 113 496 0101",
+      "category": "Medical clinic", "website": "https://www.example-clinic.org/",
+      "hours": [ { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" }, { "days": ["Saturday"], "opens": "09:00", "closes": "13:00" } ] },
+    { "location": "riverside-south", "platform": "Google Business Profile", "name": "Riverside Community Clinic – South", "address": "8 Station Parade, Leeds LS11 5BB", "phone": "+44 113 496 0202",
+      "category": "Beauty salon", "website": "https://www.example-clinic.org/locations/riverside-south/",
+      "hours": [ { "days": ["Monday", "Tuesday", "Thursday", "Friday"], "opens": "08:30", "closes": "17:30" }, { "days": ["Wednesday"], "opens": "08:30", "closes": "20:00" } ] },
+    { "location": "riverside-south", "platform": "Bing Places", "name": "Riverside Community Clinic – South", "address": "8 Station Parade, Leeds LS11 5BB", "phone": "+44 113 496 0200",
+      "category": "Medical clinic", "website": "https://www.example-clinic.org/locations/riverside-south/",
+      "hours": [ { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "17:30" } ] }
+  ]
+}

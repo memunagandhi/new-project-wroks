@@ -1,0 +1,83 @@
+{
+  "id": "inventory-software",
+  "site": "Stockwise Guides",
+  "title": "Buying inventory software: a buyer's guide",
+  "description": "A practical guide to defining requirements, comparing inventory tools and planning a switch, written for operations and finance teams.",
+  "audience": "Operations, warehouse and finance teams evaluating inventory software",
+  "reviewer": "Reviewed by an operations consultant with warehouse system implementation experience",
+  "productLink": {
+    "name": "Stockwise",
+    "url": "https://example.com/stockwise",
+    "text": "See how Stockwise handles this",
+    "allowedTypes": ["comparison", "migration"]
+  },
+  "pillar": {
+    "intro": "Most inventory software projects go wrong before a vendor is chosen: requirements are vague, data is messy and nobody owns adoption. This guide follows the order in which buyers actually have to answer questions, from defining needs to getting the team to use the new system.",
+    "sections": [
+      { "h": "How to use this guide", "bullets": ["Read the articles in order if you are starting from scratch.", "Jump to the comparison checklist if you already have a shortlist.", "Product mentions are kept out of the educational articles and appear only in the comparison and migration briefs."] },
+      { "h": "The buyer journey in four questions", "bullets": ["What problem are we actually solving, and how will we measure it?", "Is our data ready to move?", "How do we compare tools fairly?", "Who will run the cutover and train the team?"] }
+    ]
+  },
+  "articles": [
+    {
+      "slug": "define-requirements-before-you-compare", "type": "educational", "stage": "Define",
+      "title": "What to define before you compare inventory software",
+      "summary": "Write down the problem, the volumes and the must-haves before you watch a single demo.",
+      "body": [
+        { "h": "Start with the problem, not the features", "p": "Teams that begin with feature lists end up buying the longest list. Begin with the specific failures you want to fix, such as stock-outs, slow cycle counts or purchase orders raised from spreadsheets." },
+        { "h": "Capture the numbers a vendor will ask for", "bullets": ["Number of SKUs and locations", "Orders and receipts per day", "Number of users and their roles", "Sales channels and accounting tools the system must connect to"] },
+        { "h": "Separate must-haves from nice-to-haves", "p": "Agree the must-haves with operations and finance together. Anything that would stop you working on day one is a must-have; everything else is scored, not required." }
+      ],
+      "next": { "text": "Check whether your data is ready to move", "to": "clean-your-data-before-migration" },
+      "related": ["inventory-comparison-checklist"]
+    },
+    {
+      "slug": "clean-your-data-before-migration", "type": "educational", "stage": "Prepare",
+      "title": "Clean your inventory data before you migrate",
+      "summary": "Duplicate SKUs, missing units and inconsistent locations are cheaper to fix before the move.",
+      "body": [
+        { "h": "Why data quality decides the project", "p": "A new system will faithfully reproduce the mistakes in your old one. Fixing data first also gives you a clear baseline for judging the new tool." },
+        { "h": "A pre-migration data check", "bullets": ["Merge duplicate SKUs and retire items you no longer sell", "Use one unit of measure per item and record conversions", "Standardise location names and barcode formats", "Reconcile on-hand quantities with a physical count", "Name one owner for each data set"] },
+        { "h": "Keep a record of what you changed", "p": "Log every cleanup rule. You will need it to map fields later and to explain differences when counts do not match." }
+      ],
+      "next": { "text": "Use a checklist to compare shortlisted tools", "to": "inventory-comparison-checklist" },
+      "related": ["define-requirements-before-you-compare", "migration-plan-and-cutover"]
+    },
+    {
+      "slug": "inventory-comparison-checklist", "type": "comparison", "stage": "Compare",
+      "title": "Inventory software comparison checklist",
+      "summary": "Score every shortlisted tool against the same questions so demos stay comparable.",
+      "body": [
+        { "h": "Compare on tasks, not on feature names", "p": "Ask each vendor to walk through the same real tasks using your own sample data: receive a purchase order, transfer stock, run a cycle count and trace a lot." },
+        { "h": "Questions to score", "bullets": ["Can it handle our SKU, location and user volumes without workarounds?", "Which integrations are built in, and which need custom work?", "How are permissions and audit trails handled?", "What does reporting look like for the numbers we named earlier?", "What is the total cost: licences, implementation, training and support?", "What does the vendor provide for migration help?"] },
+        { "h": "Check references that look like you", "p": "Ask for customers of similar size and sector, and ask what they would do differently during implementation." }
+      ],
+      "next": { "text": "Plan the migration and cutover", "to": "migration-plan-and-cutover" },
+      "related": ["define-requirements-before-you-compare"]
+    },
+    {
+      "slug": "migration-plan-and-cutover", "type": "migration", "stage": "Switch",
+      "title": "Migration plan: moving to new inventory software",
+      "summary": "A phased cutover plan with checkpoints so a counting error does not become a customer problem.",
+      "body": [
+        { "h": "Plan the cutover in phases", "bullets": ["Load cleaned data into a test environment", "Run old and new systems side by side on a small location or product range", "Freeze transactions for a short, announced window", "Do a final count and load opening balances", "Keep the old system read-only for a set period"] },
+        { "h": "Choose the cutover window carefully", "p": "Pick a quiet period for your business and avoid month-end or peak season. Make sure the people who know the old process are available." },
+        { "h": "Define rollback criteria in advance", "p": "Agree what would make you pause or roll back, for example a count variance above a set threshold, before the cutover starts." }
+      ],
+      "next": { "text": "Get the team using it", "to": "getting-your-team-to-adopt-it" },
+      "related": ["clean-your-data-before-migration", "inventory-comparison-checklist"]
+    },
+    {
+      "slug": "getting-your-team-to-adopt-it", "type": "educational", "stage": "Adopt",
+      "title": "Getting your team to adopt new inventory software",
+      "summary": "Training, ownership and early feedback loops decide whether the system is actually used.",
+      "body": [
+        { "h": "Train by role, using real tasks", "p": "Warehouse staff, buyers and finance use different parts of the system. Short, role-specific sessions with your own data work better than one general demo." },
+        { "h": "Make ownership explicit", "bullets": ["One business owner for the system", "A named person who answers day-to-day questions", "A weekly review in the first month to fix friction", "A short list of metrics to track, taken from your original problem statement"] },
+        { "h": "Retire the old workarounds", "p": "If the spreadsheets stay live, people will keep using them. Set a date to switch them off and tell people where each task now happens." }
+      ],
+      "next": { "text": "Return to the start and review your requirements", "to": "define-requirements-before-you-compare" },
+      "related": ["migration-plan-and-cutover"]
+    }
+  ]
+}

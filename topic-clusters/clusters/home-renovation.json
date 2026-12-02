@@ -1,0 +1,77 @@
+{
+  "id": "home-renovation",
+  "site": "Nookline Guides",
+  "title": "Home renovation planning guide",
+  "description": "A planning hub that takes homeowners from first budget questions to a well-scoped conversation with contractors.",
+  "audience": "Homeowners planning a renovation",
+  "reviewer": "Reviewed by a licensed general contractor",
+  "pillar": {
+    "intro": "A good renovation starts long before demolition. This guide connects the four decisions that shape most projects: how much to spend, what is in scope, which materials to use and who should do the work. Each article ends with a clear next step.",
+    "sections": [
+      { "h": "A simple planning order", "bullets": ["Set a realistic budget range and a contingency", "Define what is in and out of scope", "Choose materials with cost, durability and lead time in mind", "Compare contractors using written, itemised quotes", "Confirm the timeline and any permits"] },
+      { "h": "Before you start", "bullets": ["Rules, permits and licensing differ by location, so check with your local building authority.", "Costs vary widely by region and project, so use the examples here as a framework, not a price list."] }
+    ]
+  },
+  "articles": [
+    {
+      "slug": "set-a-renovation-budget", "type": "educational", "stage": "Budget",
+      "title": "How to set a renovation budget",
+      "summary": "Build a budget range with a contingency so a surprise does not stall the project.",
+      "body": [
+        { "h": "Start from what you can spend, then work backwards", "p": "Decide your ceiling first, including how you will pay for it. Then allocate across categories such as labour, materials, fixtures, permits and design." },
+        { "h": "Add a contingency", "p": "Many planners suggest setting aside roughly 10 to 20 percent for unexpected issues, especially in older homes where problems are hidden behind walls. Treat it as part of the budget, not a bonus." },
+        { "h": "Budget checklist", "bullets": ["List every room or area involved", "Get a rough range for each category", "Include permits, delivery, waste removal and cleaning", "Decide what you would cut first if costs rise"] }
+      ],
+      "next": { "text": "Define what is in scope", "to": "define-your-renovation-scope" },
+      "related": ["hire-the-right-contractor"]
+    },
+    {
+      "slug": "define-your-renovation-scope", "type": "educational", "stage": "Scope",
+      "title": "How to define your renovation scope",
+      "summary": "A written scope keeps quotes comparable and stops the project growing mid-build.",
+      "body": [
+        { "h": "Write down what changes and what stays", "p": "Describe each area in plain terms: what is removed, what is added, and what is left untouched. Photos and rough measurements help contractors quote accurately." },
+        { "h": "Separate needs from wants", "bullets": ["Needs: repairs, safety, structural or plumbing issues", "Wants: finishes, upgrades and layout preferences", "Later: items you can phase in after the main work"] },
+        { "h": "Why scope creep costs more", "p": "Changes after work starts usually affect other trades and the schedule. Making decisions early is cheaper than changing them on site." }
+      ],
+      "next": { "text": "Choose materials that fit the scope and budget", "to": "choose-renovation-materials" },
+      "related": ["set-a-renovation-budget"]
+    },
+    {
+      "slug": "choose-renovation-materials", "type": "educational", "stage": "Materials",
+      "title": "How to choose renovation materials",
+      "summary": "Balance cost, durability, maintenance and lead time before you order anything.",
+      "body": [
+        { "h": "Compare on more than price", "bullets": ["Durability for the room's use, for example moisture in bathrooms", "Maintenance and cleaning needs", "Warranty and availability of replacements", "Lead time, since long delivery can delay the whole schedule"] },
+        { "h": "Order samples and confirm early", "p": "Look at samples in your own lighting before deciding. Confirm selections before work begins so trades are not waiting on a decision." },
+        { "h": "Ask who supplies what", "p": "Agree in writing whether the contractor or you will source each item, and who handles delivery, storage and any damaged items." }
+      ],
+      "next": { "text": "Find and compare contractors", "to": "hire-the-right-contractor" },
+      "related": ["define-your-renovation-scope", "plan-timeline-and-permits"]
+    },
+    {
+      "slug": "hire-the-right-contractor", "type": "educational", "stage": "Contractor",
+      "title": "How to hire the right contractor",
+      "summary": "Compare written, itemised quotes and check credentials before you sign.",
+      "body": [
+        { "h": "Get several written quotes", "p": "Ask for at least three itemised quotes based on the same written scope, so differences reflect the work and not misunderstandings." },
+        { "h": "Questions to ask every contractor", "bullets": ["Are you licensed and insured where required locally?", "Can you share recent references for similar work?", "Who will be on site day to day?", "How are changes priced and approved?", "What is the payment schedule?"] },
+        { "h": "Put it in a contract", "p": "A written contract should cover scope, price, schedule, payment stages and how changes are handled. Be cautious about large upfront payments." }
+      ],
+      "next": { "text": "Confirm the timeline and permits", "to": "plan-timeline-and-permits" },
+      "related": ["set-a-renovation-budget", "choose-renovation-materials"]
+    },
+    {
+      "slug": "plan-timeline-and-permits", "type": "educational", "stage": "Timeline",
+      "title": "Plan your renovation timeline and permits",
+      "summary": "Sequence the work, allow for lead times and check what approvals your project needs.",
+      "body": [
+        { "h": "Sequence the work", "p": "Ask your contractor for a schedule that shows the order of trades, material deliveries and inspection points. Structural, plumbing and electrical work normally comes before finishes." },
+        { "h": "Check permits early", "p": "Whether you need permits depends on your location and the type of work. Contact your local building authority before work starts, as approval times can affect the schedule." },
+        { "h": "Plan for living through it", "bullets": ["Decide which rooms stay usable", "Plan temporary kitchen or bathroom arrangements", "Agree working hours and access", "Build in buffer time for delays"] }
+      ],
+      "next": { "text": "Return to your budget and check it against the plan", "to": "set-a-renovation-budget" },
+      "related": ["hire-the-right-contractor", "choose-renovation-materials"]
+    }
+  ]
+}

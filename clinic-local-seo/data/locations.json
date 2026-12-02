@@ -1,0 +1,50 @@
+{
+  "domain": "https://www.example-clinic.org",
+  "organisation": { "name": "Riverside Community Clinic", "phone": "+44 20 7946 0000", "email": "info@example-clinic.org" },
+  "allowedCategories": ["Medical clinic", "Doctor", "Community health centre"],
+  "emergencyNote": "In an emergency call your local emergency number. Do not use this website for urgent medical advice.",
+  "locations": [
+    {
+      "slug": "riverside-north",
+      "name": "Riverside Community Clinic – North",
+      "street": "24 Canal Road", "city": "Leeds", "postcode": "LS2 7AA", "country": "GB",
+      "phone": "+44 113 496 0101", "email": "north@example-clinic.org",
+      "lat": 53.8031, "lng": -1.5402,
+      "category": "Medical clinic",
+      "acceptingNewPatients": true,
+      "bookingUrl": "https://www.example-clinic.org/locations/riverside-north/#book",
+      "hours": [
+        { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" },
+        { "days": ["Saturday"], "opens": "09:00", "closes": "13:00" }
+      ],
+      "access": ["Step-free entrance", "Accessible toilet", "Bus stops within 2 minutes' walk", "Limited on-street parking"],
+      "services": [
+        { "name": "General practice appointments", "description": "Consultations with a doctor or nurse for new and ongoing health concerns, by appointment." },
+        { "name": "Vaccinations", "description": "Routine and travel vaccinations are offered by appointment. Eligibility depends on your age and medical history." },
+        { "name": "Health checks", "description": "Routine health checks including blood pressure and general wellbeing reviews." }
+      ],
+      "about": "Our north branch sits beside the canal and serves residents of Meanwood, Chapel Allerton and the city centre. It is the larger of our two sites and has two consulting rooms and a nurse treatment room."
+    },
+    {
+      "slug": "riverside-south",
+      "name": "Riverside Community Clinic – South",
+      "street": "8 Station Parade", "city": "Leeds", "postcode": "LS11 5BB", "country": "GB",
+      "phone": "+44 113 496 0202", "email": "south@example-clinic.org",
+      "lat": 53.7822, "lng": -1.5563,
+      "category": "Medical clinic",
+      "acceptingNewPatients": true,
+      "bookingUrl": "https://www.example-clinic.org/locations/riverside-south/#book",
+      "hours": [
+        { "days": ["Monday", "Tuesday", "Thursday", "Friday"], "opens": "08:30", "closes": "17:30" },
+        { "days": ["Wednesday"], "opens": "08:30", "closes": "20:00" }
+      ],
+      "access": ["Level access from Station Parade", "Accessible toilet", "Five-minute walk from the railway station", "No on-site parking"],
+      "services": [
+        { "name": "General practice appointments", "description": "Appointments with a doctor or nurse at our south branch, including late appointments on Wednesday evenings." },
+        { "name": "Childhood immunisations", "description": "Routine childhood immunisations are given at set clinic sessions. Call the branch to check the next session." },
+        { "name": "Sexual health advice", "description": "Confidential advice and testing information from a trained nurse, by appointment." }
+      ],
+      "about": "Our south branch is next to Beeston station and serves Beeston, Holbeck and Hunslet. It is open late on Wednesdays for people who cannot attend during the day."
+    }
+  ]
+}
