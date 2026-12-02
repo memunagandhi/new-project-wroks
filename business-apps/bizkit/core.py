@@ -19,6 +19,7 @@ from flask import Flask, Response, abort, flash, g, redirect, render_template, r
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from . import charts as C
+from . import logos
 from . import fields as F
 
 MIN_PASSWORD, MIN_SECRET, SESSION_HOURS, PER_PAGE = 10, 24, 8, 25
@@ -151,7 +152,7 @@ def create_app(spec, config=None):
     def money(v):
         return "" if v is None else f"{currency}{v:,.2f}"
 
-    app.jinja_env.globals.update(csrf_token=csrf, spec=spec, label=label, input_type=F.input_type, current_user=user, money=money, now=now, ENT=ENT, portal_apps=cfg.get("PORTAL_APPS") or [])
+    app.jinja_env.globals.update(csrf_token=csrf, spec=spec, label=label, input_type=F.input_type, current_user=user, money=money, now=now, ENT=ENT, portal_apps=cfg.get("PORTAL_APPS") or [], logo=logos.badge)
 
     def cell(e, f, row):
         v = row[f["name"]]
@@ -236,6 +237,10 @@ def create_app(spec, config=None):
     def logout():
         session.clear()
         return redirect(url_for("login"))
+
+    @app.get("/logo.svg")
+    def logo_svg():
+        return Response(str(logos.badge_standalone(spec.get("slug", ""), 64)), mimetype="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
 
     @app.get("/healthz")
     def healthz():

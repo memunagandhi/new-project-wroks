@@ -24,6 +24,7 @@ Production needs `ADMIN_PASSWORD` (10+ characters) and `SECRET_KEY` (24+ charact
 - **Sign-in with roles.** `admin` can do everything. `staff` can add and edit records and run actions, but cannot delete records, manage users or run the billing run. Admins add users at `/users` and see an activity log at `/audit`.
 - **Security:** hashed passwords, CSRF token on every POST, login rate limit, 8-hour sessions, HttpOnly SameSite cookies, open-redirect protection, escaped output, spreadsheet-formula-safe CSV export, no-store caching, `noindex`, content security policy and frame protection.
 - **Screens:** dashboard with live numbers, list pages with search, filters, sorting and paging, add/edit forms with validation, per-record actions, CSV download of any list (it respects the current filter).
+- **Look:** every app has its own hand-drawn vector logo (nail bottle, dumbbell, truck, graduation cap, cloud, lotus, house, megaphone), its own colour palette in light and dark mode, a sticky navigation bar with an app switcher, and the logo as its browser-tab icon (`/logo.svg`). Logos are in `bizkit/logos.py`, palettes in `bizkit/static/style.css`; a test checks that every text and button colour pair keeps readable contrast.
 - **Data:** one SQLite file per app, with foreign keys on. A record that other records depend on cannot be deleted (you change its status instead).
 
 ## Ads Analytics (`/ads`)
@@ -41,6 +42,9 @@ Campaign analysis for **Facebook, Instagram, Google and LinkedIn** ads: spend, i
 - `tests/`: framework tests with a toy app, one test file per app, and tests for the combined server.
 
 To add an app, copy a file in `apps/`, define entities and fields, add rules as `validate`, `after_save` and `actions` functions, and register it in `wsgi.py`.
+
+## Security note on scripts
+The content security policy blocks inline scripts and styles, so confirm dialogs (delete, billing run) and the report-card Print button use `data-confirm`, `data-print` and a small `static/app.js` instead. Earlier versions used inline handlers, which the browser silently blocked, so those confirmations never appeared.
 
 ## Known limits (be honest with yourself before using it for real)
 - **SQLite and one server.** Fine for a small team. It is not built for many simultaneous writers, and on free hosting the file is erased on every deploy unless you attach a persistent disk. There is **no Postgres version yet**.

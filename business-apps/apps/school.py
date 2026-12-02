@@ -80,13 +80,13 @@ def mark_all_present(db, row, user, form):
 
 
 REPORT = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>Report card</title><style>body{font:15px/1.5 system-ui,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left}</style></head><body>
+<title>Report card</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><script src="{{ url_for('static', filename='app.js') }}" defer></script></head><body class="report">
 <h1>Report card</h1><p><b>{{ s['name'] }}</b> · Admission no. {{ s['admission_no'] }} · Class {{ s['class_name'] }}</p>
 <table><thead><tr><th>Exam</th><th>Subject</th><th>Date</th><th>Marks</th><th>Out of</th><th>%</th></tr></thead><tbody>
 {% for m in rows %}<tr><td>{{ m['exam'] }}</td><td>{{ m['subject'] }}</td><td>{{ m['date'] }}</td><td>{{ '%g' % m['marks'] }}</td><td>{{ m['max'] }}</td><td>{{ '%.1f' % m['pct'] }}</td></tr>{% else %}<tr><td colspan="6">No marks recorded yet.</td></tr>{% endfor %}
 </tbody></table>
 {% if rows %}<p><b>Overall:</b> {{ '%g' % total }} / {{ out_of }} = {{ '%.1f' % overall }}%</p>{% endif %}
-<p><button onclick="window.print()">Print</button> <a href="javascript:history.back()">Back</a></p></body></html>"""
+<p class="noprint"><button class="btn" data-print>Print</button> <a href="#" data-back>Back</a></p></body></html>"""
 
 
 def register(app, h):
@@ -104,7 +104,7 @@ def register(app, h):
 
 
 SPEC = {
-    "name": "School Manager", "slug": "school", "theme": "campus", "icon": "🎓", "currency": "₹", "register": register,
+    "name": "School Manager", "slug": "school", "theme": "campus", "currency": "₹", "register": register,
     "menu": ["students", "classes", "attendance", "exams", "marks", "fees", "fee_payments", "teachers", "subjects"],
     "entities": {
         "teachers": {"label": "Teachers", "singular": "Teacher", "table": "teachers", "title": "name", "list": ["name", "subject", "phone", "email"], "search": ["name", "subject"], "order": '"teachers".name',

@@ -147,7 +147,7 @@ def register(app, h):
 
 HUB_FILTER = {"name": "hub_id"}
 SPEC = {
-    "name": "Logistics Manager", "slug": "logistics", "theme": "ocean", "icon": "🚚", "currency": "₹", "register": register,
+    "name": "Logistics Manager", "slug": "logistics", "theme": "ocean", "currency": "₹", "register": register,
     "menu": ["shipments", "events", "vehicles", "drivers", "hubs"],
     "entities": {
         "hubs": {"label": "Hubs", "singular": "Hub", "table": "hubs", "title": "name", "list": ["code", "name", "city", "type"], "search": ["code", "name", "city"], "filters": ["type"], "order": '"hubs".code',

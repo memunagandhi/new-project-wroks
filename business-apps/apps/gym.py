@@ -76,7 +76,7 @@ def refresh(db):
 
 
 SPEC = {
-    "name": "Gym Manager", "slug": "gym", "theme": "ember", "icon": "🏋️", "currency": "₹", "refresh": refresh,
+    "name": "Gym Manager", "slug": "gym", "theme": "ember", "currency": "₹", "refresh": refresh,
     "menu": ["members", "payments", "checkins", "plans", "trainers"],
     "entities": {
         "plans": {"label": "Plans", "singular": "Plan", "table": "plans", "title": "name", "list": ["name", "price", "duration_days", "active"], "search": ["name"], "order": '"plans".price',

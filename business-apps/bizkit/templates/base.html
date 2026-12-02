@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{% block title %}{{ spec.name }}{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('logo_svg') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body{% if spec.theme %} class="theme-{{ spec.theme }}"{% endif %}>
 {% if current_user() %}
 {% set vk = (request.view_args or {}).get('key') %}
 <header class="top">
-  <a class="brand" href="{{ url_for('dashboard') }}"><span class="logo" aria-hidden="true">{{ spec.icon or '' }}</span>{{ spec.name }}</a>
+  <a class="brand" href="{{ url_for('dashboard') }}">{{ logo(spec.slug, 34) }}{{ spec.name }}</a>
   <nav class="links" aria-label="Main">
     <a href="{{ url_for('dashboard') }}"{% if request.endpoint == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
     {% for key in spec.menu %}<a href="{{ url_for('listing', key=key) }}"{% if vk == key %} aria-current="page"{% endif %}>{{ ENT[key].label }}</a>{% endfor %}
@@ -21,7 +23,7 @@
   <div class="tools">
     {% if portal_apps %}<details class="dd apps"><summary>Apps</summary><div class="panel" role="menu">
       <a href="/" class="all">All apps (marketplace)</a>
-      {% for path, title, icon in portal_apps %}<a href="/{{ path }}/"{% if path == spec.slug %} aria-current="true"{% endif %}><span aria-hidden="true">{{ icon }}</span> {{ title }}</a>{% endfor %}
+      {% for path, title in portal_apps %}<a href="/{{ path }}/"{% if path == spec.slug %} aria-current="true"{% endif %}>{{ logo(path, 22) }}<span>{{ title }}</span></a>{% endfor %}
     </div></details>{% endif %}
     <details class="dd who"><summary><span class="avatar" aria-hidden="true">{{ current_user()['username'][:1] | upper }}</span><span class="uname">{{ current_user()['username'] }}</span></summary><div class="panel">
       <p class="hint">Signed in as <b>{{ current_user()['username'] }}</b> ({{ current_user()['role'] }})</p>

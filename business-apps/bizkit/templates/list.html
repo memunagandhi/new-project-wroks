@@ -18,7 +18,7 @@
     <a href="{{ url_for('edit', key=key, row_id=r['id']) }}">Edit</a>
     {% for l in e.get('links', []) %}<a href="{{ url_for(l.endpoint, row_id=r['id']) }}">{{ l.label }}</a>{% endfor %}
     {% for a in actions %}{% if not a.when or a.when(r) %}<form method="post" action="{{ url_for('do_action', key=key, row_id=r['id'], action=a.name) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% for p in a.get('params', []) %}<input name="{{ p.name }}" placeholder="{{ p.label }}" {{ 'required' if p.required }} class="mini" aria-label="{{ p.label }}">{% endfor %}<button class="link">{{ a.label }}</button></form>{% endif %}{% endfor %}
-    {% if current_user()['role'] == 'admin' %}<form method="post" action="{{ url_for('delete', key=key, row_id=r['id']) }}" class="inline" onsubmit="return confirm('Delete this record?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">Delete</button></form>{% endif %}
+    {% if current_user()['role'] == 'admin' %}<form method="post" action="{{ url_for('delete', key=key, row_id=r['id']) }}" class="inline" data-confirm="Delete this record?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">Delete</button></form>{% endif %}
   </td></tr>
 {% else %}<tr><td colspan="{{ cols|length + 1 }}">No records found.</td></tr>{% endfor %}
 </tbody></table></div>

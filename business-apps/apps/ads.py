@@ -237,7 +237,7 @@ WEEK_SQL = """SELECT c.platform AS Platform,
   FROM campaigns c JOIN daily_stats d ON d.campaign_id = c.id WHERE d.day >= date('now','localtime','-13 days') GROUP BY c.platform ORDER BY c.platform"""
 
 SPEC = {
-    "name": "Ads Analytics", "slug": "ads", "theme": "teal", "icon": "📊", "currency": "₹", "register": register,
+    "name": "Ads Analytics", "slug": "ads", "theme": "teal", "currency": "₹", "register": register,
     "max_upload": MAX_UPLOAD + 64 * 1024, "menu": ["campaigns", "daily_stats"], "nav_extra": [{"label": "Import report", "endpoint": "import_data"}],
     "extra_sql": ["CREATE UNIQUE INDEX IF NOT EXISTS ux_stats_day ON daily_stats(campaign_id, day)"],
     "entities": {

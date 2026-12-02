@@ -2,12 +2,12 @@
 {% block title %}Sign in | {{ spec.name }}{% endblock %}
 {% block body %}
 <form method="post" class="card narrow">
-  <h1>{{ spec.icon }} {{ spec.name }}</h1>
+  <div class="loginhead">{{ logo(spec.slug, 56) }}<h1>{{ spec.name }}</h1></div>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label for="u">Username</label><input id="u" name="username" autocomplete="username" required autofocus>
   <label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required>
   {% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
   <button class="btn">Sign in</button>
 </form>
-{% if portal_apps %}<p class="hint" style="text-align:center"><a href="/">&larr; All apps</a></p>{% endif %}
+{% if portal_apps %}<p class="hint center"><a href="/">&larr; All apps</a></p>{% endif %}
 {% endblock %}
