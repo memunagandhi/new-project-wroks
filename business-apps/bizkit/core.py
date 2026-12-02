@@ -43,7 +43,7 @@ def create_app(spec, config=None):
     if len(cfg["SECRET_KEY"]) < MIN_SECRET:
         raise RuntimeError(f"Refusing to start: SECRET_KEY must be at least {MIN_SECRET} characters.")
     app.config.update(SECRET_KEY=cfg["SECRET_KEY"], PERMANENT_SESSION_LIFETIME=SESSION_HOURS * 3600, SESSION_COOKIE_HTTPONLY=True,
-                      SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=cfg["SESSION_COOKIE_SECURE"], SESSION_COOKIE_NAME=cfg["COOKIE_NAME"], MAX_CONTENT_LENGTH=256 * 1024)
+                      SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=cfg["SESSION_COOKIE_SECURE"], SESSION_COOKIE_NAME=cfg["COOKIE_NAME"], MAX_CONTENT_LENGTH=spec.get("max_upload", 256 * 1024))
     app.spec = spec
     ENT = spec["entities"]
     path = cfg["DATABASE_PATH"]
@@ -192,6 +192,10 @@ def create_app(spec, config=None):
     @app.errorhandler(403)
     def e403(_):
         return render_template("message.html", title="Not allowed", text="Your role cannot do that."), 403
+
+    @app.errorhandler(413)
+    def too_large(_e):
+        return render_template("message.html", title="File too large", text="That upload is larger than this app accepts. Use a smaller file."), 413
 
     @app.errorhandler(404)
     def e404(_):

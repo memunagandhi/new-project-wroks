@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Import report | {{ spec.name }}{% endblock %}
+{% block body %}
+<h1>Import a report</h1>
+<p class="hint">Download the performance report as CSV from Facebook/Instagram Ads Manager, Google Ads or LinkedIn Campaign Manager, then upload it here. This is a file upload, not a live connection to those platforms.</p>
+{% if errors %}<div class="flash err" role="alert"><b>Nothing was imported.</b> Fix these and upload again:<ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}{% if more %}<li>...and {{ more }} more.</li>{% endif %}</ul></div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="card form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="platform">Platform of this report (used when the file has no platform column)</label>
+  <select id="platform" name="platform"><option value="">Choose...</option>{% for p in platforms %}<option {{ 'selected' if p == chosen }}>{{ p }}</option>{% endfor %}</select>
+  <label for="report">CSV file (up to 2 MB)</label>
+  <input id="report" type="file" name="report" accept=".csv,text/csv" required>
+  <p><button class="btn" type="submit">Import</button></p>
+</form>
+<section class="card">
+  <h2>What the file needs</h2>
+  <p>One row per campaign per day, with columns for: <b>campaign name, date, impressions, clicks, spend</b>. Optional: <b>conversions</b> (or Results) and <b>revenue</b> (conversion value), and a <b>platform</b> column.</p>
+  <ul>
+    <li>Common names from the platforms are recognised (for example Campaign name, Day, Amount spent, Cost, Total spent, Conversions, Results). If a column is not found you will be told which one.</li>
+    <li>If a campaign and date already exist, the new numbers <b>replace</b> them, so importing an overlapping report twice does not double anything.</li>
+    <li>If any row has a problem, nothing is saved, and you see the row numbers.</li>
+    <li>Set the report breakdown to <b>Day</b> in the platform, otherwise there are no dates to import.</li>
+  </ul>
+  <p><a href="{{ url_for('import_template') }}">Download a sample file</a></p>
+</section>
+{% endblock %}

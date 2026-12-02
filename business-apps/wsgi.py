@@ -1,7 +1,7 @@
-"""One web server for all seven apps.
+"""One web server for all eight apps.
 
   /          a small page that links to each app (no data on it)
-  /nails  /gym  /logistics  /school  /saas  /studio  /leads      each app, with its own sign-in, cookie and database file
+  /nails  /gym  /logistics  /school  /saas  /studio  /leads  /ads      each app, with its own sign-in, cookie and database file
 
 Production:  gunicorn wsgi:application
 Local:       python run.py            (all apps)   or   python run.py gym    (one app)
@@ -20,6 +20,7 @@ APPS = {  # path: (title, module, description, icon, accent colour for the marke
     "school": ("School Manager", "apps.school", "Students, attendance, marks, report cards and fees.", "🎓", "#1d6b46"),
     "saas": ("SaaS Admin", "apps.saas_admin", "Customers, plans, subscriptions, invoices, MRR and churn.", "☁️", "#6d3fd6"),
     "studio": ("Studio CRM", "apps.studio", "Fitness studio staff portal: enquiries, members, plans, payments and attendance.", "🧘", "#c8323f"),
+    "ads": ("Ads Analytics", "apps.ads", "Facebook, Instagram, Google and LinkedIn campaigns: import reports, see spend, CTR, cost per conversion and ROAS.", "📊", "#0f766e"),
     "leads": ("Property Lead Inbox", "apps.property_leads", "Lead stages, next actions, follow-ups and a public enquiry form.", "🏠", "#1e3a8a"),
 }
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Business app marketplace</title>

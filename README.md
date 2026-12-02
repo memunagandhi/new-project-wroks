@@ -29,7 +29,7 @@ Sample concept projects (single-file dashboards and tools). Open any `index.html
 | `ecommerce-seo-demo` | Ecommerce SEO: one address per page, canonicals, redirects, filters that create no URLs, with an HTTP checker and tests (Node server, no dependencies) |
 | `ir-dashboard` | Password-protected Flask dashboard that scores which passage best answers a search question (local lexical engine, history, Excel export, tests) |
 | `rag-seo-brief` | Streamlit app: keyword to SEO content brief, grounded in 25 notes via BM25 + vector search with rank fusion (rule-based writer, 21 tests) |
-| `business-apps` | Seven working Flask apps on one small framework: nail art parlour, gym, logistics, school, SaaS admin, fitness studio CRM and property lead inbox (login with roles, database, business rules, tests). See its DEPLOY.md |
+| `business-apps` | Eight working Flask apps on one small framework: nail art parlour, gym, logistics, school, SaaS admin, fitness studio CRM, property lead inbox and ads analytics (Facebook, Instagram, Google, LinkedIn) (login with roles, database, business rules, tests). See its DEPLOY.md |
 | `static-sites` | Six fictional static sites (renovation quote, café, accountant, fashion atelier, lookbook, fitness studio) with a shared builder, audit and 60 jsdom checks. Forms are front-end demos and send nothing |
 | `clinic-website` | Flask site for a fictional three-branch clinic with an appointment enquiry form, IST opening status and admin page (27 tests) |
 | `fashion-store` | Flask store with server-side pricing, atomic stock, COD and test-gateway online payment, seller dashboard and photo upload (49 tests). Razorpay live checkout is not included |

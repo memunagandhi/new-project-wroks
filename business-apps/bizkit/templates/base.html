@@ -15,6 +15,7 @@
   <nav class="links" aria-label="Main">
     <a href="{{ url_for('dashboard') }}"{% if request.endpoint == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
     {% for key in spec.menu %}<a href="{{ url_for('listing', key=key) }}"{% if vk == key %} aria-current="page"{% endif %}>{{ ENT[key].label }}</a>{% endfor %}
+    {% for l in spec.nav_extra or [] %}<a href="{{ url_for(l.endpoint) }}"{% if request.endpoint == l.endpoint %} aria-current="page"{% endif %}>{{ l.label }}</a>{% endfor %}
     {% if current_user()['role'] == 'admin' %}<a href="{{ url_for('users') }}"{% if request.endpoint == 'users' %} aria-current="page"{% endif %}>Users</a><a href="{{ url_for('audit_log') }}"{% if request.endpoint == 'audit_log' %} aria-current="page"{% endif %}>Activity</a>{% endif %}
   </nav>
   <div class="tools">

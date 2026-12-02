@@ -13,7 +13,7 @@ Five working internal apps on one small framework (`bizkit`): Flask, SQLite, ser
 ## Run it
 ```
 pip install -r requirements.txt
-python run.py            # all seven apps on http://127.0.0.1:5000 (demo data on)
+python run.py            # all eight apps on http://127.0.0.1:5000 (demo data on)
 python run.py gym        # just one app
 python -m unittest discover -s tests      # 72 tests
 ```
@@ -26,8 +26,14 @@ Production needs `ADMIN_PASSWORD` (10+ characters) and `SECRET_KEY` (24+ charact
 - **Screens:** dashboard with live numbers, list pages with search, filters, sorting and paging, add/edit forms with validation, per-record actions, CSV download of any list (it respects the current filter).
 - **Data:** one SQLite file per app, with foreign keys on. A record that other records depend on cannot be deleted (you change its status instead).
 
+## Ads Analytics (`/ads`)
+Campaign analysis for **Facebook, Instagram, Google and LinkedIn** ads: spend, impressions, clicks, CTR, cost per click, conversions, cost per conversion and ROAS (30 days), a platform comparison, this week vs last week, campaigns ranked by ROAS, and a "needs attention" list (active campaigns that spent 1000+ in 14 days with no conversions, or whose cost per conversion rose more than 50%).
+- **Data comes in by CSV upload** (or typing daily rows). It is **not connected live** to the ad platforms: that needs each platform's API access and approval, which this project does not have. Re-importing an overlapping report replaces the same campaign-and-day rows, so nothing is counted twice, and a file with any bad row saves nothing.
+- Column names in platform exports change over time. Common names are recognised, and the importer says which column it could not find. **This has been tested with sample files written to match typical exports, not with real downloads from your accounts**, so try one real file first.
+- Conversions and revenue are whatever the platform recorded. The app does the arithmetic and cannot verify them. There are no charts yet, only tables and cards.
+
 ## One server or many
-`wsgi.py` mounts all seven apps in one process under `/nails`, `/gym`, `/logistics`, `/school`, `/saas`, `/studio`, `/leads`. Each has its own cookie and database file, so signing in to one does not sign in to another. Use `ENABLED_APPS=gym,school` to serve only some.
+`wsgi.py` mounts all eight apps in one process under `/nails`, `/gym`, `/logistics`, `/school`, `/saas`, `/studio`, `/leads`, `/ads`. Each has its own cookie and database file, so signing in to one does not sign in to another. Use `ENABLED_APPS=gym,school` to serve only some.
 
 ## How the code is organised
 - `bizkit/`: the framework. `core.py` (routes, auth, CRUD, export), `fields.py` (field types and validation), templates and CSS.

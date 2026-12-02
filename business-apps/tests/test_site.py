@@ -25,7 +25,7 @@ class Site(unittest.TestCase):
         tok = re.search(r'name="csrf_token" value="([^"]+)"', page).group(1)
         return self.c.post(f"{prefix}/login", data={"username": "admin", "password": ADMIN_PW, "csrf_token": tok})
 
-    def test_portal_lists_all_seven_apps_and_has_no_data(self):
+    def test_portal_lists_all_apps_and_has_no_data(self):
         page = self.c.get("/").get_data(as_text=True)
         for path in wsgi.APPS:
             self.assertIn(f'href="/{path}/"', page)
@@ -33,13 +33,13 @@ class Site(unittest.TestCase):
         self.assertEqual(self.c.get("/healthz").status_code, 200)
 
     def test_every_app_has_its_own_theme_and_icon(self):
-        themes = {"nails": "pink", "gym": "ember", "logistics": "ocean", "school": "campus", "saas": "violet", "studio": "coral", "leads": "gold"}
+        themes = {"nails": "pink", "gym": "ember", "logistics": "ocean", "school": "campus", "saas": "violet", "studio": "coral", "leads": "gold", "ads": "teal"}
         self.assertEqual(set(themes), set(wsgi.APPS))
         for path, theme in themes.items():
             page = self.c.get(f"/{path}/login").get_data(as_text=True)
             self.assertIn(f'class="theme-{theme}"', page, path)
             self.assertIn('href="/">', page)                       # way back to the marketplace
-        self.assertEqual(len(set(themes.values())), 7)             # no two apps share a theme
+        self.assertEqual(len(set(themes.values())), 8)             # no two apps share a theme
 
     def test_nav_has_app_switcher_active_link_and_user_menu(self):
         for path in wsgi.APPS:
@@ -97,7 +97,7 @@ class Site(unittest.TestCase):
 
     def test_databases_are_separate_files(self):
         files = sorted(f for f in os.listdir(self.tmp.name) if f.endswith(".db"))
-        self.assertEqual(files, ["gym.db", "leads.db", "logistics.db", "nails.db", "saas.db", "school.db", "studio.db"])
+        self.assertEqual(files, ["ads.db", "gym.db", "leads.db", "logistics.db", "nails.db", "saas.db", "school.db", "studio.db"])
 
     def test_public_tracking_page_works_under_its_prefix(self):
         page = self.c.get("/logistics/track").get_data(as_text=True)
