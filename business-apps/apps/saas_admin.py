@@ -163,7 +163,7 @@ def register(app, h):
 
 
 SPEC = {
-    "name": "SaaS Admin", "slug": "saas", "currency": "$", "register": register, "refresh": refresh,
+    "name": "SaaS Admin", "slug": "saas", "theme": "violet", "icon": "☁️", "currency": "$", "register": register, "refresh": refresh,
     "menu": ["customers", "subscriptions", "invoices", "plans"],
     "entities": {
         "plans": {"label": "Plans", "singular": "Plan", "table": "plans", "title": "name", "list": ["name", "price_monthly", "price_yearly", "max_seats", "active"], "search": ["name"], "order": '"plans".price_monthly',

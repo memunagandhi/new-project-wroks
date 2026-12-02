@@ -150,7 +150,7 @@ def create_app(spec, config=None):
     def money(v):
         return "" if v is None else f"{currency}{v:,.2f}"
 
-    app.jinja_env.globals.update(csrf_token=csrf, spec=spec, label=label, input_type=F.input_type, current_user=user, money=money, now=now, ENT=ENT)
+    app.jinja_env.globals.update(csrf_token=csrf, spec=spec, label=label, input_type=F.input_type, current_user=user, money=money, now=now, ENT=ENT, portal_apps=cfg.get("PORTAL_APPS") or [])
 
     def cell(e, f, row):
         v = row[f["name"]]

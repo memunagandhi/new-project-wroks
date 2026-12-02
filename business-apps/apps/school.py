@@ -104,7 +104,7 @@ def register(app, h):
 
 
 SPEC = {
-    "name": "School Manager", "slug": "school", "currency": "₹", "register": register,
+    "name": "School Manager", "slug": "school", "theme": "campus", "icon": "🎓", "currency": "₹", "register": register,
     "menu": ["students", "classes", "attendance", "exams", "marks", "fees", "fee_payments", "teachers", "subjects"],
     "entities": {
         "teachers": {"label": "Teachers", "singular": "Teacher", "table": "teachers", "title": "name", "list": ["name", "subject", "phone", "email"], "search": ["name", "subject"], "order": '"teachers".name',

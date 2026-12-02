@@ -70,7 +70,7 @@ def refresh(db):
 
 
 SPEC = {
-    "name": "Studio CRM", "slug": "studio", "currency": "₹", "refresh": refresh,
+    "name": "Studio CRM", "slug": "studio", "theme": "coral", "icon": "🧘", "currency": "₹", "refresh": refresh,
     "menu": ["enquiries", "members", "payments", "attendance", "plans"],
     "entities": {
         "plans": {"label": "Membership plans", "singular": "Plan", "table": "plans", "title": "name", "list": ["name", "price", "period_days", "active"], "search": ["name"], "order": '"plans".price',

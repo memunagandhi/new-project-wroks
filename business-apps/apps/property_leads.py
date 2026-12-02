@@ -147,7 +147,7 @@ def register(app, h):
 
 
 SPEC = {
-    "name": "Property Lead Inbox", "slug": "leads", "currency": "₹", "register": register,
+    "name": "Property Lead Inbox", "slug": "leads", "theme": "gold", "icon": "🏠", "currency": "₹", "register": register,
     "menu": ["leads", "notes", "advisors"],
     "entities": {
         "advisors": {"label": "Advisors", "singular": "Advisor", "table": "advisors", "title": "name", "list": ["name", "phone", "email"], "search": ["name"], "order": '"advisors".name',

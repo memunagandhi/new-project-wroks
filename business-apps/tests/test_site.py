@@ -32,6 +32,44 @@ class Site(unittest.TestCase):
         self.assertNotIn("Aarav", page)
         self.assertEqual(self.c.get("/healthz").status_code, 200)
 
+    def test_every_app_has_its_own_theme_and_icon(self):
+        themes = {"nails": "pink", "gym": "ember", "logistics": "ocean", "school": "campus", "saas": "violet", "studio": "coral", "leads": "gold"}
+        self.assertEqual(set(themes), set(wsgi.APPS))
+        for path, theme in themes.items():
+            page = self.c.get(f"/{path}/login").get_data(as_text=True)
+            self.assertIn(f'class="theme-{theme}"', page, path)
+            self.assertIn('href="/">', page)                       # way back to the marketplace
+        self.assertEqual(len(set(themes.values())), 7)             # no two apps share a theme
+
+    def test_nav_has_app_switcher_active_link_and_user_menu(self):
+        for path in wsgi.APPS:
+            self.login(f"/{path}")
+            page = self.c.get(f"/{path}/").get_data(as_text=True)
+            self.assertIn('aria-current="page">Dashboard', page, path)
+            for other in wsgi.APPS:
+                self.assertIn(f'href="/{other}/"', page, (path, other))        # switcher lists every app
+            self.assertIn(f'href="/{path}/" aria-current="true"', page)         # and marks the current one
+            self.assertIn("Sign out", page); self.assertIn('class="avatar"', page)
+
+    def test_active_link_follows_the_page(self):
+        self.login("/gym")
+        page = self.c.get("/gym/e/members/").get_data(as_text=True)
+        self.assertIn('aria-current="page">Members', page); self.assertNotIn('aria-current="page">Dashboard', page)
+
+    def test_marketplace_cards_have_colour_and_link(self):
+        page = self.c.get("/").get_data(as_text=True)
+        self.assertIn("Business app marketplace", page)
+        for path, spec in wsgi.APPS.items():
+            self.assertIn(f'style="--c:{spec[4]}"', page); self.assertIn(f'aria-label="Open {spec[0]}"', page)
+
+    def test_single_app_mode_has_no_switcher(self):
+        import importlib
+        app = importlib.import_module("apps.gym").create_app({"DATABASE_PATH": os.path.join(self.tmp.name, "solo.db"), "SEED_DEMO": True})
+        c = app.test_client(); page = c.get("/login").get_data(as_text=True)
+        tok = re.search(r'name="csrf_token" value="([^"]+)"', page).group(1)
+        c.post("/login", data={"username": "admin", "password": ADMIN_PW, "csrf_token": tok})
+        self.assertNotIn("class=\"dd apps\"", c.get("/").get_data(as_text=True))
+
     def test_each_app_is_mounted_and_protected(self):
         for path in wsgi.APPS:
             r = self.c.get(f"/{path}/")

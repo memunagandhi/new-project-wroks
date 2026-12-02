@@ -9,14 +9,24 @@
 </head>
 <body{% if spec.theme %} class="theme-{{ spec.theme }}"{% endif %}>
 {% if current_user() %}
+{% set vk = (request.view_args or {}).get('key') %}
 <header class="top">
-  <a class="brand" href="{{ url_for('dashboard') }}">{{ spec.name }}</a>
-  <nav aria-label="Main">
-    <a href="{{ url_for('dashboard') }}">Dashboard</a>
-    {% for key in spec.menu %}<a href="{{ url_for('listing', key=key) }}">{{ ENT[key].label }}</a>{% endfor %}
-    {% if current_user()['role'] == 'admin' %}<a href="{{ url_for('users') }}">Users</a><a href="{{ url_for('audit_log') }}">Activity</a>{% endif %}
-    <form method="post" action="{{ url_for('logout') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">Sign out ({{ current_user()['username'] }})</button></form>
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="logo" aria-hidden="true">{{ spec.icon or '' }}</span>{{ spec.name }}</a>
+  <nav class="links" aria-label="Main">
+    <a href="{{ url_for('dashboard') }}"{% if request.endpoint == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
+    {% for key in spec.menu %}<a href="{{ url_for('listing', key=key) }}"{% if vk == key %} aria-current="page"{% endif %}>{{ ENT[key].label }}</a>{% endfor %}
+    {% if current_user()['role'] == 'admin' %}<a href="{{ url_for('users') }}"{% if request.endpoint == 'users' %} aria-current="page"{% endif %}>Users</a><a href="{{ url_for('audit_log') }}"{% if request.endpoint == 'audit_log' %} aria-current="page"{% endif %}>Activity</a>{% endif %}
   </nav>
+  <div class="tools">
+    {% if portal_apps %}<details class="dd apps"><summary>Apps</summary><div class="panel" role="menu">
+      <a href="/" class="all">All apps (marketplace)</a>
+      {% for path, title, icon in portal_apps %}<a href="/{{ path }}/"{% if path == spec.slug %} aria-current="true"{% endif %}><span aria-hidden="true">{{ icon }}</span> {{ title }}</a>{% endfor %}
+    </div></details>{% endif %}
+    <details class="dd who"><summary><span class="avatar" aria-hidden="true">{{ current_user()['username'][:1] | upper }}</span><span class="uname">{{ current_user()['username'] }}</span></summary><div class="panel">
+      <p class="hint">Signed in as <b>{{ current_user()['username'] }}</b> ({{ current_user()['role'] }})</p>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost">Sign out</button></form>
+    </div></details>
+  </div>
 </header>
 {% endif %}
 <main>
