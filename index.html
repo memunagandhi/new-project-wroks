@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Showcase</title>
+<style>
+:root{--bg:#f5f6f8;--ink:#1b2430;--mute:#5d6b7c;--line:#dde2e8;--accent:#3b5bdb}
+@media(prefers-color-scheme:dark){:root{--bg:#10151c;--ink:#e8edf3;--mute:#9aa7b6;--line:#26303c;--accent:#7c93ff}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:32px 16px}h1{margin:0 0 4px}p.s{color:var(--mute);margin:0 0 24px}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+a.c{display:block;border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--bg) 70%,#fff3)}
+a.c:hover{border-color:var(--accent)}a.c b{color:var(--accent);display:block}a.c span{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body><main>
+<h1>Project Showcase</h1><p class="s">Sample concept dashboards and tools. Data is stored in your own browser.</p>
+<ul>
+<li><a class="c" href="industrial-parts-catalogue/"><b>Industrial Parts Catalogue</b><span>Searchable catalogue with compare and quote form</span></a></li>
+<li><a class="c" href="textile-dashboard/"><b>Textile Stock &amp; Dispatch</b><span>Stock, dispatch orders, challan print, CSV/Excel export</span></a></li>
+<li><a class="c" href="enquiry-pipeline/"><b>Website → CRM Pipeline</b><span>Enquiry routing, CRM queue and email setup</span></a></li>
+<li><a class="c" href="content-publishing-admin-workspace/"><b>Content Publishing Admin</b><span>Content publishing workspace</span></a></li>
+<li><a class="c" href="salon-appointment-admin/"><b>Salon Appointment Admin</b><span>Appointment management</span></a></li>
+<li><a class="c" href="seo-foundation/dist/"><b>Technical SEO Foundation</b><span>Generated sample site (see README for the build and audit scripts)</span></a></li>
+</ul>
+</main></body></html>
