@@ -18,6 +18,7 @@ from functools import wraps
 from flask import Flask, Response, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from . import charts as C
 from . import fields as F
 
 MIN_PASSWORD, MIN_SECRET, SESSION_HOURS, PER_PAGE = 10, 24, 8, 25
@@ -254,7 +255,8 @@ def create_app(spec, config=None):
             cur = db().execute(t["sql"])
             cols = [x[0] for x in cur.description]
             tables.append({"title": t["title"], "columns": t.get("columns") or cols, "rows": [[(money(r[i]) if (t.get("money") and cols[i] in t["money"]) else r[i]) for i in range(len(cols))] for r in cur.fetchall()]})
-        return render_template("dashboard.html", cards=cards, tables=tables, buttons=d.get("buttons", []))
+        chart_list = [C.render(c, db().execute(c["sql"]).fetchall(), currency) for c in d.get("charts", [])]
+        return render_template("dashboard.html", cards=cards, tables=tables, buttons=d.get("buttons", []), charts=chart_list)
 
     def fmt(v, kind):
         if v is None:

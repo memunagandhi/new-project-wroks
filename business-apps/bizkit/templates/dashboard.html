@@ -3,6 +3,11 @@
 {% block body %}
 <div class="bar"><h1>Dashboard</h1>{% for b in buttons %}<form method="post" action="{{ url_for(b.endpoint) }}" class="inline"{% if b.confirm %} onsubmit="return confirm('{{ b.confirm }}')"{% endif %}><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost">{{ b.label }}</button></form>{% endfor %}</div>
 <div class="cards">{% for c in cards %}<div class="card stat"><small>{{ c.label }}</small><b>{{ c.value }}</b>{% if c.hint %}<span class="hint">{{ c.hint }}</span>{% endif %}</div>{% endfor %}</div>
+{% if charts %}<div class="charts">{% for c in charts %}
+<section class="card chart{{ ' wide' if c.wide }}"><h2>{{ c.title }}</h2>
+{% if c.empty %}<p class="hint">No data yet for this chart.</p>{% else %}{{ c.svg }}
+{% if c.legend %}<ul class="legend">{% for name, cls, dash in c.legend %}<li><svg width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><line class="{{ cls }} ln" x1="2" x2="32" y1="5" y2="5"{% if dash %} stroke-dasharray="{{ dash }}"{% endif %}/></svg> {{ name }}</li>{% endfor %}</ul>{% endif %}{% endif %}
+{% if c.note %}<p class="hint">{{ c.note }}</p>{% endif %}</section>{% endfor %}</div>{% endif %}
 {% for t in tables %}
 <section class="card"><h2>{{ t.title }}</h2>
 <div class="tw"><table><thead><tr>{% for c in t.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>

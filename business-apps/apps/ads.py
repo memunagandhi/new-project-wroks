@@ -254,6 +254,16 @@ SPEC = {
                                    {"name": "conversions", "type": "int", "min": 0, "default": 0}, {"name": "revenue", "type": "money", "min": 0, "default": 0, "label": "Revenue (conversion value)"}]},
     },
     "dashboard": {
+        "charts": [
+            {"title": "Daily spend by platform (last 30 days)", "kind": "line", "format": "money", "series_order": PLATFORMS,
+             "sql": f"SELECT d.day, c.platform, ROUND(SUM(d.spend),2) FROM daily_stats d JOIN campaigns c ON c.id = d.campaign_id WHERE {W30} GROUP BY d.day, c.platform ORDER BY d.day"},
+            {"title": "Spend by platform", "kind": "bars", "format": "money", "series_order": PLATFORMS,
+             "sql": f"SELECT c.platform, ROUND(SUM(d.spend),2) FROM daily_stats d JOIN campaigns c ON c.id = d.campaign_id WHERE {W30} GROUP BY c.platform ORDER BY SUM(d.spend) DESC"},
+            {"title": "Click-through rate by platform", "kind": "bars", "format": "pct", "series_order": PLATFORMS, "note": "Higher is not always better: compare within a platform over time, since typical rates differ a lot between platforms.",
+             "sql": f"SELECT c.platform, 100.0*SUM(d.clicks)/NULLIF(SUM(d.impressions),0) FROM daily_stats d JOIN campaigns c ON c.id = d.campaign_id WHERE {W30} GROUP BY c.platform ORDER BY c.platform"},
+            {"title": "Cost per conversion by platform", "kind": "bars", "format": "money", "series_order": PLATFORMS, "none_text": "no conversions", "note": "Lower is better. A platform with no recorded conversions has no cost per conversion.",
+             "sql": f"SELECT c.platform, SUM(d.spend)/NULLIF(SUM(d.conversions),0) FROM daily_stats d JOIN campaigns c ON c.id = d.campaign_id WHERE {W30} GROUP BY c.platform ORDER BY c.platform"},
+        ],
         "cards": [
             {"label": "Spend (30 days)", "format": "money", "sql": TOTAL("SUM(d.spend)")},
             {"label": "Impressions (30 days)", "sql": TOTAL("SUM(d.impressions)")},
