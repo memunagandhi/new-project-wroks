@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Salon Appointment Admin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b4a7e'/><stop offset='1' stop-color='%23c9788f'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(%23g)'/><g stroke='white' stroke-width='2' stroke-linecap='round' fill='none'><circle cx='10' cy='10' r='3'/><circle cx='10' cy='22' r='3'/><path d='M12.5 12l11 10M12.5 20l11-10'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,6 +24,8 @@ html{scroll-behavior:smooth}
 body{margin:0;font:14.5px/1.45 Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;
   background:radial-gradient(900px 500px at 8% -10%,var(--accent),transparent 60%),radial-gradient(700px 500px at 100% 0,rgba(201,120,143,.18),transparent 60%),var(--bg);
   background-attachment:fixed;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800' fill='none'><g stroke='%238b4a7e' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'><circle cx='960' cy='150' r='34'/><circle cx='960' cy='270' r='34'/><path d='M985 172l130 110M985 248l130-110'/></g><g stroke='%23c9788f' stroke-opacity='.16' stroke-width='2'><circle cx='110' cy='650' r='140'/><circle cx='110' cy='650' r='90'/></g><path d='M0 770C200 710 400 810 600 750S1000 710 1200 770' stroke='%238b4a7e' stroke-opacity='.14' stroke-width='2'/><g fill='%23c9788f' fill-opacity='.25'><path d='M600 80l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/><path d='M180 220l4 10 10 4-10 4-4 10-4-10-10-4 10-4z'/><path d='M1080 600l4 10 10 4-10 4-4 10-4-10-10-4 10-4z'/></g></svg>") center/cover no-repeat}
+[data-theme=dark] body::before{opacity:.7}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--solid);border-radius:12px;padding:8px 13px;transition:.15s}
@@ -120,7 +123,7 @@ kbd{background:var(--bg2);border-radius:6px;padding:1px 6px;font-size:11px;borde
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><div class="logo">✂</div><div><h1>Lumière Salon</h1><small id="sub">Appointment admin</small></div></div>
+    <div class="brand"><div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="9" r="3.5"/><circle cx="9" cy="23" r="3.5"/><path d="M12 11.5l15 12M12 20.5l15-12"/></svg></div><div><h1>Lumière Salon</h1><small id="sub">Appointment admin</small></div></div>
     <div class="tools">
       <div class="search"><span>🔍</span><input id="q" placeholder="Search name, phone, note…  ( / )" aria-label="Search"></div>
       <div class="seg" id="view"><button data-v="timeline" class="on">Timeline</button><button data-v="list">List</button></div>

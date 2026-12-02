@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Content Publishing Workspace</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%233b5bdb'/><stop offset='1' stop-color='%237048e8'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(%23g)'/><path d='M9 23l1-4 9-9 3 3-9 9z' fill='white'/><path d='M20.5 8.5l1.2-1.2a1.5 1.5 0 012.1 0l.9.9a1.5 1.5 0 010 2.1l-1.2 1.2z' fill='white' fill-opacity='.7'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,6 +21,8 @@
 *{box-sizing:border-box}
 body{margin:0;font:14.5px/1.5 Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;
  background:radial-gradient(900px 500px at 0 -10%,var(--accent),transparent 60%),radial-gradient(700px 500px at 100% 0,rgba(112,72,232,.14),transparent 60%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800' fill='none'><g stroke='%233b5bdb' stroke-opacity='.14' stroke-width='2'><rect x='900' y='80' width='170' height='220' rx='16' transform='rotate(12 985 190)'/><rect x='930' y='110' width='170' height='220' rx='16' transform='rotate(-6 1015 220)'/><path d='M960 170h90M960 200h90M960 230h60'/></g><g stroke='%237048e8' stroke-opacity='.12' stroke-width='2'><circle cx='120' cy='640' r='140'/><circle cx='120' cy='640' r='90'/></g><path d='M0 760C200 700 400 800 600 740S1000 700 1200 760' stroke='%233b5bdb' stroke-opacity='.14' stroke-width='2'/><g fill='%237048e8' fill-opacity='.18'><circle cx='640' cy='90' r='4'/><circle cx='670' cy='110' r='3'/><circle cx='80' cy='200' r='4'/><circle cx='1120' cy='560' r='4'/></g></svg>") center/cover no-repeat}
+[data-theme=dark] body::before{opacity:.7}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--solid);border-radius:12px;padding:8px 13px;transition:.15s}
@@ -100,7 +103,7 @@ kbd{background:var(--accent);border-radius:6px;padding:1px 6px;font-size:11px}
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><div class="logo">✎</div><div><h1>Publishing Workspace</h1><small>Drafts · review · published</small></div></div>
+    <div class="brand"><div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="#fff"><path d="M7 25l1.2-4.8L19 9.4l3.6 3.6L11.8 23.8z"/><path d="M21 7.4l1.4-1.4a1.8 1.8 0 012.5 0l1.1 1.1a1.8 1.8 0 010 2.5L24.6 11z" fill-opacity=".7"/></svg></div><div><h1>Publishing Workspace</h1><small>Drafts · review · published</small></div></div>
     <div class="tools">
       <input class="search" id="q" placeholder="Search pages…  ( / )" aria-label="Search">
       <div class="seg" id="nav"><button data-v="board" class="on">Board</button><button data-v="handoff">Reviewer hand-off</button></div>
