@@ -7,7 +7,7 @@
 <title>{% block title %}{{ spec.name }}{% endblock %}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body{% if spec.theme %} class="theme-{{ spec.theme }}"{% endif %}>
 {% if current_user() %}
 <header class="top">
   <a class="brand" href="{{ url_for('dashboard') }}">{{ spec.name }}</a>

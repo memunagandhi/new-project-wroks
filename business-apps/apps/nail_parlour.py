@@ -60,7 +60,7 @@ def _paid(db, row, user, form):
 
 
 SPEC = {
-    "name": "Nail Art Parlour", "slug": "nails", "currency": "₹",
+    "name": "Nail Art Parlour", "slug": "nails", "theme": "pink", "currency": "₹",
     "menu": ["appointments", "clients", "services", "technicians"],
     "entities": {
         "services": {"label": "Services", "singular": "Service", "table": "services", "title": "name", "list": ["name", "category", "duration_min", "price", "active"], "search": ["name"], "filters": ["category"], "order": '"services".name',
