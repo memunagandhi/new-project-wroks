@@ -113,7 +113,7 @@ class ChartsOnDashboard(unittest.TestCase):
 
     def test_charts_add_no_scripts_and_other_apps_are_unchanged(self):
         self.stat("G", D(1), 1000, 50, 300, 5, "Google")
-        self.assertIsNone(re.search(r"<script(?![^>]*src=)", self.a.text("/")))          # only the external app.js, no inline script
+        self.assertIsNone(re.search(r"<script(?![^>]*src=)", self.a.text("/")))          # only the external app.js, no inline script
         from apps.gym import create_app as gym
         g = make_app(gym, seed=True); c = Client(g); c.login()
         try:
