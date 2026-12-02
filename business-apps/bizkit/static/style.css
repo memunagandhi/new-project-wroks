@@ -76,3 +76,13 @@ h1,h2{letter-spacing:-.01em}h1{font-weight:800}main{padding-top:22px}
 body.report{background:#fff;color:#111;font:15px/1.5 system-ui,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px}body.report table{border-collapse:collapse;width:100%;min-width:0}body.report th,body.report td{border:1px solid #ccc;padding:6px 8px;color:#111}
 @media print{.noprint{display:none}header.top{display:none}}
 @media(prefers-reduced-motion:no-preference){.card,.btn{transition:box-shadow .15s,filter .15s}}
+
+/* themed background graphics: one SVG tile per app theme */
+body.theme-pink{background:url(bg-pink.svg) 0 0/260px 260px repeat,linear-gradient(180deg,var(--h1) 0,var(--bg) 240px) no-repeat,var(--bg)}
+body.theme-ember{background:url(bg-ember.svg) 0 0/260px 260px repeat,linear-gradient(180deg,var(--h1) 0,var(--bg) 240px) no-repeat,var(--bg)}
+body.theme-ocean{background:url(bg-ocean.svg) 0 0/260px 260px repeat,linear-gradient(180deg,var(--h1) 0,var(--bg) 240px) no-repeat,var(--bg)}
+body.theme-campus{background:url(bg-campus.svg) 0 0/260px 260px repeat,linear-gradient(180deg,var(--h1) 0,var(--bg) 240px) no-repeat,var(--bg)}
+body.theme-violet{background:url(bg-violet.svg) 0 0/260px 260px repeat,linear-gradient(180deg,var(--h1) 0,var(--bg) 240px) no-repeat,var(--bg)}
+body.theme-coral{background:url(bg-coral.svg) 0 0/260px 260px repeat,linear-gradient(180deg,var(--h1) 0,var(--bg) 240px) no-repeat,var(--bg)}
+body.theme-gold{background:url(bg-gold.svg) 0 0/260px 260px repeat,linear-gradient(180deg,var(--h1) 0,var(--bg) 240px) no-repeat,var(--bg)}
+body.theme-teal{background:url(bg-teal.svg) 0 0/260px 260px repeat,linear-gradient(180deg,var(--h1) 0,var(--bg) 240px) no-repeat,var(--bg)}
