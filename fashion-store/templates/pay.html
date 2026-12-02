@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block main %}<h1>Test payment</h1><p>Order {{ o.number }} · ₹{{ o.total }}. This is a built-in test gateway: no real money moves.</p>
+<form method="post" action="{{ url_for('pay_complete', number=o.number) }}" class="form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn" name="outcome" value="success">Pay ₹{{ o.total }}</button>
+<button class="btn ghost" name="outcome" value="fail">Fail the payment</button></form>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block main %}<h1>Order {{ o.number }}</h1>
+{% if o.cancelled %}<p class="err">This order was cancelled{% if o.cancel_reason %}: {{ o.cancel_reason }}{% endif %}.</p>
+{% else %}<ol class="stages">{% for s in STAGES %}<li class="{{ 'done' if loop.index0 <= o.stage_index }}">{{ s }}</li>{% endfor %}</ol>{% endif %}
+<p>Payment: <strong>{{ {'cod':'Cash on delivery','pending':'Waiting for payment','paid':'Paid','failed':'Payment failed','refund_due':'Refund due'}[o.payment_status] }}</strong></p>
+<table class="tbl"><thead><tr><th>Item</th><th>Size</th><th>Qty</th><th>Price</th></tr></thead><tbody>{% for l in lines %}<tr><td>{{ l.name }}</td><td>{{ l.size }}</td><td>{{ l.qty }}</td><td>₹{{ l.unit_price * l.qty }}</td></tr>{% endfor %}</tbody>
+<tfoot><tr><td colspan="3">Shipping</td><td>₹{{ o.shipping }}</td></tr><tr><td colspan="3"><strong>Total</strong></td><td><strong>₹{{ o.total }}</strong></td></tr></tfoot></table>
+{% if o.payment_status == 'pending' and not o.cancelled %}<p><a class="btn" href="{{ url_for('pay', number=o.number) }}">Pay now</a></p>{% endif %}
+<p class="small">Keep this order number to check your order again.</p>{% endblock %}

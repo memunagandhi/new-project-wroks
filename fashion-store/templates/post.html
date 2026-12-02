@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block main %}<article><h1>{{ p[1] }}</h1><p class="lead">{{ p[2] }}</p>
+<section class="faq">{% for a, b in p[4] %}<details open><summary>{{ a }}</summary><p>{{ b }}</p></details>{% endfor %}</section>
+<p>{% for c in p[3] %}<a class="btn ghost" href="{{ url_for('category', slug=c) }}">Shop {{ CATEGORIES[c].name }}</a> {% endfor %}</p></article>{% endblock %}

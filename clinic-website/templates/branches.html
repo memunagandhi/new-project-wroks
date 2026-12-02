@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Our branches</h1>
+<form method="get" class="filters" role="search"><label for="city">City</label><select id="city" name="city"><option value="">All cities</option>{% for c in cities %}<option {{ 'selected' if c == city }}>{{ c }}</option>{% endfor %}</select><button class="btn ghost">Show</button></form>
+<div class="grid">{% for b in branches %}<article class="card"><h2><a href="{{ url_for('branch', slug=b.slug) }}">{{ b.name }}</a></h2><p>{{ b.address }}</p><p><span class="badge {{ 'open' if b.open else 'closed' }}">{{ b.status_text }}</span></p><p>Phone: {{ b.phone }}</p></article>{% else %}<p>No branches in that city.</p>{% endfor %}</div>
+{% endblock %}

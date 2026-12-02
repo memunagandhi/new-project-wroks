@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block main %}<h1>Contact us</h1>
+{% if done %}<p class="ok" role="status">Thank you. Your message was received.</p>{% else %}
+{% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="form" action="{{ url_for('contact') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label>Name <input name="name" value="{{ v.get('name','') }}" required maxlength="80"></label>
+<label>Email <input type="email" name="email" value="{{ v.get('email','') }}" required maxlength="120"></label>
+<label>Message <textarea name="message" rows="5" required maxlength="1000">{{ v.get('message','') }}</textarea></label>
+<button class="btn" type="submit">Send</button></form>{% endif %}{% endblock %}

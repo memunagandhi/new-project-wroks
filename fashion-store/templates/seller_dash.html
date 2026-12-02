@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block main %}{% include "seller_nav.html" %}<h1>Seller dashboard</h1>
+<div class="stats"><div><b>₹{{ m.revenue }}</b><span>Paid revenue</span></div><div><b>{{ m.orders or 0 }}</b><span>Orders</span></div><div><b>{{ m.in_progress or 0 }}</b><span>In progress</span></div><div><b>{{ products }}</b><span>Products</span></div></div>
+<h2>Recent orders</h2><table class="tbl"><tbody>{% for o in recent %}<tr><td><a href="{{ url_for('seller_order', oid=o.id) }}">{{ o.number }}</a></td><td>{{ o.name }}</td><td>₹{{ o.total }}</td><td>{{ 'Cancelled' if o.cancelled else STAGES[o.stage_index] }}</td></tr>{% else %}<tr><td>No orders yet.</td></tr>{% endfor %}</tbody></table>
+<h2>Low stock</h2><ul>{% for l in low %}<li>{{ l.name }} ({{ l.size }}): {{ l.qty }} left</li>{% else %}<li>Nothing is running low.</li>{% endfor %}</ul>{% endblock %}

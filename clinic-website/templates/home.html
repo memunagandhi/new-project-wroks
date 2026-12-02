@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero"><h1>Dental care close to home, across three branches</h1><p>Find your nearest branch, see the services it offers and whether it is open right now, then send an enquiry.</p>
+<p><a class="btn" href="{{ url_for('branches') }}">Find a branch</a> <a class="btn ghost" href="{{ url_for('contact') }}">Send an enquiry</a></p></section>
+<section><h2>Our branches</h2><div class="grid">{% for b in branches %}<article class="card"><h3><a href="{{ url_for('branch', slug=b.slug) }}">{{ b.name }}</a></h3><p>{{ b.address }}</p><p><span class="badge {{ 'open' if b.open else 'closed' }}">{{ b.status_text }}</span></p></article>{% endfor %}</div></section>
+<section><h2>Services</h2><ul class="chips">{% for s in services %}<li><a href="{{ url_for('service', slug=s.slug) }}">{{ s.name }}</a></li>{% endfor %}</ul></section>
+{% endblock %}

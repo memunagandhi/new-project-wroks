@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ heading }}</h1>
+{% if banner %}<p class="lead">{{ banner }}</p>{% endif %}
+<form class="filters" method="get" action="{{ base }}">
+  <label>Search <input type="search" name="q" value="{{ q }}" maxlength="60"></label>
+  <label>Art style <select name="style"><option value="">All</option>{% for s in ART_STYLES %}<option {{ 'selected' if s == style }}>{{ s }}</option>{% endfor %}</select></label>
+  <label>Sort <select name="sort">{% for k, n in [('trending','Trending'),('newest','Newest'),('price_asc','Price: low to high'),('price_desc','Price: high to low')] %}<option value="{{ k }}" {{ 'selected' if k == sort }}>{{ n }}</option>{% endfor %}</select></label>
+  <button class="btn" type="submit">Apply</button>
+</form>
+<p class="count">{{ total }} product{{ '' if total == 1 else 's' }}</p>
+<div class="grid">{% for p in products %}{% include "_card.html" %}{% else %}<p>No products match. Try a different search.</p>{% endfor %}</div>
+{% if total > products|length %}<p class="more"><a class="btn" href="{{ base }}?q={{ q | urlencode }}&style={{ style | urlencode }}&sort={{ sort }}&limit={{ limit + 12 }}">Load more</a></p>{% endif %}
+{% if faq %}<section class="faq"><h2>Questions about {{ heading }}</h2>{% for a, b in faq %}<details><summary>{{ a }}</summary><p>{{ b }}</p></details>{% endfor %}</section>{% endif %}
+{% endblock %}

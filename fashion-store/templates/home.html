@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero"><h1>Everyday kurtas, made to be worn</h1><p>Block print, hand-painted and embroidered pieces. Free shipping above ₹{{ FREE_SHIP_AT }}, cash on delivery available.</p><a class="btn" href="{{ url_for('shop') }}">Shop all</a></section>
+<section><h2>Trending now</h2><div class="grid">{% for p in trending %}{% include "_card.html" %}{% endfor %}</div></section>
+<section class="cats"><h2>Shop by category</h2><div class="grid3">{% for s, c in CATEGORIES.items() %}<a class="catbox" style="background:{{ c.theme }}" href="{{ url_for('category', slug=s) }}"><strong>{{ c.name }}</strong><span>{{ c.banner }}</span></a>{% endfor %}</div></section>
+{% endblock %}

@@ -1,7 +1,7 @@
-"""One web server for all five apps.
+"""One web server for all seven apps.
 
   /          a small page that links to each app (no data on it)
-  /nails  /gym  /logistics  /school  /saas      each app, with its own sign-in, cookie and database file
+  /nails  /gym  /logistics  /school  /saas  /studio  /leads      each app, with its own sign-in, cookie and database file
 
 Production:  gunicorn wsgi:application
 Local:       python run.py            (all apps)   or   python run.py gym    (one app)
@@ -19,6 +19,8 @@ APPS = {
     "logistics": ("Logistics Manager", "apps.logistics", "Shipments with an enforced status flow, vehicles, drivers, hubs and public tracking."),
     "school": ("School Manager", "apps.school", "Students, attendance, marks, report cards and fees."),
     "saas": ("SaaS Admin", "apps.saas_admin", "Customers, plans, subscriptions, invoices, MRR and churn."),
+    "studio": ("Studio CRM", "apps.studio", "Fitness studio staff portal: enquiries, members, plans, payments and attendance."),
+    "leads": ("Property Lead Inbox", "apps.property_leads", "Lead stages, next actions, follow-ups and a public enquiry form."),
 }
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Business apps</title>
 <style>body{font:16px/1.6 system-ui,Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 16px}li{margin:12px 0}small{color:#667}</style></head><body>

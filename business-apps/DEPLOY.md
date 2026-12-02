@@ -1,11 +1,11 @@
 # How to put these apps on the internet (Render)
 
-Short answer: the code does not host itself. You need a server. Render is a good fit because it connects to your GitHub repo and deploys on every push. You can run **all five apps as one Render service**.
+Short answer: the code does not host itself. You need a server. Render is a good fit because it connects to your GitHub repo and deploys on every push. You can run **all seven apps as one Render service**.
 
 ## 1. What goes where
 | Part | Technology | Where it runs |
 |---|---|---|
-| `business-apps` (five apps) | Python / Flask | **One** Render **Web Service** (Python) |
+| `business-apps` (seven apps) | Python / Flask | **One** Render **Web Service** (Python) |
 | `ir-dashboard` | Python / Flask | Its own Web Service (it is a separate app) |
 | `rag-seo-brief` | Python / Streamlit | Streamlit Community Cloud, or its own Render Web Service |
 | `parts-catalogue-app` | Next.js (Node) | Its own Web Service (Node) |
@@ -14,7 +14,7 @@ Short answer: the code does not host itself. You need a server. Render is a good
 
 **Next.js and Flask cannot share one process** (one is Node, the other Python), so each needs its own service. Several services can come from the same GitHub repo: you choose a **Root Directory** for each.
 
-## 2. Deploy the five business apps as one service
+## 2. Deploy the seven business apps as one service
 1. Push the repo to GitHub (already done: `new-project-wroks`).
 2. In Render: **New → Web Service**, connect the repo.
 3. Fill in:

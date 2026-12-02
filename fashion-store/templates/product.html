@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="pdp" data-id="{{ p.id }}" data-name="{{ p.name }}">
+  <img src="{{ p.image_url }}" alt="{{ p.name }}" width="600" height="750">
+  <div>
+    <h1>{{ p.name }}</h1>
+    <p class="meta">{{ p.category_name }} · {{ p.art_style }}</p>
+    <p class="price big">₹{{ p.sale }}{% if p.discount %} <s>₹{{ p.price }}</s> <span class="off">{{ p.discount }}% off</span>{% endif %}</p>
+    <p>{{ p.description }}</p>
+    <fieldset class="sizes"><legend>Size</legend>
+      {% for s in p.sizes %}<label class="size {{ 'out' if s.qty == 0 }}"><input type="radio" name="size" value="{{ s.size }}" {{ 'disabled' if s.qty == 0 }}> {{ s.size }}{% if 0 < s.qty <= 3 %} <small>{{ s.qty }} left</small>{% elif s.qty == 0 %} <small>sold out</small>{% endif %}</label>{% endfor %}
+    </fieldset>
+    <p id="pdp-msg" class="msg" role="status"></p>
+    <button type="button" class="btn" id="add-bag" {{ 'disabled' if not p.in_stock }}>{{ 'Add to bag' if p.in_stock else 'Sold out' }}</button>
+    <button type="button" class="btn ghost" data-wish="{{ p.id }}" aria-pressed="false">♡ Wishlist</button>
+    <p class="small">Free shipping above ₹{{ FREE_SHIP_AT }}, otherwise ₹{{ FLAT_SHIP }}. Cash on delivery available.</p>
+  </div>
+</div>
+{% if related %}<section><h2>You may also like</h2><div class="grid">{% for p in related %}{% include "_card.html" %}{% endfor %}</div></section>{% endif %}
+{% endblock %}

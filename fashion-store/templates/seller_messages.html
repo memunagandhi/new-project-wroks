@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block main %}{% include "seller_nav.html" %}<h1>Messages</h1>{% for m in rows %}<article class="msgbox"><b>{{ m.name }}</b> · {{ m.email }} · <small>{{ m.at }}</small><p>{{ m.message }}</p></article>{% else %}<p>No messages yet.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block main %}{% include "seller_nav.html" %}<h1>Orders</h1>
+<form method="get" class="filters"><label>Search <input name="q" value="{{ args.get('q','') }}"></label>
+<label>Stage <select name="stage"><option value="">Any</option>{% for s in STAGES %}<option value="{{ loop.index0 }}" {{ 'selected' if args.get('stage') == loop.index0|string }}>{{ s }}</option>{% endfor %}</select></label>
+<label>Payment <select name="payment"><option value="">Any</option>{% for k in ['cod','pending','paid','failed','refund_due'] %}<option {{ 'selected' if args.get('payment') == k }}>{{ k }}</option>{% endfor %}</select></label>
+<label>State <select name="state"><option value="">Active</option><option value="cancelled" {{ 'selected' if args.get('state') == 'cancelled' }}>Cancelled</option></select></label>
+<button class="btn">Filter</button> <a class="btn ghost" href="{{ url_for('seller_orders_csv', **args) }}">Download CSV</a></form>
+<table class="tbl"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Stage</th></tr></thead><tbody>
+{% for o in rows %}<tr><td><a href="{{ url_for('seller_order', oid=o.id) }}">{{ o.number }}</a></td><td>{{ o.name }}</td><td>₹{{ o.total }}</td><td>{{ o.payment_status }}</td><td>{{ 'Cancelled' if o.cancelled else STAGES[o.stage_index] }}</td></tr>{% else %}<tr><td colspan="5">No orders match.</td></tr>{% endfor %}</tbody></table>{% endblock %}

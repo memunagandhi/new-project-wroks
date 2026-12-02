@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block body %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a> › <a href="{{ url_for('services') }}">Services</a> › {{ s.name }}</nav>
+<h1>{{ s.name }}</h1><p>{{ s.description }}</p>
+<section><h2>Branches that offer {{ s.name|lower }}</h2><ul class="list">{% for b in branches %}<li><a href="{{ url_for('branch', slug=b.slug) }}">{{ b.name }}</a> <span class="badge {{ 'open' if b.open else 'closed' }}">{{ b.status_text }}</span> <a class="small" href="{{ url_for('contact', branch=b.slug, service=s.slug) }}">Send an enquiry</a></li>{% endfor %}</ul></section>
+{% endblock %}

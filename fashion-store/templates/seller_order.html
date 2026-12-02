@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block main %}{% include "seller_nav.html" %}<h1>Order {{ o.number }}</h1>
+<p>{{ o.name }} · {{ o.phone }} · {{ o.email }}<br>{{ o.address }}, {{ o.city }}, {{ o.state }} {{ o.pincode }}</p>
+<p>Payment: <strong>{{ o.payment_method }} / {{ o.payment_status }}</strong> · Status: <strong>{{ 'Cancelled' if o.cancelled else STAGES[o.stage_index] }}</strong>{% if o.cancel_reason %} ({{ o.cancel_reason }}){% endif %}</p>
+<table class="tbl"><tbody>{% for l in lines %}<tr><td>{{ l.name }}</td><td>{{ l.size }}</td><td>{{ l.qty }}</td><td>₹{{ l.unit_price * l.qty }}</td></tr>{% endfor %}<tr><td colspan="3">Total (incl. shipping ₹{{ o.shipping }})</td><td><strong>₹{{ o.total }}</strong></td></tr></tbody></table>
+{% if not o.cancelled %}
+{% if o.stage_index < 5 %}<form method="post" class="inline" action="{{ url_for('seller_advance', oid=o.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Move to “{{ STAGES[o.stage_index + 1] }}”</button></form>{% endif %}
+{% if o.stage_index < 3 %}<form method="post" class="inline" action="{{ url_for('seller_cancel', oid=o.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="reason" placeholder="Reason" maxlength="120"><button class="btn ghost">Cancel order</button></form>{% endif %}{% endif %}
+<p><a class="btn ghost" href="{{ wa }}" rel="noopener" target="_blank">Message on WhatsApp</a></p>{% endblock %}

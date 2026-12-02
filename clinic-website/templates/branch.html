@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block head %}<script type="application/ld+json">{{ schema|tojson }}</script>{% endblock %}
+{% block body %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a> › <a href="{{ url_for('branches') }}">Branches</a> › {{ b.name }}</nav>
+<h1>{{ b.name }}</h1><p>{{ b.intro }}</p>
+<p><span class="badge {{ 'open' if b.open else 'closed' }}" id="status">{{ b.status_text }}</span> <small>Indian time</small></p>
+<div class="two"><section><h2>Find us</h2><address>{{ b.address }}</address><p>Phone: <a href="tel:{{ b.phone|replace(' ', '') }}">{{ b.phone }}</a><br>WhatsApp: <a href="https://wa.me/{{ b.whatsapp }}">{{ b.phone }}</a> (placeholder number)</p><p><a href="{{ b.map_url }}">Open in maps</a></p></section>
+<section><h2>Opening hours</h2><table><caption class="sr">Opening hours</caption><tbody>{% for day, text in b.days %}<tr><th scope="row">{{ day }}</th><td>{{ text }}</td></tr>{% endfor %}</tbody></table></section></div>
+<section><h2>Services at this branch</h2><ul class="list">{% for s in services %}<li><a href="{{ url_for('service', slug=s.slug) }}">{{ s.name }}</a> <a class="small" href="{{ url_for('contact', branch=b.slug, service=s.slug) }}">Send an enquiry</a></li>{% endfor %}</ul></section>
+{% endblock %}

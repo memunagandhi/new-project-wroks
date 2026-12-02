@@ -1,0 +1,8 @@
+{
+  "name": "static-sites",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Six fictional brand websites built from one small toolkit, with an audit and browser-behaviour tests",
+  "scripts": { "build": "node build.js", "audit": "node audit.js", "test": "node tests/ui.test.js" },
+  "devDependencies": { "jsdom": "^25.0.0" }
+}

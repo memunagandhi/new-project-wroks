@@ -1,0 +1,22 @@
+// Tests static/site.js against the real rendered contact page.  node tests/ui.test.js <contact.html> <site.js>   (needs jsdom)
+const { JSDOM } = require("jsdom");
+const fs = require("fs");
+const [page, js] = process.argv.slice(2);
+let fails = 0;
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
+const html = fs.readFileSync(page, "utf8").replace(/<script src="[^"]*site\.js"[^>]*><\/script>/, "");
+const w = new JSDOM(html, { url: "http://t.test/contact/", runScripts: "outside-only" }).window, d = w.document;
+w.eval(fs.readFileSync(js, "utf8"));
+const b = d.getElementById("branch_id"), s = d.getElementById("service_id");
+const names = () => [...s.options].filter((o) => o.value).map((o) => o.textContent);
+ok(names().length === 8, "with no branch chosen all 8 services are listed");
+b.value = "2"; b.dispatchEvent(new w.Event("change", { bubbles: true }));
+ok(names().length === 5 && !names().includes("Root canal treatment") && names().includes("Fillings"), "Vesu shows only its 5 services");
+b.value = "1"; b.dispatchEvent(new w.Event("change", { bubbles: true }));
+ok(names().length === 8, "Adajan shows all 8 services");
+s.value = "8"; b.value = "3"; b.dispatchEvent(new w.Event("change", { bubbles: true }));
+ok(!names().includes("Emergency dental care") && s.value === "", "switching to a branch without the chosen service clears that choice");
+b.value = ""; b.dispatchEvent(new w.Event("change", { bubbles: true }));
+ok(names().length === 8, "clearing the branch restores the full list");
+console.log(fails ? `\n${fails} FAILED` : "\nAll UI tests passed");
+process.exit(fails ? 1 : 0);

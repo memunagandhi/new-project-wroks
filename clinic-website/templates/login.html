@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block body %}<h1>Staff sign in</h1>
+<form method="post" class="card form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="field"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password"></div>
+{% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}<button class="btn">Sign in</button></form>{% endblock %}

@@ -1,4 +1,4 @@
-"""The combined server: all five apps mounted under one WSGI application."""
+"""The combined server: all seven apps mounted under one WSGI application."""
 import re
 import tempfile
 import unittest
@@ -25,7 +25,7 @@ class Site(unittest.TestCase):
         tok = re.search(r'name="csrf_token" value="([^"]+)"', page).group(1)
         return self.c.post(f"{prefix}/login", data={"username": "admin", "password": ADMIN_PW, "csrf_token": tok})
 
-    def test_portal_lists_all_five_apps_and_has_no_data(self):
+    def test_portal_lists_all_seven_apps_and_has_no_data(self):
         page = self.c.get("/").get_data(as_text=True)
         for path in wsgi.APPS:
             self.assertIn(f'href="/{path}/"', page)
@@ -59,7 +59,7 @@ class Site(unittest.TestCase):
 
     def test_databases_are_separate_files(self):
         files = sorted(f for f in os.listdir(self.tmp.name) if f.endswith(".db"))
-        self.assertEqual(files, ["gym.db", "logistics.db", "nails.db", "saas.db", "school.db"])
+        self.assertEqual(files, ["gym.db", "leads.db", "logistics.db", "nails.db", "saas.db", "school.db", "studio.db"])
 
     def test_public_tracking_page_works_under_its_prefix(self):
         page = self.c.get("/logistics/track").get_data(as_text=True)

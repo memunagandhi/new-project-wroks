@@ -13,7 +13,7 @@ Five working internal apps on one small framework (`bizkit`): Flask, SQLite, ser
 ## Run it
 ```
 pip install -r requirements.txt
-python run.py            # all five apps on http://127.0.0.1:5000 (demo data on)
+python run.py            # all seven apps on http://127.0.0.1:5000 (demo data on)
 python run.py gym        # just one app
 python -m unittest discover -s tests      # 72 tests
 ```
@@ -27,7 +27,7 @@ Production needs `ADMIN_PASSWORD` (10+ characters) and `SECRET_KEY` (24+ charact
 - **Data:** one SQLite file per app, with foreign keys on. A record that other records depend on cannot be deleted (you change its status instead).
 
 ## One server or many
-`wsgi.py` mounts all five apps in one process under `/nails`, `/gym`, `/logistics`, `/school`, `/saas`. Each has its own cookie and database file, so signing in to one does not sign in to another. Use `ENABLED_APPS=gym,school` to serve only some.
+`wsgi.py` mounts all seven apps in one process under `/nails`, `/gym`, `/logistics`, `/school`, `/saas`, `/studio`, `/leads`. Each has its own cookie and database file, so signing in to one does not sign in to another. Use `ENABLED_APPS=gym,school` to serve only some.
 
 ## How the code is organised
 - `bizkit/`: the framework. `core.py` (routes, auth, CRUD, export), `fields.py` (field types and validation), templates and CSS.

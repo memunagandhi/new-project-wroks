@@ -1,0 +1,8 @@
+<article class="card" data-id="{{ p.id }}">
+  <a href="{{ url_for('product', slug=p.slug) }}"><img src="{{ p.image_url }}" alt="{{ p.name }}" width="300" height="375" loading="lazy"></a>
+  <button type="button" class="heart" data-wish="{{ p.id }}" aria-pressed="false" aria-label="Save {{ p.name }} to wishlist">♡</button>
+  <h3><a href="{{ url_for('product', slug=p.slug) }}">{{ p.name }}</a></h3>
+  <p class="meta">{{ p.art_style }}</p>
+  <p class="price">₹{{ p.sale }}{% if p.discount %} <s>₹{{ p.price }}</s> <span class="off">{{ p.discount }}% off</span>{% endif %}</p>
+  {% if not p.in_stock %}<p class="sold">Sold out</p>{% endif %}
+</article>

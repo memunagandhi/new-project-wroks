@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}<h1>Your bag</h1>
+<div class="co">
+  <section aria-live="polite"><div id="bag-lines"></div><p id="bag-empty" hidden>Your bag is empty. <a href="{{ url_for('shop') }}">Keep shopping</a></p>
+    <div id="bag-totals" hidden><div class="bar"><span id="ship-bar"></span></div><p id="ship-note"></p>
+      <dl><dt>Subtotal</dt><dd id="t-sub"></dd><dt>Shipping</dt><dd id="t-ship"></dd><dt>Total</dt><dd id="t-total"></dd></dl></div>
+    <ul id="bag-problems" class="err"></ul></section>
+  <form id="co-form" class="form" novalidate>
+    <h2>Delivery details</h2>
+    {% for k, label, ph in [('name','Full name',''),('email','Email',''),('phone','Mobile number','10 digits'),('address','Address','House, street, area'),('city','City',''),('state','State',''),('pincode','Pincode','6 digits')] %}
+    <label>{{ label }} <input name="{{ k }}" placeholder="{{ ph }}" autocomplete="on"><span class="fe" data-for="{{ k }}"></span></label>{% endfor %}
+    <fieldset><legend>Payment</legend>
+      <label><input type="radio" name="method" value="cod" checked> Cash on delivery</label>
+      <label><input type="radio" name="method" value="online"> Pay online{% if gateway == 'test' %} (test payment, no real money){% endif %}</label></fieldset>
+    <p id="co-msg" class="err" role="alert"></p>
+    <button class="btn" type="submit" id="place">Place order</button>
+  </form>
+</div>{% endblock %}

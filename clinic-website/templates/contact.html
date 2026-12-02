@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Send an enquiry</h1>
+<p>Choose a branch and a service, and tell us when suits you. We will contact you to agree a time: this form does <b>not</b> book a slot.</p>
+{% if errors.get('_') %}<p class="err" role="alert">{{ errors['_'] }}</p>{% endif %}
+<form method="post" class="card form" id="enquiry" novalidate data-links='{{ links|tojson }}'>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="hp" aria-hidden="true"><label for="company_website">Leave this empty</label><input id="company_website" name="company_website" tabindex="-1" autocomplete="off"></div>
+<div class="field"><label for="branch_id">Branch</label><select id="branch_id" name="branch_id" required><option value="">Choose a branch</option>{% for b in branches %}<option value="{{ b.id }}" {{ 'selected' if values.get('branch_id')|string == b.id|string }}>{{ b.name }}</option>{% endfor %}</select>{% if errors.branch_id %}<span class="err" role="alert">{{ errors.branch_id }}</span>{% endif %}</div>
+<div class="field"><label for="service_id">Service</label><select id="service_id" name="service_id" required><option value="">Choose a service</option>{% for s in services %}<option value="{{ s.id }}" {{ 'selected' if values.get('service_id')|string == s.id|string }}>{{ s.name }}</option>{% endfor %}</select><span class="hint" id="serviceHint">Only services offered by the chosen branch are shown.</span>{% if errors.service_id %}<span class="err" role="alert">{{ errors.service_id }}</span>{% endif %}</div>
+<div class="field"><label for="name">Your name</label><input id="name" name="name" maxlength="80" required autocomplete="name" value="{{ values.get('name', '') }}">{% if errors.name %}<span class="err" role="alert">{{ errors.name }}</span>{% endif %}</div>
+<div class="field"><label for="mobile">Mobile number</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" required autocomplete="tel" value="{{ values.get('mobile', '') }}"><span class="hint">10-digit Indian mobile number</span>{% if errors.mobile %}<span class="err" role="alert">{{ errors.mobile }}</span>{% endif %}</div>
+<div class="field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" maxlength="120" autocomplete="email" value="{{ values.get('email', '') }}">{% if errors.email %}<span class="err" role="alert">{{ errors.email }}</span>{% endif %}</div>
+<div class="field"><label for="preferred_date">Preferred date</label><input id="preferred_date" name="preferred_date" type="date" min="{{ min_date }}" max="{{ max_date }}" required value="{{ values.get('preferred_date', '') }}">{% if errors.preferred_date %}<span class="err" role="alert">{{ errors.preferred_date }}</span>{% endif %}</div>
+<div class="field"><label for="preferred_window">Preferred time</label><select id="preferred_window" name="preferred_window" required><option value="">Choose a time window</option>{% for w in WINDOWS %}<option {{ 'selected' if values.get('preferred_window') == w }}>{{ w }}</option>{% endfor %}</select>{% if errors.preferred_window %}<span class="err" role="alert">{{ errors.preferred_window }}</span>{% endif %}</div>
+<div class="field check"><input id="consent" name="consent" type="checkbox" value="yes" {{ 'checked' if values.get('consent') == 'yes' }}><label for="consent">I agree that the clinic may contact me about this enquiry.</label>{% if errors.consent %}<span class="err" role="alert">{{ errors.consent }}</span>{% endif %}</div>
+<button class="btn">Send enquiry</button>
+</form>
+{% endblock %}

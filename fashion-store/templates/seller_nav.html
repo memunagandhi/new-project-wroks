@@ -1,0 +1,2 @@
+<nav class="snav" aria-label="Seller"><a href="{{ url_for('seller_dashboard') }}">Dashboard</a> <a href="{{ url_for('seller_orders') }}">Orders</a> <a href="{{ url_for('seller_products') }}">Products</a> <a href="{{ url_for('seller_messages') }}">Messages</a>
+<form method="post" action="{{ url_for('seller_logout') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">Sign out</button></form></nav>

@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block main %}<h1>Style guides</h1><ul class="plain">{% for p in posts %}<li><h2><a href="{{ url_for('post', slug=p[0]) }}">{{ p[1] }}</a></h2><p>{{ p[2] }}</p></li>{% endfor %}</ul>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}{% include "seller_nav.html" %}<h1>Products</h1>
+<h2>Add a product</h2>{% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+<form method="post" enctype="multipart/form-data" class="form" action="{{ url_for('seller_products') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Name <input name="name" required maxlength="80"></label>
+<label>Category <select name="category">{% for s, c in CATEGORIES.items() %}<option value="{{ s }}">{{ c.name }}</option>{% endfor %}</select></label>
+<label>Art style <select name="art_style">{% for s in ART_STYLES %}<option>{{ s }}</option>{% endfor %}</select></label>
+<label>Price (₹) <input name="price" inputmode="numeric" required></label><label>Discount (%) <input name="discount" inputmode="numeric" value="0"></label>
+<label>Description <textarea name="description" rows="3" required maxlength="500"></textarea></label>
+<fieldset><legend>Stock per size (men's/women's: S M L XL, accessories: One size)</legend>
+{% for sz in ['S','M','L','XL','One_size'] %}<label>{{ sz.replace('_',' ') }} <input name="stock_{{ sz }}" inputmode="numeric" value="0"></label>{% endfor %}</fieldset>
+<label>Photo (PNG, JPEG or WebP, up to 2 MB) <input type="file" name="photo" accept="image/png,image/jpeg,image/webp" required></label>
+<button class="btn">Add product</button></form>
+<h2>Catalogue</h2><table class="tbl"><tbody>{% for p in rows %}<tr><td><img src="{{ p.image_url }}" alt="" width="40" height="50"></td><td>{{ p.name }}</td><td>₹{{ p.sale }}</td><td>{% for s in p.sizes %}{{ s.size }}:{{ s.qty }} {% endfor %}</td>
+<td><form method="post" class="inline" action="{{ url_for('seller_delete', pid=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">Remove</button></form></td></tr>{% endfor %}</tbody></table>{% endblock %}
