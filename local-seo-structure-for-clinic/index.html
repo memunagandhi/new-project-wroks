@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinic Local SEO Workspace</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%230f8b8d'/><stop offset='1' stop-color='%233aa6b9'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(%23g)'/><path d='M16 6c-4.200 0-7.500 3.200-7.500 7.300 0 5.100 7.500 13.700 7.500 13.700s7.500-8.600 7.500-13.700C23.500 9.200 20.200 6 16 6z' fill='white'/><path d='M16 9.500v6.500M12.800 12.800h6.400' stroke='%230f8b8d' stroke-width='2.200' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f7f7;--card:rgba(255,255,255,.82);--solid:#fff;--ink:#17262b;--mute:#6a7f85;--line:rgba(20,70,80,.12);
+ --brand:#0f8b8d;--brand2:#3aa6b9;--accent:#d9efef;--shadow:0 8px 30px rgba(15,100,110,.09);--good:#2b9a66;--bad:#d2504a;--warn:#e8890c;--r:16px}
+[data-theme=dark]{--bg:#0f1a1c;--card:rgba(28,44,48,.78);--solid:#1d2e32;--ink:#e9f4f4;--mute:#92aaae;--line:rgba(255,255,255,.1);--brand:#4fd1c5;--brand2:#63b3ed;--accent:#1f3b3e;--shadow:0 8px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;font:14.5px/1.5 Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800' fill='none'><g stroke='%230f8b8d' stroke-opacity='.15' stroke-width='2'><path d='M980 90c-36 0-65 28-65 63 0 44 65 118 65 118s65-74 65-118c0-35-29-63-65-63z'/><circle cx='980' cy='153' r='22'/><path d='M780 300c-24 0-43 19-43 42 0 30 43 79 43 79s43-49 43-79c0-23-19-42-43-42z' stroke-opacity='.1'/></g><g stroke='%233aa6b9' stroke-opacity='.14' stroke-width='2'><circle cx='110' cy='650' r='140'/><circle cx='110' cy='650' r='90'/><path d='M0 770C200 710 400 810 600 750S1000 710 1200 770'/></g><path d='M150 160v40M130 180h40' stroke='%230f8b8d' stroke-opacity='.25' stroke-width='3' stroke-linecap='round'/><path d='M1090 560v30M1075 575h30' stroke='%230f8b8d' stroke-opacity='.25' stroke-width='3' stroke-linecap='round'/></svg>") center/cover no-repeat}
+[data-theme=dark] body::before{opacity:.7}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--solid);border-radius:12px;padding:8px 13px;transition:.15s}
+button:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:none;font-weight:600}
+input,select,textarea{border:1px solid var(--line);background:var(--solid);border-radius:12px;padding:8px 11px;width:100%}
+textarea{resize:vertical}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+.glass{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand{display:flex;gap:12px;align-items:center}.brand small{display:block;color:var(--mute)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:var(--accent);border-radius:12px;padding:3px;gap:2px;overflow-x:auto;margin-bottom:16px}
+.seg button{border:none;background:transparent;border-radius:9px;padding:7px 14px;white-space:nowrap}
+.seg button.on{background:var(--solid);box-shadow:var(--shadow);font-weight:600}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.pane{padding:18px}
+.stat small{color:var(--mute)}.stat b{display:block;font:600 28px Fraunces,serif}
+.bar{height:8px;border-radius:9px;background:var(--accent);overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+label{display:block;margin:11px 0 3px;font-size:12px;color:var(--mute);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;background:var(--accent);font-weight:600}
+.ok{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.chk{list-style:none;padding:0;margin:0}.chk li{padding:4px 0;font-size:13.5px}
+.chk li:before{content:"○ ";color:var(--mute)}.chk li.y:before{content:"✓ ";color:var(--good);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:12px}
+td input{padding:5px 8px;font-size:13px}
+td.m input{border-color:var(--bad);background:rgba(210,80,74,.08)}
+pre{background:#10262a;color:#bfeaea;padding:14px;border-radius:12px;overflow:auto;font-size:12px;margin:0;max-height:340px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.task input{width:auto;margin-top:4px}.task.done span{text-decoration:line-through;color:var(--mute)}
+mark{background:rgba(232,137,12,.3);color:inherit;border-radius:4px;padding:0 3px}
+#toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;z-index:50}
+.toast{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;box-shadow:var(--shadow)}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div class="brand"><img src="logo.svg" alt="" width="42" height="42"><div><h1 id="clinicName">Clinic Local SEO</h1><small>One source of truth · branch pages · profile review</small></div></div>
+  <div class="tools">
+   <select id="branchSel" style="width:auto" aria-label="Branch"></select>
+   <button id="addBranch">+ Branch</button>
+   <button id="theme" aria-label="Toggle theme">🌙</button>
+  </div>
+ </div>
+ <div class="seg" id="tabs">
+  <button data-t="overview" class="on">Overview</button><button data-t="source">1 · Location data</button><button data-t="listings">Profile consistency</button><button data-t="page">2 · Branch page</button><button data-t="plan">3 · Profile review plan</button>
+ </div>
+ <div id="app"></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+const PLATFORMS=["Website","Google Business Profile","Facebook","Directory listing"];
+const FIELDS=[["name","Branch name"],["address","Address"],["phone","Phone"],["hours","Hours"],["category","Primary category"]];
+const RISKY=["cure","cures","guarantee","guaranteed","best","#1","number one","painless","100%","miracle","permanent","risk-free","instant relief","no side effects","completely safe"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;$("#toasts").append(t);setTimeout(()=>t.remove(),3000)};
+const norm={name:s=>s.toLowerCase().replace(/[^a-z0-9]/g,""),address:s=>s.toLowerCase().replace(/[^a-z0-9]/g,""),
+ phone:s=>s.replace(/\D/g,"").slice(-10),hours:s=>s.toLowerCase().replace(/[–—]/g,"-").replace(/\s+/g,""),category:s=>s.toLowerCase().replace(/[^a-z]/g,"")};
+
+const seed=()=>({clinic:"CareWell Community Clinic",branches:[
+ {id:1,name:"CareWell Community Clinic – Andheri",address:"12 Link Road, Andheri West, Mumbai 400053",city:"Mumbai",phone:"+91 98200 11111",hours:"Mo-Sa 09:00-18:00",category:"Medical clinic",services:["General consultation","Child health check-up","Blood tests","Vaccinations"],map:"https://maps.example.com/andheri",
+  listings:{"Website":{name:"CareWell Community Clinic – Andheri",address:"12 Link Road, Andheri West, Mumbai 400053",phone:"098200 11111",hours:"Mo-Sa 09:00-18:00",category:"Medical clinic"},
+   "Google Business Profile":{name:"CareWell Clinic Andheri",address:"12 Link Rd, Andheri West, Mumbai 400053",phone:"+91 98200 11111",hours:"Mo-Sa 09:00-17:00",category:"Doctor"},
+   "Facebook":{name:"CareWell Community Clinic – Andheri",address:"12 Link Road, Andheri West, Mumbai 400053",phone:"+91 98200 11111",hours:"",category:""},
+   "Directory listing":{name:"",address:"",phone:"",hours:"",category:""}}},
+ {id:2,name:"CareWell Community Clinic – Thane",address:"45 Station Road, Thane West, Thane 400601",city:"Thane",phone:"+91 98200 22222",hours:"Mo-Fr 10:00-19:00, Sa 10:00-14:00",category:"Medical clinic",services:["General consultation","Women's health check-up"],map:"",
+  listings:{"Website":{name:"CareWell Community Clinic – Thane",address:"45 Station Road, Thane West, Thane 400601",phone:"+91 98200 22222",hours:"Mo-Fr 10:00-19:00, Sa 10:00-14:00",category:"Medical clinic"},
+   "Google Business Profile":{name:"CareWell Community Clinic – Thane",address:"45 Station Road, Thane West, Thane 400601",phone:"+91 98200 22222",hours:"Mo-Fr 10:00-19:00, Sa 10:00-14:00",category:"Medical clinic"},
+   "Facebook":{name:"",address:"",phone:"",hours:"",category:""},"Directory listing":{name:"",address:"",phone:"",hours:"",category:""}}}],tasks:{},sel:1});
+let S=ls.get("clinic-v1",null)||seed(),tab="overview";
+document.documentElement.dataset.theme=ls.get("clinic-theme",matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+const save=()=>ls.set("clinic-v1",S);
+const br=()=>S.branches.find(b=>b.id===S.sel)||S.branches[0];
+const L=(b,p)=>(b.listings[p]=b.listings[p]||{name:"",address:"",phone:"",hours:"",category:""});
+
+/* analysis */
+function consistency(b){
+  let total=0,okc=0,issues=[];
+  for(const p of PLATFORMS){const l=L(b,p);for(const[f,lab]of FIELDS){total++;
+    const src=b[f]||"",val=l[f]||"";
+    if(!val)issues.push({p,f,lab,type:"missing"});
+    else if(norm[f](val)!==norm[f](src))issues.push({p,f,lab,type:"mismatch",val});
+    else okc++;}}
+  return{total,okc,issues,pct:Math.round(okc/total*100)};
+}
+const risky=t=>RISKY.filter(w=>new RegExp("(^|[^a-z])"+w.replace(/[#.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z])","i").test(t));
+function dataChecks(b){return[
+ ["Branch name consistent format ('Clinic – Area')",/–|-/.test(b.name)&&b.name.length>8],
+ ["Full street address with locality and PIN",/\d{6}/.test(b.address)&&b.address.length>20],
+ ["Phone number (10+ digits)",b.phone.replace(/\D/g,"").length>=10],
+ ["Opening hours set (format Mo-Sa 09:00-18:00)",/^(Mo|Tu|We|Th|Fr|Sa|Su)/.test(b.hours)],
+ ["Primary category chosen",!!b.category],
+ ["At least 3 services listed",b.services.length>=3],
+ ["Map link added",!!b.map],
+ ["Services free of treatment promises",!b.services.some(s=>risky(s).length)]]}
+
+/* views */
+function render(){
+  $("#clinicName").textContent=S.clinic;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===tab));
+  $("#branchSel").innerHTML=S.branches.map(b=>`<option value="${b.id}" ${b.id===br().id?"selected":""}>${esc(b.city||b.name)}</option>`).join("");
+  $("#theme").textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";
+  $("#app").innerHTML=({overview,source,listings,page,plan})[tab]();
+}
+function overview(){
+  const all=S.branches.map(b=>({b,c:consistency(b),d:dataChecks(b).filter(x=>x[1]).length/8}));
+  const avg=Math.round(all.reduce((s,x)=>s+x.c.pct,0)/all.length);
+  const mism=all.reduce((s,x)=>s+x.c.issues.filter(i=>i.type==="mismatch").length,0);
+  const miss=all.reduce((s,x)=>s+x.c.issues.filter(i=>i.type==="missing").length,0);
+  return `<div class="grid g4" style="margin-bottom:14px">
+   <div class="pane glass stat"><small>Branches</small><b>${S.branches.length}</b></div>
+   <div class="pane glass stat"><small>Consistency score</small><b>${avg}%</b><div class="bar"><span style="width:${avg}%"></span></div></div>
+   <div class="pane glass stat"><small>Mismatched fields</small><b class="${mism?"bad":"ok"}">${mism}</b></div>
+   <div class="pane glass stat"><small>Missing fields</small><b class="${miss?"warn":"ok"}">${miss}</b></div></div>
+  <div class="grid g2">${all.map(({b,c,d})=>`<div class="pane glass"><div class="row"><h3>${esc(b.city||b.name)}</h3><span class="tag">${c.pct}% consistent</span></div>
+   <div class="meta" style="color:var(--mute);font-size:13px;margin:4px 0 8px">${esc(b.address)}</div>
+   <label>Location data complete</label><div class="bar"><span style="width:${d*100}%"></span></div>
+   <label>Top issues</label>${c.issues.length?`<ul class="chk">${c.issues.slice(0,4).map(i=>`<li>${i.type==="mismatch"?`<b class="bad">Mismatch</b>`:`<b class="warn">Missing</b>`} · ${i.p} · ${i.lab}</li>`).join("")}</ul>`:'<div class="ok">✓ All profiles match.</div>'}
+   <button style="margin-top:10px" data-open="${b.id}">Review branch →</button></div>`).join("")}</div>`;
+}
+function source(){
+  const b=br(),ch=dataChecks(b);
+  return `<div class="grid g2"><div class="pane glass"><h3 style="margin-bottom:6px">Single source of truth — ${esc(b.city)}</h3>
+   <label>Clinic name</label><input data-clinic value="${esc(S.clinic)}">
+   <label>Branch name</label><input data-f="name" value="${esc(b.name)}">
+   <label>Street address (with PIN)</label><input data-f="address" value="${esc(b.address)}">
+   <div class="two"><div><label>City</label><input data-f="city" value="${esc(b.city)}"></div><div><label>Phone</label><input data-f="phone" value="${esc(b.phone)}"></div></div>
+   <label>Opening hours (e.g. Mo-Fr 10:00-19:00, Sa 10:00-14:00)</label><input data-f="hours" value="${esc(b.hours)}">
+   <div class="two"><div><label>Primary category</label><input data-f="category" value="${esc(b.category)}"></div><div><label>Map link</label><input data-f="map" value="${esc(b.map)}"></div></div>
+   <label>Services (comma separated, descriptive only)</label><textarea data-f="services" rows="2">${esc(b.services.join(", "))}</textarea>
+   ${b.services.some(s=>risky(s).length)?`<div class="bad" style="font-size:13px;margin-top:6px">⚠ Remove treatment promises: ${b.services.flatMap(risky).join(", ")}</div>`:""}
+   <div class="row" style="margin-top:12px"><button data-del>Delete branch</button></div></div>
+   <div class="pane glass"><h3 style="margin-bottom:8px">Location data checklist</h3>
+    <div class="bar"><span style="width:${ch.filter(x=>x[1]).length/ch.length*100}%"></span></div>
+    <ul class="chk" style="margin-top:10px">${ch.map(([t,y])=>`<li class="${y?"y":""}">${t}</li>`).join("")}</ul></div></div>`;
+}
+function listings(){
+  const b=br(),c=consistency(b);
+  return `<div class="pane glass"><div class="row"><h3>Profile consistency — ${esc(b.city)}</h3><span class="tag">${c.pct}% match</span></div>
+   <p style="color:var(--mute);margin:6px 0 10px;font-size:13px">Enter what each profile currently shows. Red = differs from the source of truth. Phone formats are compared by digits.</p>
+   <div style="overflow-x:auto"><table><thead><tr><th>Platform</th>${FIELDS.map(f=>`<th>${f[1]}</th>`).join("")}<th></th></tr></thead><tbody>
+   <tr><td><b>Source</b></td>${FIELDS.map(([f])=>`<td style="color:var(--mute)">${esc(b[f])}</td>`).join("")}<td></td></tr>
+   ${PLATFORMS.map(p=>{const l=L(b,p);return`<tr><td>${p}</td>${FIELDS.map(([f])=>{const m=l[f]&&norm[f](l[f])!==norm[f](b[f]||"");
+    return`<td class="${m?"m":""}"><input data-l="${p}|${f}" value="${esc(l[f])}" placeholder="${l[f]?"":"missing"}"></td>`}).join("")}<td><button data-fix="${p}">Use source</button></td></tr>`}).join("")}
+   </tbody></table></div></div>`;
+}
+function page(){
+  const b=br(),top=b.services[0]||"Primary care";
+  const title=`${S.clinic.split(" ")[0]} Clinic ${b.city} – ${top} & Check-ups`;
+  const days=b.hours.split(",").map(s=>s.trim()).filter(Boolean);
+  const ld={"@context":"https://schema.org","@type":"MedicalClinic",name:b.name,telephone:b.phone,address:{"@type":"PostalAddress",streetAddress:b.address.split(",")[0],addressLocality:b.city,addressCountry:"IN"},openingHours:days,medicalSpecialty:"CommunityHealth",availableService:b.services.map(s=>({"@type":"MedicalProcedure",name:s})),hasMap:b.map||undefined};
+  const rec=[
+   [`Title tag (${title.length} chars)`,title],
+   ["H1",`${b.name}`],
+   ["Above the fold","Address, phone (click-to-call), today's opening hours, map link."],
+   ["Service section","One short, factual paragraph per service. Describe what the visit involves, not outcomes."],
+   ["Local proof","Parking / transport notes, languages spoken, how to book, nearest landmark."],
+   ["Internal links","Link from the homepage branch list and from each related service page."],
+   ["Profile links","Link to the matching Google Business Profile and add the branch URL back on the profile."]];
+  const sample=ls.get("clinic-sample","We offer general consultations for the whole family. Our team will see you in a calm space and explain each step. We guarantee the best care in town.");
+  const hits=risky(sample);
+  return `<div class="grid g2"><div class="pane glass"><h3 style="margin-bottom:8px">Branch page recommendations — ${esc(b.city)}</h3>
+   ${rec.map(([k,v])=>`<div style="padding:7px 0;border-bottom:1px solid var(--line)"><b style="font-size:12px;color:var(--mute)">${k}</b><div>${esc(v)}</div></div>`).join("")}</div>
+   <div style="display:grid;gap:14px"><div class="pane glass"><div class="row"><h3>Structured data (JSON-LD)</h3><button data-copy>Copy</button></div>
+    <pre id="ld" style="margin-top:10px">${esc(JSON.stringify(ld,null,2))}</pre></div>
+   <div class="pane glass"><h3>Wording check</h3><p style="color:var(--mute);font-size:13px;margin:4px 0">Paste page copy. Flags promise-style claims.</p>
+    <textarea id="copy" rows="4">${esc(sample)}</textarea>
+    <div id="hits" style="margin-top:8px">${hits.length?`<span class="bad">⚠ Avoid:</span> ${hits.map(h=>`<mark>${esc(h)}</mark>`).join(" ")}`:'<span class="ok">✓ No promise-style wording found.</span>'}</div></div></div></div>`;
+}
+function plan(){
+  const b=br(),c=consistency(b),mm=c.issues.filter(i=>i.type==="mismatch").length,ms=c.issues.filter(i=>i.type==="missing").length;
+  const T=[
+   ["Claim and verify the Google Business Profile",false],
+   [`Set primary category to "${b.category||"…"}" on every profile`,PLATFORMS.every(p=>norm.category(L(b,p).category||"")===norm.category(b.category))],
+   [`Fix mismatched details (${mm} open)`,mm===0],
+   [`Fill missing details (${ms} open)`,ms===0],
+   ["Add holiday and special hours",false],
+   ["Add services as descriptive text (no outcome promises)",!b.services.some(s=>risky(s).length)&&b.services.length>0],
+   ["Link profile to the branch page and branch page back to profile",false],
+   ["Add 3+ real photos of the branch (with permission)",false],
+   ["Set a monthly review: check hours, phone, and new duplicate listings",false]];
+  const done=T.filter((t,i)=>t[1]||S.tasks[b.id+"-"+i]).length;
+  return `<div class="pane glass"><div class="row"><h3>Business profile review plan — ${esc(b.city)}</h3><span class="tag">${done}/${T.length} done</span></div>
+   <div class="bar" style="margin-bottom:8px"><span style="width:${done/T.length*100}%"></span></div>
+   ${T.map(([t,auto],i)=>{const d=auto||S.tasks[b.id+"-"+i];return`<label class="task ${d?"done":""}" style="margin:0"><input type="checkbox" data-task="${i}" ${d?"checked":""} ${auto?"disabled":""}><span>${esc(t)}${auto?' <small class="tag">auto</small>':""}</span></label>`}).join("")}</div>`;
+}
+
+/* events */
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;render()}};
+$("#branchSel").onchange=e=>{S.sel=+e.target.value;save();render()};
+$("#theme").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;ls.set("clinic-theme",t);render()};
+$("#addBranch").onclick=()=>{const id=Date.now();S.branches.push({id,name:"New branch",address:"",city:"New",phone:"",hours:"",category:"Medical clinic",services:[],map:"",listings:{}});S.sel=id;tab="source";save();render()};
+const app=$("#app");
+app.oninput=e=>{const t=e.target,b=br();
+  if("clinic" in t.dataset){S.clinic=t.value;$("#clinicName").textContent=t.value}
+  else if(t.dataset.f){b[t.dataset.f]=t.dataset.f==="services"?t.value.split(",").map(s=>s.trim()).filter(Boolean):t.value}
+  else if(t.dataset.l){const[p,f]=t.dataset.l.split("|");L(b,p)[f]=t.value}
+  else if(t.id==="copy"){ls.set("clinic-sample",t.value);const h=risky(t.value);$("#hits").innerHTML=h.length?`<span class="bad">⚠ Avoid:</span> ${h.map(x=>`<mark>${esc(x)}</mark>`).join(" ")}`:'<span class="ok">✓ No promise-style wording found.</span>';return}
+  else return;
+  save();
+};
+app.onchange=e=>{const t=e.target;if(t.dataset.l||t.dataset.f)render();
+  if(t.dataset.task!==undefined){const k=br().id+"-"+t.dataset.task;S.tasks[k]=t.checked;save();render()}};
+app.onclick=e=>{const t=e.target.closest("[data-open],[data-fix],[data-copy],[data-del]");if(!t)return;
+  if(t.dataset.open){S.sel=+t.dataset.open;tab="listings";save();render()}
+  else if(t.dataset.fix){const b=br(),l=L(b,t.dataset.fix);for(const[f]of FIELDS)l[f]=b[f]||"";save();render();toast("Profile values reset to source")}
+  else if(t.dataset.copy){navigator.clipboard?.writeText($("#ld").textContent).then(()=>toast("JSON-LD copied"),()=>toast("Copy failed"))}
+  else if(t.dataset.del){if(S.branches.length>1&&confirm("Delete this branch?")){S.branches=S.branches.filter(x=>x.id!==br().id);S.sel=S.branches[0].id;save();render()}else if(S.branches.length<=1)toast("Keep at least one branch")}};
+render();
+</script>
+</body>
+</html>

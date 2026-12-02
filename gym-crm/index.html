@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Member CRM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3e635'/%3E%3Cpath d='M7 16h18M10 11v10M22 11v10' stroke='%23111' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--panel2:#1b232d;--line:#263040;--ink:#e8edf3;--mute:#8b98a9;--lime:#a3e635;--lime-d:#84cc16;--bad:#f87171;--ok:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.hide{display:none!important}
+button,input,select{font:inherit}
+input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input:focus,select:focus{outline:2px solid var(--lime);outline-offset:-1px}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.btn{background:var(--lime);color:#111;border:0;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--lime-d)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--lime)}
+.btn.sm{padding:5px 10px;font-size:13px}.btn.danger{background:transparent;color:var(--bad);border:1px solid #5b2a2a}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--lime);display:grid;place-items:center}
+.logo svg{width:18px;height:18px;stroke:#111}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;width:100%;max-width:380px;display:grid;gap:14px}
+.note{font-size:12px;color:var(--mute)}
+/* app shell */
+#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px}
+aside .logo{margin-bottom:14px}
+aside nav{display:grid;gap:4px}
+aside nav button{display:flex;align-items:center;gap:10px;background:transparent;color:var(--mute);border:0;padding:10px 12px;border-radius:8px;cursor:pointer;text-align:left}
+aside nav button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+aside nav button:hover{background:var(--panel2);color:var(--ink)}
+aside nav button.on{background:var(--panel2);color:var(--lime)}
+aside .out{margin-top:auto}
+main{padding:24px;max-width:1000px;width:100%}
+h1{margin:0 0 4px;font-size:24px}p.sub{margin:0 0 20px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card small{color:var(--mute);text-transform:uppercase;letter-spacing:.8px;font-size:11px}.card b{display:block;font-size:30px;margin-top:2px}
+.card b.lime{color:var(--lime)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.panel h2{margin:0 0 12px;font-size:16px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--mute)}
+.pill{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.Core{background:#1e293b;color:#93c5fd}.Pro{background:#2d1f4a;color:#c4b5fd}.Elite{background:#3a2a0a;color:#fbbf24}
+.Paid{background:#12361f;color:var(--ok)}.Free{background:#2a2f38;color:var(--mute)}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input,.tools select{width:auto;flex:1;min-width:140px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.locked{text-align:center;padding:40px 10px;color:var(--mute)}
+.top{display:none}
+@media(max-width:760px){
+  #app{grid-template-columns:1fr}
+  aside{flex-direction:row;align-items:center;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}
+  aside .logo{margin:0 8px 0 0}aside .logo span{display:none}aside nav{display:flex}aside nav button span{display:none}aside .out{margin:0 0 0 auto}
+  .form{grid-template-columns:1fr}main{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="loginForm">
+    <div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 12h18M6 7v10M18 7v10"/></svg></i> IronCore Gym CRM</div>
+    <div><label for="u">Staff email</label><input id="u" type="email" placeholder="staff@yourgym.com" autocomplete="username"></div>
+    <div><label for="p">Password</label><input id="p" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+    <button class="btn">Sign in</button>
+    <p class="note">Prototype: this login is a design only and does not check credentials. Members are stored in this browser.</p>
+  </form>
+</section>
+
+<div id="app" class="hide">
+  <aside>
+    <div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 12h18M6 7v10M18 7v10"/></svg></i><span>IronCore</span></div>
+    <nav id="nav">
+      <button data-v="overview" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Dashboard</span></button>
+      <button data-v="members"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Members</span></button>
+      <button data-v="payments"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Payments</span></button>
+      <button data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+    </nav>
+    <button class="btn ghost sm out" id="logout">Sign out</button>
+  </aside>
+
+  <main>
+    <section id="v-overview">
+      <h1>Overview</h1><p class="sub">Live numbers from your member list.</p>
+      <div class="cards" id="cards"></div>
+      <div class="panel"><h2>Add a member</h2>
+        <form class="form" id="addForm">
+          <div><label for="n">Full name</label><input id="n" maxlength="80" placeholder="e.g. Aarav Mehta"></div>
+          <div><label for="t">Plan tier</label><select id="t"><option>Core</option><option>Pro</option><option>Elite</option></select></div>
+          <div><label for="s">Status</label><select id="s"><option>Paid</option><option>Free</option></select></div>
+          <button class="btn">Add member</button>
+        </form>
+        <div class="err" id="err"></div>
+        <p class="note">Join date is filled in automatically.</p>
+      </div>
+      <div class="panel"><h2>Recent joiners</h2><div class="tw"><table><thead><tr><th>Name</th><th>Tier</th><th>Status</th><th>Joined</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+    </section>
+
+    <section id="v-members" class="hide">
+      <h1>Members</h1><p class="sub">Everyone on your books.</p>
+      <div class="panel">
+        <div class="tools">
+          <input id="q" placeholder="Search by name">
+          <select id="ft"><option value="">All tiers</option><option>Core</option><option>Pro</option><option>Elite</option></select>
+          <select id="fs"><option value="">Paid &amp; free</option><option>Paid</option><option>Free</option></select>
+          <button class="btn" id="csv">⬇ Export CSV</button>
+        </div>
+        <div class="tw"><table><thead><tr><th>Name</th><th>Tier</th><th>Status</th><th>Joined</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+        <p class="note" id="count"></p>
+      </div>
+    </section>
+
+    <section id="v-payments" class="hide">
+      <h1>Payments</h1><p class="sub">Billing and invoices.</p>
+      <div class="panel locked"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <p><b>Locked in this local version.</b><br>Payments need a server and a payment provider. For now, use the Paid / Free status on each member.</p></div>
+    </section>
+
+    <section id="v-settings" class="hide">
+      <h1>Settings</h1><p class="sub">Demo data and storage.</p>
+      <div class="panel">
+        <h2>Demo data</h2>
+        <p class="note">Members are saved in this browser only (localStorage). They stay between visits and are not shared with other devices.</p>
+        <div class="tools"><button class="btn ghost" id="seed">Load sample members</button><button class="btn danger" id="clear">Clear all saved data</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="gym-crm-v1", SKEY="gym-crm-session";
+const TIERS=["Core","Pro","Elite"], STATUS=["Paid","Free"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmt=iso=>new Date(iso+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+
+let members=[];
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))members=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(members))}catch(e){}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+function sample(){
+  const d=n=>{const x=new Date();x.setDate(x.getDate()-n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+  return [["Aarav Mehta","Pro","Paid",1],["Diya Shah","Core","Paid",3],["Kabir Nair","Elite","Paid",6],["Isha Patel","Core","Free",9],["Rohan Iyer","Pro","Free",14],["Meera Joshi","Elite","Paid",21],["Vihaan Rao","Core","Paid",30]]
+    .map(([name,tier,status,ago])=>({id:uid(),name,tier,status,joined:d(ago)}));
+}
+
+/* ---- views ---- */
+function show(v){
+  document.querySelectorAll("main > section").forEach(s=>s.classList.toggle("hide",s.id!=="v-"+v));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  render();
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+/* ---- login (design only) ---- */
+function enter(){$("#login").classList.add("hide");$("#app").classList.remove("hide");render()}
+$("#loginForm").onsubmit=e=>{e.preventDefault();try{sessionStorage.setItem(SKEY,"1")}catch(x){}enter()};
+$("#logout").onclick=()=>{try{sessionStorage.removeItem(SKEY)}catch(x){}$("#app").classList.add("hide");$("#login").classList.remove("hide")};
+
+/* ---- render ---- */
+const tierPill=t=>`<span class="pill ${esc(t)}">${esc(t)}</span>`;
+function render(){
+  const paid=members.filter(m=>m.status==="Paid").length;
+  $("#cards").innerHTML=`
+    <div class="card"><small>Total members</small><b class="lime">${members.length}</b></div>
+    <div class="card"><small>Paid members</small><b>${paid}</b></div>
+    <div class="card"><small>Free members</small><b>${members.length-paid}</b></div>
+    ${TIERS.map(t=>`<div class="card"><small>${t} tier</small><b>${members.filter(m=>m.tier===t).length}</b></div>`).join("")}`;
+  const recent=[...members].sort((a,b)=>b.joined.localeCompare(a.joined)).slice(0,5);
+  $("#recent").innerHTML=recent.map(m=>`<tr><td>${esc(m.name)}</td><td>${tierPill(m.tier)}</td><td><span class="pill ${m.status}">${m.status}</span></td><td>${fmt(m.joined)}</td></tr>`).join("")||`<tr><td colspan="4">No members yet. Add your first one above.</td></tr>`;
+  const q=$("#q").value.trim().toLowerCase(),ft=$("#ft").value,fs=$("#fs").value;
+  const list=filtered();
+  $("#rows").innerHTML=list.map(m=>`<tr><td>${esc(m.name)}</td><td>${tierPill(m.tier)}</td>
+    <td><button class="pill ${m.status}" style="border:0;cursor:pointer" data-toggle="${m.id}" title="Click to switch Paid/Free">${m.status}</button></td>
+    <td>${fmt(m.joined)}</td><td><button class="btn danger sm" data-del="${m.id}">Remove</button></td></tr>`).join("")||`<tr><td colspan="5">No members match.</td></tr>`;
+  $("#count").textContent=`${list.length} of ${members.length} members`;
+}
+function filtered(){
+  const q=$("#q").value.trim().toLowerCase(),ft=$("#ft").value,fs=$("#fs").value;
+  return members.filter(m=>(!ft||m.tier===ft)&&(!fs||m.status===fs)&&m.name.toLowerCase().includes(q));
+}
+["q","ft","fs"].forEach(id=>$("#"+id).addEventListener("input",render));
+
+/* ---- add / toggle / remove ---- */
+$("#addForm").onsubmit=e=>{
+  e.preventDefault();
+  const name=$("#n").value.trim().replace(/\s+/g," ");
+  if(name.length<2){$("#err").textContent="Please enter the member's name.";return}
+  if(members.some(m=>m.name.toLowerCase()===name.toLowerCase())&&!confirm(`"${name}" already exists. Add another member with the same name?`))return;
+  members.push({id:uid(),name,tier:$("#t").value,status:$("#s").value,joined:today()});
+  save();$("#err").textContent="";$("#n").value="";render();$("#n").focus();
+};
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.toggle){const m=members.find(x=>x.id===t.dataset.toggle);if(m){m.status=m.status==="Paid"?"Free":"Paid";save();render()}}
+  if(t.dataset.del){const m=members.find(x=>x.id===t.dataset.del);if(m&&confirm(`Remove ${m.name}?`)){members=members.filter(x=>x.id!==m.id);save();render()}}
+});
+
+/* ---- CSV export (opens in Excel) ---- */
+$("#csv").onclick=()=>{
+  const safe=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}; // stop spreadsheet formula injection
+  const rows=[["Name","Tier","Status","Join date"],...filtered().map(m=>[m.name,m.tier,m.status,m.joined])];
+  const blob=new Blob(["﻿"+rows.map(r=>r.map(safe).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`members-${today()}.csv`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+
+/* ---- settings ---- */
+$("#seed").onclick=()=>{if(!members.length||confirm("Add 7 sample members to your current list?")){members=members.concat(sample());save();render()}};
+$("#clear").onclick=()=>{if(confirm("Delete ALL saved members from this browser? This cannot be undone.")){members=[];save();render()}};
+
+/* ---- start ---- */
+try{if(!localStorage.getItem(KEY)){members=sample();save()}}catch(e){members=sample()}   // first visit: show sample data
+try{if(sessionStorage.getItem(SKEY))enter()}catch(e){}
+</script>
+</body>
+</html>

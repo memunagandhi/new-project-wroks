@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apparel Category SEO Map</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%233f7d58'/><stop offset='1' stop-color='%238fb996'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(%23g)'/><path d='M11 7l-6 4 2.500 4 2.500-1.500V25h12V13.500l2.500 1.500 2.500-4-6-4c-.5 2-2 3.500-4 3.500S11.500 9 11 7z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f0;--card:rgba(255,255,255,.82);--solid:#fff;--ink:#1f2a22;--mute:#6f7d72;--line:rgba(40,70,50,.13);
+ --brand:#3f7d58;--brand2:#8fb996;--accent:#e2eddc;--shadow:0 8px 30px rgba(40,90,60,.09);--good:#2b9a66;--bad:#d2504a;--warn:#d98a0b;--guide:#d98a0b;--r:16px}
+[data-theme=dark]{--bg:#121a15;--card:rgba(30,44,36,.78);--solid:#1d2b22;--ink:#eaf3ec;--mute:#96aa9b;--line:rgba(255,255,255,.1);--brand:#7fcf9c;--brand2:#a8d5ba;--accent:#25392b;--shadow:0 8px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;font:14.5px/1.5 Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800' fill='none'><g stroke='%233f7d58' stroke-opacity='.16' stroke-width='2' stroke-linejoin='round'><path d='M960 90l-70 46 28 46 28-16v120h84V166l28 16 28-46-70-46c-6 22-22 40-44 40s-38-18-44-40z'/></g><g stroke='%238fb996' stroke-opacity='.3' stroke-width='2' stroke-linecap='round'><path d='M110 520c70-100 190-150 300-130-10 120-90 210-300 130z'/><path d='M110 520c60-50 140-95 230-120'/></g><g stroke='%233f7d58' stroke-opacity='.14' stroke-width='2'><circle cx='1080' cy='620' r='110'/><circle cx='1080' cy='620' r='64'/><path d='M0 770C200 710 400 810 600 750S1000 710 1200 770'/></g></svg>") center/cover no-repeat}
+[data-theme=dark] body::before{opacity:.7}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--solid);border-radius:12px;padding:8px 13px;transition:.15s}
+button:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:none;font-weight:600}
+[data-theme=dark] .primary{color:#121a15}
+input,select,textarea{border:1px solid var(--line);background:var(--solid);border-radius:10px;padding:7px 10px;width:100%}
+textarea{resize:vertical}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 18px 60px}
+.glass{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand{display:flex;gap:12px;align-items:center}.brand small{display:block;color:var(--mute)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:var(--accent);border-radius:12px;padding:3px;gap:2px;overflow-x:auto;margin-bottom:16px}
+.seg button{border:none;background:transparent;border-radius:9px;padding:7px 14px;white-space:nowrap}
+.seg button.on{background:var(--solid);box-shadow:var(--shadow);font-weight:600}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.pane{padding:18px}
+.stat small{color:var(--mute)}.stat b{display:block;font:600 28px Fraunces,serif}
+label{display:block;margin:11px 0 3px;font-size:12px;color:var(--mute);font-weight:500}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;background:var(--accent);font-weight:600}
+.ok{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:12px}
+td input,td select{padding:5px 7px;font-size:13px}
+.flag{font-size:12px;margin-top:3px}
+ul.l{margin:6px 0;padding-left:18px}ul.l li{margin:3px 0}
+.brief h4{margin:14px 0 4px;font:600 15px Fraunces,serif}
+.brief table{margin:6px 0}.brief td,.brief th{border:1px solid var(--line)}
+mark{background:rgba(217,138,11,.3);color:inherit;border-radius:4px;padding:0 3px}
+svg.map text{font:11px Inter,sans-serif;fill:var(--ink)}
+#toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;z-index:50}
+.toast{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;box-shadow:var(--shadow)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div class="brand"><img src="logo.svg" alt="" width="42" height="42"><div><h1 id="shopName">Apparel Category SEO Map</h1><small>Keyword map · internal links · collection briefs</small></div></div>
+  <div class="tools"><button id="csv">⬇ CSV</button><button id="theme" aria-label="Toggle theme">🌙</button></div>
+ </div>
+ <div class="seg" id="tabs">
+  <button data-t="overview" class="on">Overview</button><button data-t="kw">1 · Category keyword map</button><button data-t="links">2 · Internal link plan</button><button data-t="brief">3 · Collection content brief</button>
+ </div>
+ <div id="app"></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+const INTENTS=["commercial","transactional","informational","navigational"];
+const GREEN=["eco-friendly","eco friendly","100% sustainable","planet-friendly","guilt-free","carbon neutral","green","natural"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const nk=s=>(s||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;$("#toasts").append(t);setTimeout(()=>t.remove(),3000)};
+
+const N=(id,type,name,parent,primary,intent,volume,kd,secondary,materials,fit,care,intro)=>({id,type,name,slug:slugify(name),parent,primary,intent,volume,kd,secondary,materials,fit,care,intro});
+const seed=()=>({shop:"Leafline Sustainable Apparel",sel:2,nodes:[
+ N(1,"category","Women",null,"women's clothing","commercial",9000,48,["womenswear","women's clothes online"],[],[],[],""),
+ N(2,"category","Linen Clothing",1,"linen clothing women","commercial",3600,36,["linen tops","linen shirts women","linen clothes"],["Linen","Linen-cotton blend"],["Relaxed","Regular"],["Machine wash cool","Line dry","Iron damp"],"Discover our collection of sustainable clothing made from quality fabrics. Browse our range of tops, dresses and basics made with care for you and the planet."),
+ N(3,"category","Organic Cotton Basics",1,"organic cotton t-shirt","commercial",2400,32,["organic cotton tops","organic cotton basics"],["Organic cotton (GOTS)"],["Regular","Slim"],["Machine wash 30°C","Tumble dry low"],"Discover our collection of sustainable clothing made from quality fabrics. Browse our range of tops, dresses and basics made with care for you and the planet."),
+ N(4,"category","Dresses",1,"linen clothing women","commercial",5200,44,["summer dresses","midi dresses"],["Linen","Tencel"],["A-line","Relaxed"],["Hand wash or gentle cycle"],"Our dresses are cut for easy movement and finished by hand. Compare fabrics, lengths and care notes below to find the right piece for warm days."),
+ N(5,"category","Men's Shirts",null,"men's linen shirts","commercial",2900,38,["men's casual shirts","linen shirts men"],["Linen","Organic cotton"],["Regular","Relaxed"],["Machine wash cool","Iron medium"],"Shirts for work and weekends, made in linen and organic cotton. See how each fabric feels, how the fit differs and how to look after it."),
+ N(6,"guide","Linen vs Cotton: Which Fabric to Choose",null,"linen vs cotton","informational",8100,27,["difference between linen and cotton"],[],[],[],""),
+ N(7,"guide","How to Care for Linen Clothing",null,"how to wash linen","informational",6600,22,["ironing linen","linen shrinkage"],[],[],[],""),
+ N(8,"guide","Size & Fit Guide",null,"clothing size guide","informational",4400,30,["how should a shirt fit"],[],[],[],"")],
+ links:[{from:1,to:2,anchor:"linen clothing"},{from:1,to:3,anchor:"organic cotton basics"},{from:2,to:6,anchor:"linen vs cotton"},{from:6,to:2,anchor:"shop linen clothing"}]});
+let S=ls.get("apparel-v1",null)||seed(),tab="overview";
+document.documentElement.dataset.theme=ls.get("apparel-theme",matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+const save=()=>ls.set("apparel-v1",S);
+const nd=id=>S.nodes.find(n=>n.id===id);
+const cats=()=>S.nodes.filter(n=>n.type==="category"),guides=()=>S.nodes.filter(n=>n.type==="guide");
+const words=s=>new Set(nk(s).split(" ").filter(w=>w.length>3));
+
+/* analysis */
+function conflicts(){
+  const out=[],c=cats();
+  for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){
+    const a=c[i],b=c[j],ak=[a.primary,...a.secondary].map(nk).filter(Boolean),bk=[b.primary,...b.secondary].map(nk).filter(Boolean);
+    const shared=ak.find(k=>bk.includes(k));
+    if(shared)out.push({a,b,kw:shared,primary:nk(a.primary)===nk(b.primary)});
+  }return out;
+}
+function dupes(){
+  const out=[],c=cats().filter(n=>words(n.intro).size>=8);
+  for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){
+    const A=words(c[i].intro),B=words(c[j].intro),inter=[...A].filter(w=>B.has(w)).length,u=new Set([...A,...B]).size;
+    const s=inter/u;if(s>=.5)out.push({a:c[i],b:c[j],pct:Math.round(s*100)});
+  }return out;
+}
+function degrees(){const d={};S.nodes.forEach(n=>d[n.id]={in:0,out:0});S.links.forEach(l=>{if(d[l.from]&&d[l.to]){d[l.from].out++;d[l.to].in++}});return d}
+function suggestions(){
+  const out=[],has=(f,t)=>S.links.some(l=>l.from===f&&l.to===t)||out.some(l=>l.from===f&&l.to===t);
+  for(const c of cats()){
+    if(c.parent&&nd(c.parent)){if(!has(c.id,c.parent))out.push({from:c.id,to:c.parent,anchor:nd(c.parent).name.toLowerCase(),why:"Link up to parent"});
+      if(!has(c.parent,c.id))out.push({from:c.parent,to:c.id,anchor:c.name.toLowerCase(),why:"Parent links to child"});
+      cats().filter(s=>s.parent===c.parent&&s.id!==c.id).slice(0,2).forEach(s=>{if(!has(c.id,s.id))out.push({from:c.id,to:s.id,anchor:s.name.toLowerCase(),why:"Sibling category"})})}
+    for(const g of guides()){const gw=words(g.name+" "+g.primary),cw=words(c.name+" "+c.materials.join(" ")+" "+c.primary);
+      if([...gw].some(w=>cw.has(w))){if(!has(c.id,g.id))out.push({from:c.id,to:g.id,anchor:g.primary,why:"Buying guide for this category"});
+        if(!has(g.id,c.id))out.push({from:g.id,to:c.id,anchor:"shop "+c.name.toLowerCase(),why:"Guide points to products"})}}}
+  return out;
+}
+
+/* views */
+function render(){
+  $("#shopName").textContent=S.shop;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  $("#theme").textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";
+  $("#app").innerHTML=({overview,kw,links,brief})[tab]();
+}
+function overview(){
+  const cf=conflicts(),dp=dupes(),d=degrees(),orph=S.nodes.filter(n=>d[n.id].in===0),sg=suggestions();
+  return `<div class="grid g4" style="margin-bottom:14px">
+   <div class="pane glass stat"><small>Categories / guides</small><b>${cats().length} / ${guides().length}</b></div>
+   <div class="pane glass stat"><small>Keyword conflicts</small><b class="${cf.length?"bad":"ok"}">${cf.length}</b></div>
+   <div class="pane glass stat"><small>Near-duplicate intros</small><b class="${dp.length?"bad":"ok"}">${dp.length}</b></div>
+   <div class="pane glass stat"><small>Orphan pages</small><b class="${orph.length?"warn":"ok"}">${orph.length}</b></div>
+   <div class="pane glass stat"><small>Links planned</small><b>${S.links.length}</b></div></div>
+  <div class="grid g2"><div class="pane glass"><h3>What needs attention</h3><ul class="l">
+   ${cf.map(x=>`<li><b class="bad">Keyword overlap:</b> “${esc(x.a.name)}” and “${esc(x.b.name)}” both target “${esc(x.kw)}”${x.primary?" as the primary keyword":""}.</li>`).join("")}
+   ${dp.map(x=>`<li><b class="bad">Similar copy (${x.pct}%):</b> “${esc(x.a.name)}” and “${esc(x.b.name)}”.</li>`).join("")}
+   ${orph.map(n=>`<li><b class="warn">No inbound links:</b> ${esc(n.name)}</li>`).join("")}
+   ${sg.length?`<li><b>${sg.length}</b> suggested internal links not yet added.</li>`:""}
+   ${!cf.length&&!dp.length&&!orph.length&&!sg.length?'<li class="ok">Nothing outstanding.</li>':""}</ul></div>
+  <div class="pane glass"><h3>Workflow</h3><ol class="l"><li><b>Keyword map</b> — one primary keyword and one intent per page.</li><li><b>Internal links</b> — connect categories, parents and buying guides.</li><li><b>Content brief</b> — give every collection its own materials, fit and care comparison.</li></ol></div></div>`;
+}
+function kw(){
+  const cf=conflicts();
+  const row=n=>{const fl=cf.filter(x=>x.a.id===n.id||x.b.id===n.id);
+   return `<tr><td><input data-n="${n.id}|name" value="${esc(n.name)}"><div class="tag" style="margin-top:3px">${n.type}</div></td>
+   <td><select data-n="${n.id}|parent"><option value="">— top level —</option>${cats().filter(c=>c.id!==n.id).map(c=>`<option value="${c.id}" ${c.id===n.parent?"selected":""}>${esc(c.name)}</option>`).join("")}</select></td>
+   <td><input data-n="${n.id}|primary" value="${esc(n.primary)}">${fl.length?`<div class="flag bad">⚠ overlaps ${fl.map(x=>esc((x.a.id===n.id?x.b:x.a).name)).join(", ")}</div>`:""}</td>
+   <td><select data-n="${n.id}|intent">${INTENTS.map(i=>`<option ${i===n.intent?"selected":""}>${i}</option>`).join("")}</select></td>
+   <td><input type="number" data-n="${n.id}|volume" value="${n.volume}" style="width:80px"></td>
+   <td><input type="number" data-n="${n.id}|kd" value="${n.kd}" min="0" max="100" style="width:60px"></td>
+   <td><input data-n="${n.id}|secondary" value="${esc(n.secondary.join(", "))}"></td>
+   <td><button data-del="${n.id}" aria-label="Delete">✕</button></td></tr>`};
+  return `<div class="pane glass"><div class="row"><h3>Category keyword map</h3><div><button data-add="category">+ Category</button> <button data-add="guide">+ Guide</button></div></div>
+   <p style="color:var(--mute);font-size:13px;margin:6px 0 10px">Give each page one primary keyword and one search intent. Volume and difficulty are your own estimates — fill them from your keyword tool.</p>
+   <div style="overflow-x:auto"><table><thead><tr><th>Page</th><th>Parent</th><th>Primary keyword</th><th>Intent</th><th>Vol/mo</th><th>KD</th><th>Secondary keywords</th><th></th></tr></thead><tbody>${S.nodes.map(row).join("")}</tbody></table></div></div>`;
+}
+function links(){
+  const d=degrees(),sg=suggestions();
+  const R=190,cx=300,cy=215,pos={};S.nodes.forEach((n,i)=>{const a=i/S.nodes.length*Math.PI*2-Math.PI/2;pos[n.id]=[cx+R*Math.cos(a),cy+R*.85*Math.sin(a)]});
+  const svg=`<svg class="map" viewBox="0 0 600 430" width="100%" role="img" aria-label="Internal link map"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fb996"/></marker></defs>
+   ${S.links.filter(l=>pos[l.from]&&pos[l.to]).map(l=>{const[a,b]=[pos[l.from],pos[l.to]];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;
+     return`<line x1="${a[0]+dx/L*20}" y1="${a[1]+dy/L*20}" x2="${b[0]-dx/L*24}" y2="${b[1]-dy/L*24}" stroke="#8fb996" stroke-width="1.6" marker-end="url(#ar)"/>`}).join("")}
+   ${S.nodes.map(n=>{const[x,y]=pos[n.id],o=d[n.id].in===0;return`<circle cx="${x}" cy="${y}" r="18" fill="${n.type==="guide"?"#d98a0b":"#3f7d58"}" ${o?'stroke="#d2504a" stroke-width="3"':""}/><text x="${x}" y="${y+4}" text-anchor="middle" style="fill:#fff;font-weight:600">${n.id}</text><text x="${x}" y="${y+(y>cy?36:-26)}" text-anchor="middle">${esc(n.name.length>22?n.name.slice(0,21)+"…":n.name)}</text>`}).join("")}</svg>`;
+  const opt=id=>S.nodes.map(n=>`<option value="${n.id}" ${n.id===id?"selected":""}>${n.id} · ${esc(n.name)}</option>`).join("");
+  return `<div class="grid g2"><div class="pane glass"><h3>Link map</h3><p style="color:var(--mute);font-size:12.5px;margin:4px 0">Green = category · amber = guide · red ring = no inbound links.</p>${svg}</div>
+   <div class="pane glass"><div class="row"><h3>Suggested links (${sg.length})</h3><button class="primary" data-addall ${sg.length?"":"disabled"}>Add all</button></div>
+    ${sg.length?`<ul class="l" style="font-size:13px">${sg.slice(0,10).map(s=>`<li>${esc(nd(s.from).name)} → ${esc(nd(s.to).name)} <span class="tag">${esc(s.why)}</span></li>`).join("")}${sg.length>10?`<li>…and ${sg.length-10} more</li>`:""}</ul>`:'<p class="ok">✓ No obvious gaps.</p>'}
+    <label>Add a link</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><select id="lf">${opt()}</select><select id="lt">${opt(S.nodes[1]?.id)}</select></div>
+    <div style="display:flex;gap:6px;margin-top:6px"><input id="la" placeholder="Anchor text (descriptive, not 'click here')"><button data-addlink>Add</button></div></div></div>
+   <div class="pane glass" style="margin-top:14px"><h3 style="margin-bottom:6px">Planned links (${S.links.length})</h3><div style="overflow-x:auto"><table><thead><tr><th>From</th><th>To</th><th>Anchor text</th><th></th></tr></thead><tbody>
+   ${S.links.map((l,i)=>`<tr><td>${esc(nd(l.from)?.name)}</td><td>${esc(nd(l.to)?.name)}</td><td><input data-la="${i}" value="${esc(l.anchor)}"></td><td><button data-dl="${i}">✕</button></td></tr>`).join("")||'<tr><td colspan="4">No links yet.</td></tr>'}
+   </tbody></table></div>
+   <h3 style="margin:14px 0 6px">Inbound / outbound</h3><div class="row" style="justify-content:flex-start;gap:6px">${S.nodes.map(n=>`<span class="tag">${esc(n.name)}: ${d[n.id].in} in · ${d[n.id].out} out</span>`).join("")}</div></div>`;
+}
+function brief(){
+  const c=cats();if(!c.length)return'<div class="pane glass">Add a category first.</div>';
+  const n=c.find(x=>x.id===S.sel)||c[0];
+  const sib=cats().filter(x=>x.id!==n.id&&words(n.intro).size>=8&&words(x.intro).size>=8).map(x=>{const A=words(n.intro),B=words(x.intro);return{x,s:Math.round([...A].filter(w=>B.has(w)).length/new Set([...A,...B]).size*100)}}).filter(o=>o.s>=50);
+  const greens=GREEN.filter(g=>new RegExp("(^|[^a-z])"+g.replace(/[%]/g,"\\%")+"($|[^a-z])","i").test(n.intro));
+  const out=S.links.filter(l=>l.from===n.id).map(l=>`${nd(l.to)?.name} (“${l.anchor}”)`),inn=S.links.filter(l=>l.to===n.id).map(l=>nd(l.from)?.name);
+  const sibs=cats().filter(x=>x.parent===n.parent&&x.id!==n.id&&n.parent).map(x=>x.name);
+  const rows=Math.max(n.materials.length,n.fit.length,n.care.length);
+  const intentMod={commercial:"Comparison table, filters (material, fit, size), buying guidance above products",transactional:"Product grid first, clear price/size info, delivery and returns",informational:"Step-by-step answer, FAQ, links to products",navigational:"Clear sub-category tiles"}[n.intent];
+  return `<div class="grid g2"><div class="pane glass"><div class="row"><h3>Collection page content brief</h3><select id="bsel" style="width:auto">${c.map(x=>`<option value="${x.id}" ${x.id===n.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></div>
+   <label>Current intro copy</label><textarea data-n="${n.id}|intro" rows="4" placeholder="Paste the current collection intro…">${esc(n.intro)}</textarea>
+   ${sib.map(o=>`<div class="flag bad">⚠ ${o.s}% similar to “${esc(o.x.name)}” — rewrite around what is different here.</div>`).join("")}
+   ${greens.length?`<div class="flag warn">⚠ Unsupported-sounding claims: ${greens.map(g=>`<mark>${esc(g)}</mark>`).join(" ")} — name the certification or fabric instead.</div>`:""}
+   <label>Materials (comma separated)</label><input data-n="${n.id}|materials" value="${esc(n.materials.join(", "))}">
+   <label>Fit options</label><input data-n="${n.id}|fit" value="${esc(n.fit.join(", "))}">
+   <label>Care instructions</label><input data-n="${n.id}|care" value="${esc(n.care.join(", "))}"></div>
+   <div class="pane glass brief" id="brief"><div class="row"><h3>Brief</h3><button data-copy>Copy as text</button></div>
+    <h4>Search target</h4><p><b>${esc(n.primary||"— set a primary keyword —")}</b> · ${n.intent} intent${n.volume?` · ~${n.volume}/mo`:""}<br><small style="color:var(--mute)">Secondary: ${esc(n.secondary.join(", ")||"—")}</small></p>
+    <h4>Suggested title & H1</h4><p>Title: ${esc((n.primary?n.primary[0].toUpperCase()+n.primary.slice(1):n.name)+" | "+S.shop.split(" ")[0])}<br>H1: ${esc(n.name)}</p>
+    <h4>Page modules</h4><p>${esc(intentMod)}</p>
+    <h4>Compare table: materials, fit, care</h4>${rows?`<table><tr><th>Materials</th><th>Fit</th><th>Care</th></tr>${Array.from({length:rows},(_,i)=>`<tr><td>${esc(n.materials[i]||"")}</td><td>${esc(n.fit[i]||"")}</td><td>${esc(n.care[i]||"")}</td></tr>`).join("")}</table>`:'<p class="warn">Add materials, fit and care for this category.</p>'}
+    <h4>Intro guidance</h4><p>90–150 words. Say what is in this collection, who it suits and what makes it different from ${esc(sibs.join(", ")||"neighbouring categories")}. Avoid copy reused from other collections.</p>
+    <h4>Internal links</h4><p><b>Out:</b> ${esc(out.join("; ")||"none planned")}<br><b>In from:</b> ${esc(inn.join("; ")||"none planned")}</p>
+    <h4>FAQ ideas</h4><ul class="l"><li>How does ${esc(n.materials[0]||"this fabric")} feel and wear over time?</li><li>How should I choose between ${esc(n.fit.join(" and ")||"the available fits")}?</li><li>How do I wash and care for these pieces?</li></ul></div></div>`;
+}
+const briefText=()=>$("#brief").innerText.replace("Copy as text","").trim();
+
+/* events */
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;render()}};
+$("#theme").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;ls.set("apparel-theme",t);render()};
+$("#csv").onclick=()=>{const rows=[["Type","Page","Slug","Parent","Primary keyword","Intent","Volume","KD","Secondary"],...S.nodes.map(n=>[n.type,n.name,"/"+n.slug,nd(n.parent)?.name||"",n.primary,n.intent,n.volume,n.kd,n.secondary.join("; ")])];
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv"}));a.download="category-keyword-map.csv";a.click()};
+const app=$("#app");
+const LISTF=["secondary","materials","fit","care"];
+app.oninput=e=>{const t=e.target;
+  if(t.dataset.n){const[id,f]=t.dataset.n.split("|"),n=nd(+id);
+    n[f]=LISTF.includes(f)?t.value.split(",").map(s=>s.trim()).filter(Boolean):f==="parent"?(t.value?+t.value:null):["volume","kd"].includes(f)?+t.value||0:t.value;
+    if(f==="name")n.slug=slugify(t.value);save()}
+  else if(t.dataset.la){S.links[+t.dataset.la].anchor=t.value;save()}};
+app.onchange=e=>{const t=e.target;
+  if(t.dataset.n){render()}
+  else if(t.id==="bsel"){S.sel=+t.value;save();render()}};
+app.onclick=e=>{const t=e.target.closest("[data-add],[data-del],[data-addall],[data-addlink],[data-dl],[data-copy]");if(!t)return;
+  if(t.dataset.add){const id=Date.now();S.nodes.push(N(id,t.dataset.add,"New "+t.dataset.add,null,"","commercial",0,0,[],[],[],[],""));save();render()}
+  else if(t.dataset.del){const id=+t.dataset.del;if(confirm("Delete this page and its links?")){S.nodes=S.nodes.filter(n=>n.id!==id);S.nodes.forEach(n=>{if(n.parent===id)n.parent=null});S.links=S.links.filter(l=>l.from!==id&&l.to!==id);save();render()}}
+  else if(t.dataset.addall){const sg=suggestions();sg.forEach(s=>S.links.push({from:s.from,to:s.to,anchor:s.anchor}));save();render();toast(sg.length+" links added")}
+  else if(t.dataset.addlink){const f=+$("#lf").value,to=+$("#lt").value,a=$("#la").value.trim();
+    if(f===to)return toast("Pick two different pages");if(S.links.some(l=>l.from===f&&l.to===to))return toast("That link already exists");
+    if(!a)return toast("Add anchor text");S.links.push({from:f,to,anchor:a});save();render()}
+  else if(t.dataset.dl){S.links.splice(+t.dataset.dl,1);save();render()}
+  else if(t.dataset.copy){navigator.clipboard?.writeText(briefText()).then(()=>toast("Brief copied"),()=>toast("Copy failed"))}};
+render();
+</script>
+</body>
+</html>
