@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | {{ spec.name }}{% endblock %}
+{% block body %}
+<div class="bar"><h1>Dashboard</h1>{% for b in buttons %}<form method="post" action="{{ url_for(b.endpoint) }}" class="inline"{% if b.confirm %} onsubmit="return confirm('{{ b.confirm }}')"{% endif %}><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost">{{ b.label }}</button></form>{% endfor %}</div>
+<div class="cards">{% for c in cards %}<div class="card stat"><small>{{ c.label }}</small><b>{{ c.value }}</b>{% if c.hint %}<span class="hint">{{ c.hint }}</span>{% endif %}</div>{% endfor %}</div>
+{% for t in tables %}
+<section class="card"><h2>{{ t.title }}</h2>
+<div class="tw"><table><thead><tr>{% for c in t.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in t.rows %}<tr>{% for v in r %}<td>{{ v if v is not none else '' }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ t.columns|length }}">Nothing to show.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endfor %}
+{% endblock %}

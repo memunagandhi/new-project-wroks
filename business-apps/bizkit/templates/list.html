@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ e.label }} | {{ spec.name }}{% endblock %}
+{% block body %}
+<div class="bar"><h1>{{ e.label }} <small>({{ total }})</small></h1>
+  <span><a class="btn" href="{{ url_for('create', key=key) }}">+ Add {{ e.singular|lower }}</a>
+  <a class="btn ghost" href="{{ url_for('export', key=key, **args) }}">Download CSV</a></span></div>
+<form method="get" class="filters" role="search">
+  {% if e.search %}<input name="q" value="{{ q }}" placeholder="Search" aria-label="Search">{% endif %}
+  {% for f in filters %}<select name="{{ f.name }}" aria-label="{{ f.label }}"><option value="">All {{ f.label|lower }}</option>{% for v, l in f.options %}<option value="{{ v }}" {{ 'selected' if f.value == v }}>{{ l }}</option>{% endfor %}</select>{% endfor %}
+  <button class="btn ghost">Filter</button>
+</form>
+<div class="tw"><table>
+<thead><tr>{% for f in cols %}<th><a href="{{ url_for('listing', key=key, sort=f.name, dir=('desc' if args.get('sort') == f.name and args.get('dir') != 'desc' else 'asc'), q=q) }}">{{ label(f) }}</a></th>{% endfor %}<th></th></tr></thead>
+<tbody>
+{% for r in rows %}<tr>
+  {% for f in cols %}<td>{% if f.type == 'choice' %}<span class="pill s-{{ r[f.name]|lower|replace(' ', '-') }}">{{ r[f.name] }}</span>{% else %}{{ cell(e, f, r) }}{% endif %}</td>{% endfor %}
+  <td class="act">
+    <a href="{{ url_for('edit', key=key, row_id=r['id']) }}">Edit</a>
+    {% for l in e.get('links', []) %}<a href="{{ url_for(l.endpoint, row_id=r['id']) }}">{{ l.label }}</a>{% endfor %}
+    {% for a in actions %}{% if not a.when or a.when(r) %}<form method="post" action="{{ url_for('do_action', key=key, row_id=r['id'], action=a.name) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% for p in a.get('params', []) %}<input name="{{ p.name }}" placeholder="{{ p.label }}" {{ 'required' if p.required }} class="mini" aria-label="{{ p.label }}">{% endfor %}<button class="link">{{ a.label }}</button></form>{% endif %}{% endfor %}
+    {% if current_user()['role'] == 'admin' %}<form method="post" action="{{ url_for('delete', key=key, row_id=r['id']) }}" class="inline" onsubmit="return confirm('Delete this record?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">Delete</button></form>{% endif %}
+  </td></tr>
+{% else %}<tr><td colspan="{{ cols|length + 1 }}">No records found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% if pages > 1 %}<p class="pager">Page {{ page }} of {{ pages }}
+  {% if page > 1 %}<a href="{{ url_for('listing', key=key, page=page-1, q=q) }}">← Previous</a>{% endif %}
+  {% if page < pages %}<a href="{{ url_for('listing', key=key, page=page+1, q=q) }}">Next →</a>{% endif %}</p>{% endif %}
+{% endblock %}

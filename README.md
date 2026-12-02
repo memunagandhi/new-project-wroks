@@ -29,3 +29,4 @@ Sample concept projects (single-file dashboards and tools). Open any `index.html
 | `ecommerce-seo-demo` | Ecommerce SEO: one address per page, canonicals, redirects, filters that create no URLs, with an HTTP checker and tests (Node server, no dependencies) |
 | `ir-dashboard` | Password-protected Flask dashboard that scores which passage best answers a search question (local lexical engine, history, Excel export, tests) |
 | `rag-seo-brief` | Streamlit app: keyword to SEO content brief, grounded in 25 notes via BM25 + vector search with rank fusion (rule-based writer, 21 tests) |
+| `business-apps` | Five working Flask apps on one small framework: nail art parlour, gym, logistics, school and SaaS admin (login with roles, database, business rules, tests). See its DEPLOY.md |

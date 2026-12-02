@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Activity | {{ spec.name }}{% endblock %}
+{% block body %}
+<h1>Recent activity</h1>
+<div class="tw"><table><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Where</th><th>Detail</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r['at'] }}</td><td>{{ r['username'] }}</td><td>{{ r['action'] }}</td><td>{{ r['entity'] or '' }}{{ ' #' ~ r['row_id'] if r['row_id'] else '' }}</td><td>{{ r['detail'] or '' }}</td></tr>{% else %}<tr><td colspan="5">No activity yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

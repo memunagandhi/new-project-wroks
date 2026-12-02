@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block title %}{{ spec.name }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if current_user() %}
+<header class="top">
+  <a class="brand" href="{{ url_for('dashboard') }}">{{ spec.name }}</a>
+  <nav aria-label="Main">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    {% for key in spec.menu %}<a href="{{ url_for('listing', key=key) }}">{{ ENT[key].label }}</a>{% endfor %}
+    {% if current_user()['role'] == 'admin' %}<a href="{{ url_for('users') }}">Users</a><a href="{{ url_for('audit_log') }}">Activity</a>{% endif %}
+    <form method="post" action="{{ url_for('logout') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">Sign out ({{ current_user()['username'] }})</button></form>
+  </nav>
+</header>
+{% endif %}
+<main>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}" role="status">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main>
+</body>
+</html>

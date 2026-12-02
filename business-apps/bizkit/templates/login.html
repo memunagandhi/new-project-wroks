@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Sign in | {{ spec.name }}{% endblock %}
+{% block body %}
+<form method="post" class="card narrow">
+  <h1>{{ spec.name }}</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="u">Username</label><input id="u" name="username" autocomplete="username" required autofocus>
+  <label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+  {% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+  <button class="btn">Sign in</button>
+</form>
+{% endblock %}
