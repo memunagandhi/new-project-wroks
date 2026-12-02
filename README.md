@@ -16,3 +16,9 @@ Sample concept projects (single-file dashboards and tools). Open any `index.html
 | `gym-crm` | Gym member CRM dashboard (dark theme, Core/Pro/Elite tiers, CSV export, localStorage) |
 | `equipment-rental-locations` | Location page architecture for an equipment rental company: page rules, briefs, link audit |
 | `fashion-atelier-seo` | Technical SEO and AI-search (GEO) set-up for a fashion atelier site, with JSON-LD and an audit |
+| `course-discovery-site` | Course discovery site: listing with filters and compare, course detail template, 3-step enquiry flow |
+| `food-answer-pages` | Specialty food product answer pages built only from verified facts, with schema review |
+| `fashion-care-hub` | Materials and care content hub with source-checked claims and category cross-links |
+| `online-learning-aeo` | AEO question map for an online learning platform with a content freshness checklist |
+| `accounting-faq-hub` | FAQ knowledge hub for an accounting practice with answer ownership and review gate |
+| `surat-weekend-guide` | Surat weekend guide topic cluster with named reviewer, update dates and fact-check checklist |

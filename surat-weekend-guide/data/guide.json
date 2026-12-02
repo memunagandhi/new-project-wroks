@@ -1,0 +1,75 @@
+{
+  "_note": "FICTIONAL operator ('Tapi Trails'). Place descriptions are general and written by the sample author, so a real local editor must check every fact before publishing. Time-sensitive facts (hours, fees, travel times, closures, conditions) stay 'needs-check' and are NOT published: pages tell readers to check with the venue.",
+  "domain": "https://www.example-tapitrails.in",
+  "operator": { "name": "Tapi Trails", "email": "hello@example-tapitrails.in" },
+  "reviewer": { "name": "Local guide editor (sample role)", "role": "Local guide editor" },
+  "staleAfterDays": { "stable": 180, "time-sensitive": 45 },
+  "pillar": {
+    "slug": "surat-weekend-guide", "title": "A weekend in Surat: a practical planning guide",
+    "updatedOn": "2026-11-20",
+    "intro": "Surat is a river and textile city on the Tapi, close to the Arabian Sea coast, with a strong food culture. This guide helps you plan a short stay around real visitor needs: what fits in a day, how to order your stops and what to confirm before you go.",
+    "planning": [
+      "Pick one area per half day so you spend less time travelling between stops.",
+      "Leave room in each day for meals and rest, and avoid planning more than three main stops.",
+      "Opening hours, entry fees, transport options and local conditions change, so confirm them with the venue or local authority before you travel."
+    ]
+  },
+  "facts": {
+    "castle-what": { "kind": "stable", "status": "verified", "source": "Editor desk research (sample)", "verifiedOn": "2026-11-12", "text": "Surat Castle is a historic fort on the bank of the Tapi river." },
+    "castle-hours": { "kind": "time-sensitive", "status": "needs-check", "source": null, "verifiedOn": null, "text": "Opening days and hours" },
+    "castle-fee": { "kind": "time-sensitive", "status": "needs-check", "source": null, "verifiedOn": null, "text": "Entry fee" },
+    "tapi-what": { "kind": "stable", "status": "verified", "source": "Editor desk research (sample)", "verifiedOn": "2026-11-12", "text": "The Tapi river runs through Surat, and the city has built walking areas along parts of its banks." },
+    "locho": { "kind": "stable", "status": "verified", "source": "Editor desk research (sample)", "verifiedOn": "2026-11-12", "text": "Surati locho is a soft, steamed gram-flour snack served with toppings such as sev, chutney and spices." },
+    "ghari": { "kind": "stable", "status": "verified", "source": "Editor desk research (sample)", "verifiedOn": "2026-11-12", "text": "Ghari is a rich sweet that Surat is known for, especially around the festival of Chandani Padvo." },
+    "dumas-what": { "kind": "stable", "status": "verified", "source": "Editor desk research (sample)", "verifiedOn": "2026-11-12", "text": "Dumas Beach is on the Arabian Sea coast south-west of Surat and is known for its dark sand." },
+    "dumas-swim": { "kind": "time-sensitive", "status": "needs-check", "source": null, "verifiedOn": null, "text": "Swimming and tide conditions" },
+    "dumas-transport": { "kind": "time-sensitive", "status": "needs-check", "source": null, "verifiedOn": null, "text": "Getting there and travel time" },
+    "science-what": { "kind": "stable", "status": "verified", "source": "Editor desk research (sample)", "verifiedOn": "2026-11-12", "text": "Surat Science Centre is a hands-on science museum aimed at families and school groups." },
+    "science-hours": { "kind": "time-sensitive", "status": "needs-check", "source": null, "verifiedOn": null, "text": "Opening days, hours and ticket prices" },
+    "sarthana-what": { "kind": "stable", "status": "verified", "source": "Editor desk research (sample)", "verifiedOn": "2026-11-12", "text": "Sarthana Nature Park is a green area on the edge of Surat that includes a zoo." },
+    "sarthana-hours": { "kind": "time-sensitive", "status": "needs-check", "source": null, "verifiedOn": null, "text": "Opening days, hours and entry fee" }
+  },
+  "guides": [
+    {
+      "slug": "old-city-and-tapi-riverfront", "title": "Surat itinerary: the old city and the Tapi riverfront", "theme": "History and river", "duration": "One day", "updatedOn": "2026-11-20",
+      "summary": "A relaxed day starting at Surat Castle, walking by the river and finishing with local food.",
+      "audience": "First-time visitors who like walking and history.",
+      "blocks": [
+        { "when": "Morning", "stop": "Surat Castle", "why": "A historic fort on the river and a good first stop for the history of the city.", "suggestedTime": "About 1 to 1.5 hours (our estimate)", "facts": ["castle-what", "castle-hours", "castle-fee"] },
+        { "when": "Afternoon", "stop": "Riverside walk along the Tapi", "why": "A calm stretch for a walk after lunch, with views of the river.", "suggestedTime": "About 1 to 2 hours (our estimate)", "facts": ["tapi-what"] },
+        { "when": "Evening", "stop": "A local snack stop", "why": "Try Surati locho, then end the day with a sweet.", "suggestedTime": "About 1 hour (our estimate)", "facts": ["locho", "ghari"] }
+      ],
+      "related": ["surat-food-guide", "dumas-beach-half-day"], "next": "surat-food-guide"
+    },
+    {
+      "slug": "dumas-beach-half-day", "title": "Surat itinerary: a half day at Dumas Beach", "theme": "Coast", "duration": "Half day", "updatedOn": "2026-11-18",
+      "summary": "A simple half-day plan for the coast, with what to check before you travel.",
+      "audience": "Visitors who want a change from the city and are happy to plan around tides and weather.",
+      "blocks": [
+        { "when": "Late morning", "stop": "Travel to Dumas Beach", "why": "Allow extra time and confirm your route and return transport before you leave.", "suggestedTime": "Check locally", "facts": ["dumas-what", "dumas-transport"] },
+        { "when": "Afternoon", "stop": "Time on the beach", "why": "A walk along the shore. Follow local signage and advice about the water.", "suggestedTime": "About 2 hours (our estimate)", "facts": ["dumas-swim"] }
+      ],
+      "related": ["old-city-and-tapi-riverfront", "surat-food-guide"], "next": "family-weekend-science-and-nature"
+    },
+    {
+      "slug": "family-weekend-science-and-nature", "title": "Surat itinerary: a family day at the Science Centre and Sarthana Nature Park", "theme": "Family", "duration": "One day", "updatedOn": "2026-11-15",
+      "summary": "A family day with one hands-on museum and one green space, kept deliberately light.",
+      "audience": "Families with children who need a flexible pace and breaks.",
+      "blocks": [
+        { "when": "Morning", "stop": "Surat Science Centre", "why": "Hands-on exhibits suit families and children of different ages.", "suggestedTime": "About 2 hours (our estimate)", "facts": ["science-what", "science-hours"] },
+        { "when": "Afternoon", "stop": "Sarthana Nature Park", "why": "Open space and a zoo, good for a slower afternoon.", "suggestedTime": "About 2 hours (our estimate)", "facts": ["sarthana-what", "sarthana-hours"] }
+      ],
+      "related": ["surat-food-guide", "old-city-and-tapi-riverfront"], "next": "surat-food-guide"
+    },
+    {
+      "slug": "surat-food-guide", "title": "Surat food guide: what to try over a weekend", "theme": "Food", "duration": "Flexible", "updatedOn": "2026-11-12",
+      "summary": "Two Surat specialities to look for, and how to fit them around a day of sightseeing.",
+      "audience": "Anyone who plans their trip around food.",
+      "blocks": [
+        { "when": "Any time", "stop": "Surati locho", "why": "A local snack that is easy to add to any day.", "suggestedTime": "About 30 minutes (our estimate)", "facts": ["locho"] },
+        { "when": "Any time", "stop": "Ghari", "why": "A sweet Surat is known for, so ask at local sweet shops.", "suggestedTime": "About 30 minutes (our estimate)", "facts": ["ghari"] }
+      ],
+      "related": ["old-city-and-tapi-riverfront", "family-weekend-science-and-nature"], "next": "old-city-and-tapi-riverfront"
+    }
+  ]
+}

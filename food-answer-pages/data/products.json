@@ -1,0 +1,65 @@
+{
+  "_note": "FICTIONAL shop and products. Every fact needs a source id from 'sources' and a status. Only status 'verified' facts are published; others show a 'being confirmed' note, and a missing required fact blocks the page.",
+  "domain": "https://www.example-larder.com",
+  "shop": { "name": "Larder & Lane", "email": "hello@example-larder.com", "country": "GB" },
+  "required": ["ingredients", "allergens", "storage", "shipping"],
+  "restrictedClaims": { "organic": "organic", "gluten-free": "glutenFree", "vegan": "vegan", "healthy": null, "superfood": null, "best": null, "natural": null },
+  "staleAfterDays": 365,
+  "sources": {
+    "S1": "Supplier specification sheet, Oak Hill Preserves, v3",
+    "S2": "Product label proof approved by supplier, Black Garlic Co.",
+    "S3": "Supplier specification sheet, Hearth Bakery, v5",
+    "S4": "Shop shipping policy",
+    "S5": "Supplier specification sheet, Grove Oils, v2"
+  },
+  "products": [
+    {
+      "slug": "smoked-chilli-honey", "name": "Smoked Chilli Honey", "sku": "LL-HON-250", "size": "250 g jar", "brand": "Oak Hill Preserves", "price": 8.5, "inStock": true,
+      "summary": "Honey infused with smoked chilli, made for cheese boards and roasting.",
+      "certifications": [],
+      "facts": {
+        "ingredients": { "status": "verified", "source": "S1", "verifiedOn": "2026-09-14", "value": ["Honey (97%)", "Smoked chilli (3%)"] },
+        "allergens": { "status": "verified", "source": "S1", "verifiedOn": "2026-09-14", "value": { "contains": [], "mayContain": [], "note": "None of the 14 major allergens is an ingredient. Honey is not suitable for infants under 12 months." } },
+        "storage": { "status": "verified", "source": "S1", "verifiedOn": "2026-09-14", "value": { "unopened": "Store in a cool, dry place. Best before date is printed on the jar.", "opened": "Keep the lid closed. No refrigeration needed." } },
+        "serving": { "status": "verified", "source": "S1", "verifiedOn": "2026-09-14", "value": ["Drizzle over a cheese board", "Brush on roast carrots or squash", "Stir into a marinade for chicken"] },
+        "shipping": { "status": "verified", "source": "S4", "verifiedOn": "2026-10-02", "value": { "method": "Ambient courier", "dispatch": "within 2 working days", "delivery": "2 to 3 working days after dispatch", "regions": "UK mainland", "cost": "£4.50, free over £40" } }
+      }
+    },
+    {
+      "slug": "black-garlic-paste", "name": "Black Garlic Paste", "sku": "LL-GAR-120", "size": "120 g jar", "brand": "Black Garlic Co.", "price": 6.75, "inStock": true,
+      "summary": "A soft, sweet-savoury paste made from fermented black garlic.",
+      "certifications": [],
+      "facts": {
+        "ingredients": { "status": "verified", "source": "S2", "verifiedOn": "2026-08-20", "value": ["Black garlic (80%)", "Olive oil", "Sea salt"] },
+        "allergens": { "status": "verified", "source": "S2", "verifiedOn": "2026-08-20", "value": { "contains": [], "mayContain": [], "note": "None of the 14 major allergens is an ingredient." } },
+        "storage": { "status": "verified", "source": "S2", "verifiedOn": "2026-08-20", "value": { "unopened": "Store in a cool, dry place.", "opened": "Keep refrigerated and use within 4 weeks." } },
+        "serving": { "status": "verified", "source": "S2", "verifiedOn": "2026-08-20", "value": ["Stir into mayonnaise or yoghurt dips", "Spread on toast with cheese", "Add to a stew or gravy"] },
+        "shipping": { "status": "verified", "source": "S4", "verifiedOn": "2026-10-02", "value": { "method": "Ambient courier", "dispatch": "within 2 working days", "delivery": "2 to 3 working days after dispatch", "regions": "UK mainland", "cost": "£4.50, free over £40" } }
+      }
+    },
+    {
+      "slug": "sourdough-crispbreads", "name": "Sourdough Crispbreads", "sku": "LL-BRD-150", "size": "150 g box", "brand": "Hearth Bakery", "price": 5.25, "inStock": true,
+      "summary": "Thin, crisp sourdough crackers with sunflower seeds.",
+      "certifications": [],
+      "facts": {
+        "ingredients": { "status": "verified", "source": "S3", "verifiedOn": "2026-07-01", "value": ["Wheat flour", "Sourdough starter (wheat)", "Sunflower seeds", "Sea salt"] },
+        "allergens": { "status": "verified", "source": "S3", "verifiedOn": "2026-07-01", "value": { "contains": ["Cereals containing gluten (wheat)"], "mayContain": ["Sesame"], "note": "Made in a bakery that also handles sesame." } },
+        "storage": { "status": "pending", "source": "S3", "verifiedOn": null, "value": null },
+        "serving": { "status": "verified", "source": "S3", "verifiedOn": "2026-07-01", "value": ["Serve with soft cheese", "Top with smoked fish or hummus"] },
+        "shipping": { "status": "verified", "source": "S4", "verifiedOn": "2026-10-02", "value": { "method": "Ambient courier", "dispatch": "within 2 working days", "delivery": "2 to 3 working days after dispatch", "regions": "UK mainland", "cost": "£4.50, free over £40" } }
+      }
+    },
+    {
+      "slug": "single-origin-olive-oil", "name": "Single-Origin Olive Oil", "sku": "LL-OIL-500", "size": "500 ml bottle", "brand": "Grove Oils", "price": 14.0, "inStock": true,
+      "summary": "A cold-pressed extra virgin olive oil from a single estate.",
+      "certifications": [],
+      "facts": {
+        "ingredients": { "status": "pending", "source": "S5", "verifiedOn": null, "value": null },
+        "allergens": { "status": "pending", "source": "S5", "verifiedOn": null, "value": null },
+        "storage": { "status": "verified", "source": "S5", "verifiedOn": "2026-06-10", "value": { "unopened": "Store away from heat and light.", "opened": "Use within 3 months of opening." } },
+        "serving": { "status": "verified", "source": "S5", "verifiedOn": "2026-06-10", "value": ["Drizzle over salads or soup", "Use for dipping bread"] },
+        "shipping": { "status": "verified", "source": "S4", "verifiedOn": "2026-10-02", "value": { "method": "Ambient courier", "dispatch": "within 2 working days", "delivery": "2 to 3 working days after dispatch", "regions": "UK mainland", "cost": "£4.50, free over £40" } }
+      }
+    }
+  ]
+}

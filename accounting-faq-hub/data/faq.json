@@ -1,0 +1,45 @@
+{
+  "_note": "FICTIONAL firm. Two kinds of answer: 'firm-process' (how this firm works) and 'regulatory' (tax/legal rules). Regulatory answers are published only with a cited source AND review by a qualified accountant; otherwise they stay draft and are not shown or put in schema.",
+  "domain": "https://www.example-accountants.co.uk",
+  "firm": { "name": "Marlow & Finch Accountants", "email": "hello@example-accountants.co.uk", "phone": "+44 161 496 0400" },
+  "regulatoryReviewer": "Qualified accountant",
+  "tasks": [
+    { "id": "getting-started", "name": "Getting started", "intro": "How to become a client and what happens in the first weeks." },
+    { "id": "documents", "name": "Documents and records", "intro": "What to send us and how to send it." },
+    { "id": "timelines", "name": "Timelines and replies", "intro": "How quickly we respond and how long routine work takes." },
+    { "id": "fees", "name": "Fees and billing", "intro": "How we charge and how extra work is agreed." },
+    { "id": "ongoing", "name": "Ongoing support", "intro": "Who you deal with and how to change your service." }
+  ],
+  "answers": [
+    { "id": "become-a-client", "task": "getting-started", "type": "firm-process", "status": "published", "owner": "Practice manager", "reviewer": "Partner", "reviewedOn": "2026-10-12", "reviewEveryDays": 180,
+      "question": "How do I become a client?", "answer": "Send us an enquiry. We arrange a short introductory call, agree the services in an engagement letter and complete identity checks before we start work." },
+    { "id": "identity-checks", "task": "getting-started", "type": "firm-process", "status": "published", "owner": "Practice manager", "reviewer": "Partner", "reviewedOn": "2026-10-12", "reviewEveryDays": 180,
+      "question": "Why do you need to check my identity?", "answer": "We are required to verify the identity of our clients before we act for them. We will tell you which documents we accept when you enquire." },
+    { "id": "onboarding-time", "task": "getting-started", "type": "firm-process", "status": "published", "owner": "Practice manager", "reviewer": "Partner", "reviewedOn": "2026-09-01", "reviewEveryDays": 180,
+      "question": "How long does onboarding take?", "answer": "Usually about 5 working days after we receive your signed engagement letter and identity documents." },
+
+    { "id": "documents-needed", "task": "documents", "type": "firm-process", "status": "published", "owner": "Client services lead", "reviewer": "Partner", "reviewedOn": "2026-11-03", "reviewEveryDays": 180,
+      "question": "What documents do I need to send you?", "answer": "Typically bank statements, sales and purchase records, last year's accounts if you have them, and any letters from tax authorities. Your onboarding checklist lists the exact items for your situation." },
+    { "id": "sending-documents", "task": "documents", "type": "firm-process", "status": "published", "owner": "Client services lead", "reviewer": "Partner", "reviewedOn": "2026-03-10", "reviewEveryDays": 180,
+      "question": "How do I send documents securely?", "answer": "Upload them through our client portal. Please do not send documents or personal details by ordinary email." },
+    { "id": "record-keeping", "task": "documents", "type": "regulatory", "status": "draft", "owner": "Client services lead", "reviewer": "Qualified accountant", "reviewedOn": null, "reviewEveryDays": 90, "source": null,
+      "question": "How long do I need to keep my business records?", "answer": "(Draft: needs the current official guidance and review by a qualified accountant before publishing.)" },
+
+    { "id": "reply-time", "task": "timelines", "type": "firm-process", "status": "published", "owner": "Client services lead", "reviewer": "Partner", "reviewedOn": "2026-10-12", "reviewEveryDays": 180,
+      "question": "How quickly will you reply to my questions?", "answer": "We aim to reply within 2 working days. If your question is urgent, call us and say so." },
+    { "id": "accounts-time", "task": "timelines", "type": "firm-process", "status": "published", "owner": "Practice manager", "reviewer": "Partner", "reviewedOn": "2026-10-12", "reviewEveryDays": 180,
+      "question": "How long does it take to prepare year-end accounts?", "answer": "Typically about 10 working days from when we hold your complete records. It can take longer at busy times of year, and we will tell you if so." },
+    { "id": "filing-deadline", "task": "timelines", "type": "regulatory", "status": "draft", "owner": "Practice manager", "reviewer": "Qualified accountant", "reviewedOn": null, "reviewEveryDays": 90, "source": null,
+      "question": "When is the deadline to file my tax return?", "answer": "(Draft: needs the current official deadline, cited, and review by a qualified accountant before publishing.)" },
+
+    { "id": "how-fees-work", "task": "fees", "type": "firm-process", "status": "published", "owner": "Practice manager", "reviewer": "Partner", "reviewedOn": "2026-10-12", "reviewEveryDays": 180,
+      "question": "How do you charge for your services?", "answer": "Regular services are charged as a fixed monthly fee set out in your engagement letter. One-off work is quoted before we start." },
+    { "id": "extra-work", "task": "fees", "type": "firm-process", "status": "published", "owner": "Practice manager", "reviewer": "Partner", "reviewedOn": "2026-10-12", "reviewEveryDays": 180,
+      "question": "What happens if I need work outside the agreed services?", "answer": "We tell you before we do the work and agree the price with you first." },
+
+    { "id": "your-contact", "task": "ongoing", "type": "firm-process", "status": "published", "owner": "Practice manager", "reviewer": "Partner", "reviewedOn": "2026-10-12", "reviewEveryDays": 180,
+      "question": "Who will be my main contact?", "answer": "You will have a named accountant, supported by our client services team." },
+    { "id": "change-service", "task": "ongoing", "type": "firm-process", "status": "published", "owner": "Practice manager", "reviewer": "Partner", "reviewedOn": "2026-10-12", "reviewEveryDays": 180,
+      "question": "Can I change the services I receive later?", "answer": "Yes. Tell us what you would like to change and we will confirm the new scope and fee in writing, following the notice terms in your engagement letter." }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "_note": "FICTIONAL platform and courses. Every fact has an owner and a review date; stale facts are flagged, and answers are generated from this data so they cannot drift from it.",
+  "domain": "https://www.example-academy.com",
+  "platform": { "name": "Northlight Online Academy", "supportEmail": "help@example-academy.com" },
+  "stages": [
+    { "id": "discover", "name": "Discover", "intro": "I am exploring what is on offer." },
+    { "id": "compare", "name": "Compare", "intro": "I am comparing courses against my needs." },
+    { "id": "enrol", "name": "Decide and enrol", "intro": "I am nearly ready to sign up." },
+    { "id": "learn", "name": "Learn and get support", "intro": "I have started and need help." }
+  ],
+  "courseQuestions": [
+    { "id": "format", "stage": "compare", "template": "Is {course} live or self-paced?", "field": "format", "owner": "Programme lead" },
+    { "id": "prerequisites", "stage": "compare", "template": "What do I need to know before starting {course}?", "field": "prerequisites", "owner": "Programme lead" },
+    { "id": "support", "stage": "learn", "template": "What support do I get on {course}?", "field": "support", "owner": "Learner support manager" },
+    { "id": "time", "stage": "compare", "template": "How much time does {course} take each week?", "field": "time", "owner": "Programme lead" },
+    { "id": "start", "stage": "enrol", "template": "When can I start {course}?", "field": "start", "owner": "Admissions" }
+  ],
+  "courses": [
+    {
+      "slug": "intro-to-data-analysis", "title": "Introduction to Data Analysis", "level": "Beginner",
+      "facts": {
+        "format": { "value": "Self-paced with weekly optional live Q&A sessions.", "reviewedOn": "2026-10-20" },
+        "prerequisites": { "value": "No prior data experience. You should be comfortable using a spreadsheet and basic arithmetic.", "reviewedOn": "2026-10-20" },
+        "support": { "value": "A tutor replies to course forum questions within 2 working days, and there is a weekly live Q&A.", "reviewedOn": "2026-09-30" },
+        "time": { "value": "About 5 hours a week for 8 weeks.", "reviewedOn": "2026-10-20" },
+        "start": { "value": "New cohorts open on the first Monday of each month. You can also start at any time and follow the same material.", "reviewedOn": "2026-11-05" }
+      }
+    },
+    {
+      "slug": "python-for-beginners", "title": "Python for Beginners", "level": "Beginner",
+      "facts": {
+        "format": { "value": "Live online classes twice a week, with recordings available for replay.", "reviewedOn": "2026-11-01" },
+        "prerequisites": { "value": "None. You need a computer where you can install free software.", "reviewedOn": "2026-11-01" },
+        "support": { "value": "A tutor and a small study group. Questions in the course forum are answered within 2 working days.", "reviewedOn": "2026-03-02" },
+        "time": { "value": "About 6 hours a week for 10 weeks, including two live sessions of 90 minutes.", "reviewedOn": "2026-11-01" },
+        "start": { "value": "Cohorts start every 6 weeks. Check the next start date on the enrolment page.", "reviewedOn": "2026-11-05" }
+      }
+    },
+    {
+      "slug": "digital-marketing-essentials", "title": "Digital Marketing Essentials", "level": "Beginner",
+      "facts": {
+        "format": { "value": "Self-paced.", "reviewedOn": "2026-08-12" },
+        "prerequisites": { "value": "None.", "reviewedOn": "2026-08-12" },
+        "support": { "value": "Forum support from a tutor, replies within 3 working days.", "reviewedOn": "2026-08-12" },
+        "time": { "value": "About 4 hours a week for 6 weeks.", "reviewedOn": "2026-08-12" },
+        "start": { "value": "Start at any time.", "reviewedOn": "2026-08-12" }
+      }
+    },
+    {
+      "slug": "sql-for-analysts", "title": "SQL for Analysts", "level": "Intermediate",
+      "facts": {
+        "format": { "value": "Blended: self-paced lessons plus one live workshop every two weeks.", "reviewedOn": "2026-10-28" },
+        "prerequisites": { "value": "Comfortable with spreadsheets. No programming needed. Completing Introduction to Data Analysis is a good preparation but not required.", "reviewedOn": "2026-10-28" },
+        "support": { "value": "A tutor, fortnightly live workshops and a peer forum.", "reviewedOn": "2026-10-28" },
+        "time": { "value": "About 5 hours a week for 8 weeks.", "reviewedOn": "2026-10-28" },
+        "start": { "value": "Cohorts start on the first Monday of every second month.", "reviewedOn": "2026-10-28" }
+      }
+    }
+  ],
+  "general": [
+    { "id": "which-course-beginner", "stage": "discover", "question": "Which course should I start with if I am a complete beginner?", "owner": "Programme lead", "reviewedOn": "2026-10-20", "reviewEveryDays": 120,
+      "answer": "Start with a course labelled Beginner. Each course page lists what you need to know first, so you can check that before enrolling.", "dynamic": "beginnerCourses" },
+    { "id": "study-around-work", "stage": "discover", "question": "Can I study around a full-time job?", "owner": "Programme lead", "reviewedOn": "2026-10-20", "reviewEveryDays": 120,
+      "answer": "Yes, if you can set aside the weekly time shown on the course page. Self-paced courses let you choose when to study, and live classes are scheduled in the evening.", "dynamic": null },
+    { "id": "how-to-get-help", "stage": "learn", "question": "How do I get help if I am stuck?", "owner": "Learner support manager", "reviewedOn": "2026-04-15", "reviewEveryDays": 120,
+      "answer": "Post in your course forum, join the live Q&A or workshop if your course has one, or email the support team. Response times are listed on each course page.", "dynamic": null },
+    { "id": "how-to-enrol", "stage": "enrol", "question": "How do I enrol on a course?", "owner": "Admissions", "reviewedOn": "2026-11-05", "reviewEveryDays": 90,
+      "answer": "Choose a course, pick a start date and complete the enrolment form. You receive joining instructions by email before the course starts.", "dynamic": null }
+  ]
+}

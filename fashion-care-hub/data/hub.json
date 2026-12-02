@@ -1,0 +1,84 @@
+{
+  "_note": "FICTIONAL shop. Care guidance is general: the garment label always wins. Environmental claims need a cited source; claims without one are NOT published and are listed as outstanding.",
+  "domain": "https://www.example-wardrobe.com",
+  "shop": { "name": "Thread & Tide", "shopBase": "https://www.example-wardrobe.com/shop" },
+  "reviewer": "Care guidance checked by the shop's garment technologist (sample role)",
+  "categories": [
+    { "slug": "knitwear", "name": "Knitwear" },
+    { "slug": "shirts", "name": "Shirts and blouses" },
+    { "slug": "trousers", "name": "Trousers" },
+    { "slug": "dresses", "name": "Dresses" }
+  ],
+  "materials": [
+    {
+      "slug": "cotton", "name": "Cotton", "categories": ["shirts", "trousers"],
+      "summary": "A plant fibre that is breathable, absorbent and easy to wash.",
+      "properties": ["Breathable and comfortable against the skin", "Absorbs moisture", "Can shrink and crease if washed too hot or dried on high heat"],
+      "care": { "wash": "Machine wash at 30 to 40°C unless the label says otherwise.", "dry": "Dry flat or on a low heat setting to limit shrinkage.", "iron": "Iron while slightly damp, on a medium to hot setting." },
+      "environmental": [
+        { "claim": "Organic cotton uses less water than conventional cotton.", "status": "needs-source", "source": null }
+      ]
+    },
+    {
+      "slug": "linen", "name": "Linen", "categories": ["shirts", "dresses"],
+      "summary": "A strong, cool plant fibre that softens with washing and creases easily.",
+      "properties": ["Cool and breathable in warm weather", "Strong when wet", "Creases easily, which many people see as part of its character"],
+      "care": { "wash": "Machine wash at 30°C on a gentle cycle.", "dry": "Air dry, and shake out while damp to reduce creasing.", "iron": "Iron while damp on a high setting, or steam." },
+      "environmental": []
+    },
+    {
+      "slug": "wool", "name": "Wool", "categories": ["knitwear", "trousers"],
+      "summary": "A natural animal fibre that is warm, resilient and can regulate temperature.",
+      "properties": ["Warm for its weight", "Resists odours, so it needs washing less often", "Can felt and shrink with heat, agitation or rubbing"],
+      "care": { "wash": "Hand wash cool, or use a wool programme with a wool-safe detergent.", "dry": "Reshape and dry flat. Do not hang wet knitwear, which can stretch it.", "iron": "Steam or press lightly on a low setting with a cloth." },
+      "environmental": []
+    },
+    {
+      "slug": "lyocell", "name": "Lyocell", "categories": ["shirts", "dresses"],
+      "summary": "A smooth, soft fibre made from wood pulp, often used for drapey fabrics.",
+      "properties": ["Soft with a fluid drape", "Absorbs moisture well", "Can feel delicate when wet"],
+      "care": { "wash": "Machine wash at 30°C on a gentle cycle, or follow the label.", "dry": "Dry flat or hang to dry out of direct heat.", "iron": "Iron on a low to medium setting, inside out." },
+      "environmental": [
+        { "claim": "Lyocell is made in a closed-loop process.", "status": "needs-source", "source": null },
+        { "claim": "Lyocell is biodegradable.", "status": "needs-source", "source": null }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-wash-wool-knitwear", "title": "How to wash wool knitwear", "materials": ["wool"], "categories": ["knitwear"],
+      "summary": "A step-by-step way to wash a wool jumper without shrinking or stretching it.",
+      "steps": ["Check the care label first. If it says dry clean only, follow it.", "Fill a basin with cool water and a small amount of wool-safe detergent.", "Submerge the knitwear and press gently for a few minutes. Do not rub or wring.", "Rinse in cool water of the same temperature.", "Press out water in a towel, then reshape and dry flat away from direct heat."],
+      "mistakes": ["Hot water or a hot wash, which can felt wool", "Hanging a wet jumper, which stretches the shoulders", "Washing after every wear, since wool often only needs airing"],
+      "related": ["how-to-remove-common-stains", "how-to-care-for-cotton-shirts"]
+    },
+    {
+      "slug": "how-to-care-for-cotton-shirts", "title": "How to care for cotton shirts", "materials": ["cotton"], "categories": ["shirts"],
+      "summary": "Wash, dry and iron cotton shirts so they keep their shape and fit.",
+      "steps": ["Check the care label and sort by colour.", "Wash at 30 to 40°C. Close buttons and turn collars and cuffs out.", "Shake out after washing and hang to dry, or tumble dry on low.", "Iron while slightly damp, starting with the collar and cuffs."],
+      "mistakes": ["Washing too hot, which can shrink cotton", "Overloading the drum so creases set in", "Leaving shirts damp in a basket"],
+      "related": ["how-to-care-for-linen", "how-to-remove-common-stains"]
+    },
+    {
+      "slug": "how-to-care-for-linen", "title": "How to care for linen", "materials": ["linen"], "categories": ["shirts", "dresses"],
+      "summary": "Keep linen soft and fresh with gentle washing and a sensible approach to creases.",
+      "steps": ["Wash at 30°C on a gentle cycle with similar colours.", "Do not overload the machine, so the fabric can move freely.", "Shake out and air dry. Avoid wringing.", "Iron while damp on a high setting, or steam, or accept a relaxed look."],
+      "mistakes": ["Hot water and a hot dryer, which can shrink and stiffen linen", "Bleach, which can weaken the fibre", "Storing damp linen, which can cause mildew"],
+      "related": ["how-to-care-for-cotton-shirts", "how-to-wash-lyocell"]
+    },
+    {
+      "slug": "how-to-wash-lyocell", "title": "How to wash lyocell", "materials": ["lyocell"], "categories": ["dresses", "shirts"],
+      "summary": "Wash lyocell gently to protect its drape and smooth finish.",
+      "steps": ["Check the label, as some lyocell garments are dry clean only.", "Use a gentle cycle at 30°C, ideally in a mesh bag.", "Do not wring. Hang or dry flat away from direct heat.", "Iron on low to medium, inside out, if needed."],
+      "mistakes": ["Wringing or twisting the fabric when wet", "High heat, which can leave marks on smooth fabrics", "Rough drum cycles that can pill the surface"],
+      "related": ["how-to-care-for-linen", "how-to-remove-common-stains"]
+    },
+    {
+      "slug": "how-to-remove-common-stains", "title": "How to remove common stains", "materials": ["cotton", "linen", "wool"], "categories": ["shirts", "trousers"],
+      "summary": "First steps for fresh stains on everyday fabrics, and when to stop and ask a professional.",
+      "steps": ["Act quickly and blot the stain. Do not rub, which pushes it deeper.", "Check the care label and test any product on a hidden area first.", "Rinse from the back of the fabric with cool water.", "Use a mild detergent on the stain, then wash as the label directs.", "Check the stain is gone before drying, because heat can set it."],
+      "mistakes": ["Using hot water on protein stains such as milk or blood", "Scrubbing wool, which can felt the fibres", "Drying before the stain is fully removed"],
+      "related": ["how-to-wash-wool-knitwear", "how-to-care-for-cotton-shirts"]
+    }
+  ]
+}
