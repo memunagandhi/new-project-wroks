@@ -1,0 +1,45 @@
+{
+  "domain": "https://www.example.co.uk",
+  "business": {
+    "name": "Northfield Heating & Plumbing",
+    "shortName": "Northfield Plumbing",
+    "phone": "+44 113 000 0000",
+    "email": "hello@example.co.uk",
+    "street": "12 Mill Lane",
+    "city": "Leeds",
+    "region": "West Yorkshire",
+    "postcode": "LS1 1AA",
+    "country": "GB",
+    "lat": 53.8008,
+    "lng": -1.5491,
+    "hours": [{ "days": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "18:00" },
+              { "days": ["Saturday"], "opens": "09:00", "closes": "13:00" }],
+    "sameAs": []
+  },
+  "services": [
+    { "slug": "boiler-repair", "name": "Boiler Repair",
+      "summary": "Fast diagnosis and repair for gas boilers, with parts carried on the van.",
+      "body": "Most boiler faults come down to pressure loss, a failed pump, a faulty diverter valve or a blocked condensate pipe. Our Gas Safe engineers diagnose the fault on the first visit and fix most of them the same day.",
+      "faq": [
+        { "q": "How quickly can you attend a boiler breakdown?", "a": "We aim for same-day attendance for no-heating and no-hot-water calls received before 2pm, Monday to Saturday." },
+        { "q": "Are your engineers Gas Safe registered?", "a": "Yes. Every engineer who works on gas appliances is Gas Safe registered and carries an ID card." }
+      ] },
+    { "slug": "drain-unblocking", "name": "Drain Unblocking",
+      "summary": "Clearing blocked sinks, toilets and external drains using rods and high-pressure jetting.",
+      "body": "We clear blockages with drain rods or a jetting unit, then run a camera survey if the problem keeps coming back, so you can see exactly what is causing it.",
+      "faq": [
+        { "q": "Do you offer a camera survey?", "a": "Yes. A CCTV drain survey is available as an add-on and you receive a short written report." }
+      ] },
+    { "slug": "bathroom-fitting", "name": "Bathroom Fitting",
+      "summary": "Full bathroom design, plumbing and tiling by one local team.",
+      "body": "From stripping out the old suite to final sealing, one team manages the plumbing, electrics and tiling, with a fixed quote agreed before work starts.",
+      "faq": [
+        { "q": "How long does a bathroom installation take?", "a": "A standard bathroom takes between one and two weeks, depending on tiling and any layout changes." }
+      ] }
+  ],
+  "areas": [
+    { "slug": "leeds", "name": "Leeds", "county": "West Yorkshire", "note": "Our base is in central Leeds, so most city-centre, Headingley and Chapel Allerton jobs are reached within 30 minutes. Older terraced properties here often need extra attention to lead and galvanised pipework." },
+    { "slug": "bradford", "name": "Bradford", "county": "West Yorkshire", "note": "We cover BD1 to BD10, including Manningham and Bingley Road. Many Bradford homes are stone-built with solid walls, which affects radiator sizing and boiler selection." },
+    { "slug": "harrogate", "name": "Harrogate", "county": "North Yorkshire", "note": "Harrogate is a regular route for us. Victorian townhouses near the Stray often have long pipe runs and cellar boilers, so we plan access before the visit." }
+  ]
+}

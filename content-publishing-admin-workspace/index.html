@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content Publishing Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f9;--card:rgba(255,255,255,.8);--solid:#fff;--ink:#1c2233;--mute:#78809a;--line:rgba(30,40,80,.1);
+  --brand:#3b5bdb;--brand2:#7048e8;--accent:#e3e8ff;--shadow:0 8px 30px rgba(40,60,140,.09);
+  --draft:#8d93a8;--review:#e8890c;--published:#2b9a66;--changes:#d2504a;--r:16px;
+}
+[data-theme=dark]{
+  --bg:#12141c;--card:rgba(32,36,52,.75);--solid:#222637;--ink:#eef0f7;--mute:#9aa1b8;--line:rgba(255,255,255,.09);
+  --brand:#8ea2ff;--brand2:#b197fc;--accent:#2a3052;--shadow:0 8px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;font:14.5px/1.5 Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+ background:radial-gradient(900px 500px at 0 -10%,var(--accent),transparent 60%),radial-gradient(700px 500px at 100% 0,rgba(112,72,232,.14),transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--solid);border-radius:12px;padding:8px 13px;transition:.15s}
+button:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:none;font-weight:600}
+[data-theme=dark] .primary{color:#12141c}
+.ghost{background:transparent}
+input,select,textarea{border:1px solid var(--line);background:var(--solid);border-radius:12px;padding:9px 12px;width:100%}
+textarea{resize:vertical}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 18px 60px}
+.glass{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+.brand small{display:block;color:var(--mute)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{width:220px}
+.seg{display:inline-flex;background:var(--accent);border-radius:12px;padding:3px}
+.seg button{border:none;background:transparent;border-radius:9px;padding:6px 13px}
+.seg button.on{background:var(--solid);box-shadow:var(--shadow);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.stat{padding:12px 16px}.stat small{color:var(--mute)}.stat b{display:block;font:600 26px Fraunces,serif}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(3,minmax(250px,1fr));gap:14px;overflow-x:auto}
+.lane{padding:12px;min-height:300px;transition:.15s}
+.lane.over{outline:2px dashed var(--brand);background:var(--accent)}
+.lane h3{font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.lane h3 span.n{margin-left:auto;font:500 12px Inter;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:9px;background:var(--c)}
+.card{background:var(--solid);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:10px 12px;margin-bottom:9px;cursor:grab;animation:pop .25s both}
+.card:hover{box-shadow:var(--shadow)}
+.card b{display:block}
+.meta{color:var(--mute);font-size:12.5px}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:var(--accent);margin-right:4px}
+.warn{color:var(--changes)}
+.avatar{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:99px;background:var(--brand);color:#fff;font-size:11px;font-weight:600;vertical-align:middle}
+[data-theme=dark] .avatar{color:#12141c}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+
+/* editor */
+.ed{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px;align-items:start}
+.pane{padding:18px}
+label{display:block;margin:13px 0 4px;font-size:12px;color:var(--mute);font-weight:500}
+label:first-child{margin-top:0}
+.title-in{font:600 24px Fraunces,serif;border:none;background:transparent;padding:4px 0;border-bottom:1px solid var(--line);border-radius:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cnt{float:right;font-weight:600}.ok{color:var(--published)}.bad{color:var(--changes)}
+.flow{display:flex;align-items:center;margin-bottom:16px;gap:6px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;background:var(--accent);color:var(--mute);font-weight:500;font-size:13px}
+.step.done{color:var(--ink)}.step.cur{background:var(--c);color:#fff}
+.line{flex:0 0 18px;height:2px;background:var(--line)}
+.serp{background:#fff;color:#202124;border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.serp u{text-decoration:none;color:#188038;font-size:12px}
+.serp h4{margin:2px 0;font:400 18px Arial,sans-serif;color:#1a0dab}
+.serp p{margin:0;font:13px/1.4 Arial,sans-serif;color:#4d5156}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:3px 0;font-size:13px}
+.check li:before{content:"○ ";color:var(--mute)}.check li.y:before{content:"✓ ";color:var(--published);font-weight:700}
+.note{background:var(--accent);border-radius:12px;padding:8px 11px;margin-bottom:8px;font-size:13px}
+.note small{color:var(--mute);display:block}
+.note.change{border-left:4px solid var(--changes)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pub{background:var(--published);color:#fff;border:none;font-weight:600}
+.rq{color:var(--changes)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.hand{padding:16px;margin-bottom:12px;animation:pop .25s both}
+#toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;z-index:50}
+.toast{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);animation:pop .2s}
+.toast button{background:transparent;border:none;color:var(--brand2);font-weight:600;padding:0}
+kbd{background:var(--accent);border-radius:6px;padding:1px 6px;font-size:11px}
+@media(max-width:860px){.ed{grid-template-columns:1fr}.search{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">✎</div><div><h1>Publishing Workspace</h1><small>Drafts · review · published</small></div></div>
+    <div class="tools">
+      <input class="search" id="q" placeholder="Search pages…  ( / )" aria-label="Search">
+      <div class="seg" id="nav"><button data-v="board" class="on">Board</button><button data-v="handoff">Reviewer hand-off</button></div>
+      <button id="csv" title="Export as CSV">⬇ CSV</button>
+      <button id="theme" aria-label="Toggle theme">🌙</button>
+      <button class="primary" id="add">+ New page <kbd>N</kbd></button>
+    </div>
+  </div>
+  <div id="app"></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+const STATUS=["draft","review","published"];
+const LABEL={draft:"Draft",review:"In review",published:"Published"};
+const PEOPLE=["Anaya","Rohan","Meera","Kabir"];
+const TYPES=["Service page","Blog post","Case study","Landing page","FAQ"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const col=s=>`var(--${s})`;
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"just now":m<60?m+"m ago":m<1440?Math.round(m/60)+"h ago":Math.round(m/1440)+"d ago"};
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const now=Date.now(),H=36e5;
+let pages=ls.get("pub-v1",null)||[
+ {id:1,title:"Bookkeeping for small businesses",slug:"bookkeeping-small-business",type:"Service page",author:"Anaya",reviewer:"Rohan",status:"review",body:"We handle monthly bookkeeping, payroll and GST filings so you can focus on running your business. Our team reconciles accounts weekly and sends a plain-English report every month.",metaTitle:"Bookkeeping for Small Businesses | Monthly Accounts & GST",metaDesc:"Reliable monthly bookkeeping, payroll and GST filing for small businesses. Weekly reconciliation and clear reports. Get a free quote today.",notes:[{by:"Anaya",text:"Ready for review. Pricing table to come later.",at:now-5*H}],updated:now-5*H},
+ {id:2,title:"How to prepare for your annual audit",slug:"prepare-annual-audit",type:"Blog post",author:"Meera",reviewer:"",status:"draft",body:"An audit does not have to be stressful. Start by collecting bank statements, invoices and payroll records at least a month ahead.",metaTitle:"Audit prep",metaDesc:"",notes:[],updated:now-26*H},
+ {id:3,title:"Case study: Restructuring a family firm",slug:"case-study-family-firm",type:"Case study",author:"Kabir",reviewer:"Meera",status:"draft",body:"A three-generation firm needed clearer ownership and tax planning.",metaTitle:"Case Study: Restructuring a Family Business | Advisory",metaDesc:"How we helped a three-generation family firm simplify ownership, plan taxes and prepare for succession over twelve months.",notes:[{by:"Meera",text:"Changes requested: add measurable results and a client quote.",at:now-30*H,change:true}],updated:now-30*H},
+ {id:4,title:"Contact us",slug:"contact",type:"Landing page",author:"Anaya",reviewer:"Rohan",status:"published",body:"Reach our team by phone, email or the form below. We reply within one working day.",metaTitle:"Contact Our Advisory Team | Reply Within One Day",metaDesc:"Talk to our advisory team by phone, email or form. We reply within one working day and offer free first consultations.",notes:[],updated:now-90*H}];
+let view="board",editing=null,query="",dragId=null;
+document.documentElement.dataset.theme=ls.get("pub-theme",matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+const save=()=>ls.set("pub-v1",pages);
+function toast(msg,undo){const t=document.createElement("div");t.className="toast";t.innerHTML=`<span>${esc(msg)}</span>`;
+ if(undo){const b=document.createElement("button");b.textContent="Undo";b.onclick=()=>{undo();t.remove()};t.append(b)}
+ $("#toasts").append(t);setTimeout(()=>t.remove(),5000)}
+
+/* rules */
+const checks=p=>[
+ ["Title set",p.title.trim().length>0],
+ ["Slug set",!!p.slug],
+ ["Meta title 30–60 characters",p.metaTitle.length>=30&&p.metaTitle.length<=60],
+ ["Meta description 70–160 characters",p.metaDesc.length>=70&&p.metaDesc.length<=160],
+ ["Body has 25+ words",words(p.body)>=25],
+ ["Reviewer assigned",!!p.reviewer]];
+const ready=p=>checks(p).every(c=>c[1]);
+const init=n=>`<span class="avatar" title="${esc(n)}">${esc(n[0]||"?")}</span>`;
+
+function move(p,to,note,changes){
+  const old={status:p.status,notes:[...p.notes],updated:p.updated};
+  if(to==="review"&&!p.reviewer){toast("Assign a reviewer first");return false}
+  if(to==="published"&&!ready(p)){toast("Complete the publish checklist first");return false}
+  p.status=to;p.updated=Date.now();
+  if(note)p.notes.push({by:changes?p.reviewer||"Reviewer":p.author,text:note,at:Date.now(),change:!!changes});
+  save();render();toast(`"${p.title}" → ${LABEL[to]}`,()=>{Object.assign(p,old);save();render()});return true;
+}
+
+/* views */
+function render(){
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view&&!editing));
+  $("#theme").textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";
+  $("#app").innerHTML=editing?editor(pages.find(p=>p.id===editing)):view==="board"?board():handoff();
+}
+const match=p=>!query||(p.title+p.slug+p.author+p.type+p.body).toLowerCase().includes(query);
+function board(){
+  const c=s=>pages.filter(p=>p.status===s).length;
+  const stats=`<div class="stats">${STATUS.map(s=>`<div class="stat glass"><small>${LABEL[s]}</small><b>${c(s)}</b></div>`).join("")}
+   <div class="stat glass"><small>Needs metadata</small><b>${pages.filter(p=>p.status!=="published"&&(!p.metaDesc||!p.metaTitle)).length}</b></div></div>`;
+  return stats+`<div class="board">${STATUS.map(s=>`<div class="lane glass" data-lane="${s}"><h3><span class="dot" style="--c:${col(s)}"></span>${LABEL[s]}<span class="n">${c(s)}</span></h3>
+   ${pages.filter(p=>p.status===s&&match(p)).sort((a,b)=>b.updated-a.updated).map(p=>`<div class="card" draggable="true" data-id="${p.id}" style="--c:${col(s)}">
+     <b>${esc(p.title||"Untitled")}</b><div class="meta">/${esc(p.slug)}</div>
+     <div style="margin-top:6px"><span class="tag">${esc(p.type)}</span>${init(p.author)} <span class="meta">${ago(p.updated)}</span></div>
+     ${p.status!=="published"&&!ready(p)?`<div class="meta warn" style="margin-top:4px">⚠ ${checks(p).filter(x=>!x[1]).length} checklist item(s) open</div>`:""}
+     ${p.notes.some(n=>n.change)&&p.status==="draft"?`<div class="meta warn">↩ Changes requested</div>`:""}</div>`).join("")||`<div class="empty">Drop pages here</div>`}
+  </div>`).join("")}</div>`;
+}
+function handoff(){
+  const q=pages.filter(p=>p.status==="review"&&match(p));
+  const who=ls.get("pub-who","all");
+  const list=q.filter(p=>who==="all"||p.reviewer===who);
+  return `<div class="row" style="margin-bottom:14px"><h2>Reviewer hand-off</h2>
+   <select id="who" style="width:auto"><option value="all">All reviewers</option>${PEOPLE.map(n=>`<option ${n===who?"selected":""}>${n}</option>`).join("")}</select></div>
+  ${list.length?list.map(p=>{const last=p.notes[p.notes.length-1];return `<div class="hand glass"><div class="row"><div><h3>${esc(p.title)}</h3>
+   <div class="meta">${esc(p.type)} · by ${esc(p.author)} → reviewer <b>${esc(p.reviewer)}</b> · ${ago(p.updated)} · ${words(p.body)} words</div></div>
+   <div>${ready(p)?'<span class="tag ok">✓ ready to publish</span>':`<span class="tag warn">${checks(p).filter(x=>!x[1]).length} open</span>`}</div></div>
+   ${last?`<div class="note" style="margin-top:10px"><small>${esc(last.by)} · ${ago(last.at)}</small>${esc(last.text)}</div>`:""}
+   <textarea rows="2" data-fb="${p.id}" placeholder="Feedback for the author…" style="margin-top:8px"></textarea>
+   <div class="acts"><button data-open="${p.id}">Open</button><button class="rq" data-req="${p.id}">↩ Request changes</button><button class="pub" data-approve="${p.id}">✓ Approve &amp; publish</button></div></div>`}).join("")
+  :`<div class="empty glass">🎉 Nothing waiting for review.</div>`}`;
+}
+function editor(p){
+  const idx=STATUS.indexOf(p.status);
+  const flow=STATUS.map((s,i)=>`<div class="step ${i<idx?"done":""} ${i===idx?"cur":""}" style="--c:${col(s)}">${i<idx?"✓":i+1} ${LABEL[s]}</div>`).join('<span class="line"></span>');
+  const cc=(len,lo,hi)=>`<span class="cnt ${len>=lo&&len<=hi?"ok":"bad"}">${len}/${hi}</span>`;
+  const url="example.com › "+(p.slug||"…");
+  return `<div class="row" style="margin-bottom:12px"><button id="back">← Back</button><span class="meta">Saved automatically · updated ${ago(p.updated)}</span></div>
+  <div class="flow">${flow}</div>
+  <div class="ed">
+   <div class="pane glass">
+    <input class="title-in" id="f-title" value="${esc(p.title)}" placeholder="Page title" aria-label="Page title">
+    <div class="two" style="margin-top:12px"><div><label>Page type</label><select id="f-type">${TYPES.map(t=>`<option ${t===p.type?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div><label>Author</label><select id="f-author">${PEOPLE.map(t=>`<option ${t===p.author?"selected":""}>${t}</option>`).join("")}</select></div></div>
+    <label>Content <span class="cnt" id="wc" style="color:var(--mute)">${words(p.body)} words</span></label>
+    <textarea id="f-body" rows="14" placeholder="Write the page content…">${esc(p.body)}</textarea>
+    <label>Review & publishing notes</label>
+    <div id="notes">${p.notes.length?p.notes.map(n=>`<div class="note ${n.change?"change":""}"><small>${esc(n.by)} · ${ago(n.at)}</small>${esc(n.text)}</div>`).join(""):'<div class="meta">No notes yet.</div>'}</div>
+    <div class="two" style="grid-template-columns:1fr auto;margin-top:6px"><input id="f-note" placeholder="Add a note…"><button id="addnote">Add</button></div>
+   </div>
+   <div style="display:grid;gap:16px">
+    <div class="pane glass"><h3 style="margin-bottom:12px">Page metadata</h3>
+     <label>URL slug</label><input id="f-slug" value="${esc(p.slug)}">
+     <label>Meta title ${cc(p.metaTitle.length,30,60)}</label><input id="f-mt" value="${esc(p.metaTitle)}" maxlength="90">
+     <label>Meta description ${cc(p.metaDesc.length,70,160)}</label><textarea id="f-md" rows="3" maxlength="220">${esc(p.metaDesc)}</textarea>
+     <label>Search preview</label>
+     <div class="serp"><u>${esc(url)}</u><h4>${esc(p.metaTitle||p.title||"Untitled")}</h4><p>${esc(p.metaDesc||"Add a meta description to control how this page appears in search.")}</p></div>
+    </div>
+    <div class="pane glass"><h3 style="margin-bottom:8px">Publish checklist</h3>
+     <ul class="check">${checks(p).map(([t,ok])=>`<li class="${ok?"y":""}">${t}</li>`).join("")}</ul>
+     <label>Reviewer</label><select id="f-rev"><option value="">— unassigned —</option>${PEOPLE.filter(n=>n!==p.author).map(t=>`<option ${t===p.reviewer?"selected":""}>${t}</option>`).join("")}</select>
+     <div class="acts">
+      ${p.status==="draft"?`<button class="primary" data-go="review">Send to review →</button>`:""}
+      ${p.status==="review"?`<button class="rq" data-go="draft">↩ Back to draft</button><button class="pub" data-go="published">Publish ✓</button>`:""}
+      ${p.status==="published"?`<button data-go="draft">Unpublish</button>`:""}
+      <button class="rq ghost" id="del">Delete</button>
+     </div>
+    </div>
+   </div>
+  </div>`;
+}
+
+/* events */
+$("#nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b){view=b.dataset.v;editing=null;render()}};
+$("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();if(!editing)render()};
+$("#theme").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;ls.set("pub-theme",t);render()};
+function newPage(){const p={id:Date.now(),title:"Untitled page",slug:"untitled-page",type:"Service page",author:PEOPLE[0],reviewer:"",status:"draft",body:"",metaTitle:"",metaDesc:"",notes:[],updated:Date.now()};
+ pages.unshift(p);save();editing=p.id;render();$("#f-title").select()}
+$("#add").onclick=newPage;
+$("#csv").onclick=()=>{const rows=[["Title","Slug","Type","Status","Author","Reviewer","Meta title","Meta description","Updated"],...pages.map(p=>[p.title,p.slug,p.type,p.status,p.author,p.reviewer,p.metaTitle,p.metaDesc,new Date(p.updated).toISOString()])];
+ const csv=rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="pages.csv";a.click()};
+
+const app=$("#app");
+app.onclick=e=>{
+  const t=e.target.closest("[data-id],[data-open],[data-req],[data-approve],[data-go],#back,#addnote,#del");if(!t)return;
+  const cur=editing&&pages.find(p=>p.id===editing);
+  if(t.id==="back"){editing=null;render()}
+  else if(t.dataset.id){editing=+t.dataset.id;render()}
+  else if(t.dataset.open){editing=+t.dataset.open;render()}
+  else if(t.dataset.go){move(cur,t.dataset.go)}
+  else if(t.id==="addnote"){const v=$("#f-note").value.trim();if(v){cur.notes.push({by:cur.status==="review"?cur.reviewer||cur.author:cur.author,text:v,at:Date.now()});cur.updated=Date.now();save();render()}}
+  else if(t.id==="del"){if(confirm("Delete this page?")){const i=pages.indexOf(cur),c=cur;pages.splice(i,1);editing=null;save();render();toast("Page deleted",()=>{pages.splice(i,0,c);save();render()})}}
+  else if(t.dataset.req){const p=pages.find(x=>x.id==t.dataset.req),fb=document.querySelector(`[data-fb="${p.id}"]`).value.trim();
+    if(!fb)return toast("Write feedback before requesting changes");move(p,"draft","Changes requested: "+fb,true)}
+  else if(t.dataset.approve){const p=pages.find(x=>x.id==t.dataset.approve),fb=document.querySelector(`[data-fb="${p.id}"]`).value.trim();
+    move(p,"published",fb?"Approved: "+fb:"Approved",true)}
+};
+app.onchange=e=>{if(e.target.id==="who"){ls.set("pub-who",e.target.value);render()}};
+/* autosave editor fields without re-rendering the focused input */
+app.oninput=e=>{
+  const p=editing&&pages.find(x=>x.id===editing);if(!p)return;
+  const m={"f-title":"title","f-body":"body","f-slug":"slug","f-mt":"metaTitle","f-md":"metaDesc","f-type":"type","f-author":"author","f-rev":"reviewer"}[e.target.id];
+  if(!m)return;
+  let v=e.target.value;if(m==="slug")v=slugify(v)||"";
+  p[m]=v;if(m==="title"&&!p._slugTouched&&p.slug.startsWith("untitled"))p.slug=slugify(v);
+  if(m==="slug")p._slugTouched=true;
+  p.updated=Date.now();save();
+  if(["f-mt","f-md","f-title","f-slug"].includes(e.target.id)||m==="reviewer"||m==="body"){
+    const id=e.target.id,pos=e.target.selectionStart;render();const el=document.getElementById(id);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(_){}}
+  }
+};
+/* drag between lanes */
+app.addEventListener("dragstart",e=>{const c=e.target.closest(".card");if(c){dragId=+c.dataset.id;e.dataTransfer.setData("text/plain",dragId)}});
+app.addEventListener("dragover",e=>{const l=e.target.closest(".lane");if(l&&dragId){e.preventDefault();document.querySelectorAll(".lane.over").forEach(x=>x.classList.remove("over"));l.classList.add("over")}});
+app.addEventListener("dragend",()=>{dragId=null;document.querySelectorAll(".lane.over").forEach(x=>x.classList.remove("over"))});
+app.addEventListener("drop",e=>{const l=e.target.closest(".lane");if(!l||!dragId)return;e.preventDefault();
+  const p=pages.find(x=>x.id===dragId);dragId=null;if(p.status!==l.dataset.lane)move(p,l.dataset.lane);else render()});
+addEventListener("keydown",e=>{
+  if(e.target.matches("input,textarea,select")||e.metaKey||e.ctrlKey)return;
+  if(e.key.toLowerCase()==="n"){e.preventDefault();newPage()}
+  else if(e.key==="/"){e.preventDefault();$("#q").focus()}
+  else if(e.key==="Escape"&&editing){editing=null;render()}
+});
+render();
+</script>
+</body>
+</html>

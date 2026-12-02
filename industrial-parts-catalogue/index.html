@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industrial Parts Catalogue</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1b2430;--mute:#5d6b7c;--line:#dde2e8;--accent:#e8590c;--accent-d:#c24a08;--dark:#111a24}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--dark);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-size:18px;letter-spacing:.3px}header b span{color:var(--accent)}
+.badge{font-size:12px;background:#243244;padding:3px 10px;border-radius:99px}
+.hero{background:var(--dark);color:#fff;padding:8px 20px 28px}
+.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:0 0 16px;color:#b9c4d0;max-width:640px}
+.search{display:flex;gap:8px;max-width:640px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff;color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px;display:grid;grid-template-columns:230px 1fr;gap:22px}
+aside h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mute)}
+aside label{display:flex;gap:8px;align-items:center;padding:5px 0;cursor:pointer}
+aside input{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card h4{margin:0;font-size:16px}.sku{font:12px ui-monospace,monospace;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;background:#fdebdd;color:var(--accent-d);padding:2px 8px;border-radius:99px;font-weight:600}
+.spec{width:100%;border-collapse:collapse;font-size:13px}.spec td{padding:3px 0;border-bottom:1px dashed var(--line)}
+.spec td:first-child{color:var(--mute)}.spec td:last-child{text-align:right;font-weight:600}
+.row{display:flex;gap:8px;margin-top:auto}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--accent);padding:8px 12px;background:var(--accent);color:#fff;font-weight:600}
+button:hover{background:var(--accent-d)}button.ghost{background:#fff;color:var(--accent-d)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.open{display:flex}.box{background:#fff;border-radius:14px;padding:20px;max-width:760px;width:100%;max-height:90vh;overflow:auto}
+.box h2{margin-top:0}.box form{display:grid;gap:10px}
+table.cmp{border-collapse:collapse;width:100%;font-size:13px}.cmp th,.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left}.cmp th{background:#f0f2f5}
+.ctx{background:#fdebdd;border-radius:8px;padding:10px;font-size:13px}
+.ok{color:#2b8a3e;font-weight:600}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>PARTS<span>HUB</span> Industrial Supply</b><span class="badge">Sample concept – not client work</span></header>
+<section class="hero">
+  <h1>Find the right part. Compare specs. Request a quote.</h1>
+  <p>Products grouped by application, with key specifications up front and quote requests that carry the product context.</p>
+  <div class="search"><input id="q" placeholder="Search part name, SKU, material, e.g. 'stainless' or 'BRG-6204'"></div>
+</section>
+<div class="wrap">
+  <aside>
+    <h3>Application</h3><div id="fApp"></div>
+    <h3 style="margin-top:16px">Category</h3><div id="fCat"></div>
+    <h3 style="margin-top:16px">Material</h3><div id="fMat"></div>
+    <button class="ghost" style="margin-top:14px" id="reset">Reset filters</button>
+  </aside>
+  <main>
+    <div class="bar"><span id="count"></span><button id="cmpBtn" class="ghost">Compare (0)</button></div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<div class="modal" id="mCmp"><div class="box"><h2>Compare specifications</h2><div id="cmpBody"></div><button class="ghost" data-close>Close</button></div></div>
+
+<div class="modal" id="mQuote"><div class="box">
+  <h2>Request a quote</h2>
+  <div class="ctx" id="qctx"></div>
+  <form id="qform" style="margin-top:12px">
+    <input name="name" placeholder="Your name" required>
+    <input name="company" placeholder="Company" required>
+    <input name="email" type="email" placeholder="Work email" required>
+    <input name="qty" type="number" min="1" placeholder="Quantity" required>
+    <select name="lead"><option>Standard lead time</option><option>Urgent (under 7 days)</option><option>Scheduled / recurring order</option></select>
+    <textarea name="notes" rows="3" placeholder="Notes (tolerances, certificates, delivery location)"></textarea>
+    <div class="row"><button type="submit">Send request</button><button type="button" class="ghost" data-close>Cancel</button></div>
+  </form>
+  <p class="ok" id="qok" hidden></p>
+</div></div>
+
+<script>
+const P=[
+{sku:"BRG-6204",name:"Deep Groove Ball Bearing 6204",app:"Motors & Drives",cat:"Bearings",mat:"Chrome steel",specs:{"Bore":"20 mm","OD":"47 mm","Width":"14 mm","Load (dyn.)":"13.5 kN","Max speed":"17,000 rpm"}},
+{sku:"BRG-6306",name:"Deep Groove Ball Bearing 6306",app:"Motors & Drives",cat:"Bearings",mat:"Chrome steel",specs:{"Bore":"30 mm","OD":"72 mm","Width":"19 mm","Load (dyn.)":"28.1 kN","Max speed":"11,000 rpm"}},
+{sku:"VLV-BV50",name:"Ball Valve 2\" Full Bore",app:"Fluid Handling",cat:"Valves",mat:"Stainless 316",specs:{"Size":"DN50","Pressure":"PN40","Temp":"-20 to 180 °C","End":"Flanged","Seat":"PTFE"}},
+{sku:"VLV-CV25",name:"Check Valve 1\" Swing",app:"Fluid Handling",cat:"Valves",mat:"Brass",specs:{"Size":"DN25","Pressure":"PN16","Temp":"-10 to 120 °C","End":"Threaded BSP","Seat":"NBR"}},
+{sku:"HSE-HY12",name:"Hydraulic Hose 1/2\" 2-wire",app:"Hydraulics",cat:"Hoses",mat:"Synthetic rubber",specs:{"ID":"12.7 mm","Working pres.":"275 bar","Burst":"1,100 bar","Temp":"-40 to 100 °C","Standard":"EN 853 2SN"}},
+{sku:"FTG-JIC8",name:"JIC Straight Fitting 1/2\"",app:"Hydraulics",cat:"Fittings",mat:"Carbon steel",specs:{"Thread":"3/4-16 UNF","Angle":"37° flare","Pressure":"400 bar","Plating":"Zinc-nickel","Standard":"SAE J514"}},
+{sku:"BLT-SPB",name:"Wedge V-Belt SPB 2000",app:"Motors & Drives",cat:"Belts",mat:"Rubber/polyester",specs:{"Length":"2000 mm","Top width":"16.3 mm","Height":"13 mm","Angle":"40°","Temp":"-30 to 80 °C"}},
+{sku:"SEA-OR50",name:"O-Ring 50 x 3 mm",app:"Fluid Handling",cat:"Seals",mat:"FKM",specs:{"ID":"50 mm","Cross-sec.":"3 mm","Hardness":"75 Shore A","Temp":"-20 to 200 °C","Standard":"ISO 3601"}},
+{sku:"SEA-SH35",name:"Rotary Shaft Seal 35x52x7",app:"Motors & Drives",cat:"Seals",mat:"NBR",specs:{"Shaft":"35 mm","OD":"52 mm","Width":"7 mm","Temp":"-30 to 100 °C","Max speed":"12 m/s"}},
+{sku:"CYL-D40",name:"Pneumatic Cylinder Ø40 x 100",app:"Automation",cat:"Cylinders",mat:"Aluminium",specs:{"Bore":"40 mm","Stroke":"100 mm","Pressure":"10 bar","Mounting":"ISO 15552","Cushioning":"Adjustable"}},
+{sku:"SNS-IND18",name:"Inductive Proximity Sensor M18",app:"Automation",cat:"Sensors",mat:"Stainless 304",specs:{"Thread":"M18","Range":"8 mm","Supply":"10–30 VDC","Output":"PNP NO","Rating":"IP67"}},
+{sku:"FLT-H10",name:"Hydraulic Return Filter 10 µm",app:"Hydraulics",cat:"Filters",mat:"Carbon steel",specs:{"Rating":"10 µm","Flow":"120 L/min","Pressure":"10 bar","Port":"G1\"","Bypass":"3 bar"}}
+];
+const $=s=>document.querySelector(s);
+const uniq=k=>[...new Set(P.map(p=>p[k]))].sort();
+const sel={app:new Set(),cat:new Set(),mat:new Set()}, cmp=new Set();
+function facet(id,key){
+  $(id).innerHTML=uniq(key).map(v=>`<label><input type="checkbox" data-k="${key}" value="${v}"> ${v}</label>`).join("");
+}
+facet("#fApp","app");facet("#fCat","cat");facet("#fMat","mat");
+function visible(){
+  const q=$("#q").value.toLowerCase().trim();
+  return P.filter(p=>{
+    for(const k in sel) if(sel[k].size&&!sel[k].has(p[k])) return false;
+    if(!q) return true;
+    return (p.sku+p.name+p.app+p.cat+p.mat+Object.values(p.specs).join(" ")).toLowerCase().includes(q);
+  });
+}
+function render(){
+  const r=visible();
+  $("#count").textContent=r.length+" of "+P.length+" products";
+  $("#cmpBtn").textContent="Compare ("+cmp.size+")";
+  $("#grid").innerHTML=r.length?r.map(p=>`
+  <div class="card">
+    <span class="tag">${p.app}</span>
+    <h4>${p.name}</h4><div class="sku">${p.sku} · ${p.cat} · ${p.mat}</div>
+    <table class="spec">${Object.entries(p.specs).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>
+    <div class="row">
+      <button data-quote="${p.sku}">Request quote</button>
+      <button class="ghost" data-cmp="${p.sku}">${cmp.has(p.sku)?"✓ Added":"Compare"}</button>
+    </div>
+  </div>`).join(""):"<p>No products match. Try clearing filters.</p>";
+}
+document.addEventListener("change",e=>{
+  const k=e.target.dataset.k; if(!k) return;
+  e.target.checked?sel[k].add(e.target.value):sel[k].delete(e.target.value); render();
+});
+$("#q").addEventListener("input",render);
+$("#reset").onclick=()=>{Object.values(sel).forEach(s=>s.clear());document.querySelectorAll("aside input").forEach(i=>i.checked=false);$("#q").value="";render()};
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.cmp){cmp.has(t.dataset.cmp)?cmp.delete(t.dataset.cmp):(cmp.size<4?cmp.add(t.dataset.cmp):alert("Compare up to 4 products."));render()}
+  if(t.dataset.quote){const p=P.find(x=>x.sku===t.dataset.quote);cur=p;
+    $("#qctx").innerHTML=`<b>${p.name}</b> (${p.sku})<br>${Object.entries(p.specs).map(([k,v])=>k+": "+v).join(" · ")}`;
+    $("#qok").hidden=true;$("#qform").hidden=false;$("#mQuote").classList.add("open")}
+  if(t.hasAttribute("data-close")||t.classList.contains("modal")) document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
+});
+$("#cmpBtn").onclick=()=>{
+  const items=P.filter(p=>cmp.has(p.sku));
+  if(items.length<2){alert("Select at least 2 products to compare.");return}
+  const keys=[...new Set(items.flatMap(p=>Object.keys(p.specs)))];
+  const rows=[["Name",p=>p.name],["Application",p=>p.app],["Material",p=>p.mat],...keys.map(k=>[k,p=>p.specs[k]||"—"])];
+  $("#cmpBody").innerHTML=`<table class="cmp"><tr><th></th>${items.map(p=>`<th>${p.sku}</th>`).join("")}</tr>${rows.map(([l,f])=>`<tr><th>${l}</th>${items.map(p=>`<td>${f(p)}</td>`).join("")}</tr>`).join("")}</table>`;
+  $("#mCmp").classList.add("open");
+};
+let cur;
+$("#qform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const payload={...d,product:{sku:cur.sku,name:cur.name,specs:cur.specs}};
+  console.log("Quote request (wire to your backend/email):",payload);
+  e.target.hidden=true;$("#qok").hidden=false;
+  $("#qok").textContent="Thanks "+d.name+" – your quote request for "+cur.sku+" has been recorded (demo).";
+  e.target.reset();
+});
+render();
+</script>
+</body>
+</html>

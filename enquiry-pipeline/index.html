@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website to CRM Pipeline</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1c2433;--mute:#667085;--line:#e1e6ee;--accent:#3b5bdb;--accent-d:#2b44ad;--ok:#2b8a3e;--warn:#b7791f;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#18213a;color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:18px}.badge{font-size:12px;background:#2b3556;padding:3px 10px;border-radius:99px}
+nav{display:flex;gap:6px;padding:12px 22px 0;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:16px 22px 40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 4px;font-size:17px}.panel p.sub{margin:0 0 14px;color:var(--mute)}
+input,select,textarea,button{font:inherit}
+input,select,textarea{padding:9px 11px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff;color:var(--ink)}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:3px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .full{grid-column:1/-1}
+.req::after{content:" *";color:var(--bad)}
+.p{background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:600}
+.p:hover{background:var(--accent-d)}
+.s{background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:7px;cursor:pointer}
+.err{color:var(--bad);font-size:12px;min-height:16px}
+.conf{background:#e6f6ea;border:1px solid #b9e3c4;border-radius:10px;padding:14px;margin-top:14px}
+pre{background:#101828;color:#d6e0ff;padding:12px;border-radius:8px;overflow:auto;font-size:12px;margin:8px 0 0}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.kpi small{color:var(--mute);font-size:11px;text-transform:uppercase}.kpi div{font-size:24px;font-weight:700}
+.pill{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.New{background:#e7ecff;color:var(--accent-d)}.Contacted{background:#fdf0d5;color:var(--warn)}.Qualified{background:#e3f3f6;color:#1b6a7a}
+.Won{background:#dcf2e1;color:var(--ok)}.Lost{background:#eee;color:#666}
+.High{background:#fde4e0;color:var(--bad)}.Normal{background:#eef0f4;color:#555}
+.late{color:var(--bad);font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools select,.tools input{width:auto}
+.hide{display:none}
+code{background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:12px}
+@media(max-width:640px){.fg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>🔗 Website → CRM Enquiry Pipeline</h1><span class="badge">Sample concept – not client work</span></header>
+<nav>
+  <button class="on" data-tab="form">1 · Website form</button>
+  <button data-tab="crm">2 · CRM queue</button>
+  <button data-tab="rules">3 · Fields, mapping &amp; rules</button>
+  <button data-tab="email">4 · Email setup</button>
+</nav>
+<main>
+
+<section id="form" class="panel">
+  <h2>Contact us</h2><p class="sub">This is the public form. Each field feeds a CRM field, so the right owner gets enough context for a useful first reply.</p>
+  <form id="f" novalidate>
+    <div class="fg">
+      <div><label class="req">Full name</label><input name="name"></div>
+      <div><label class="req">Work email</label><input name="email" type="email"></div>
+      <div><label class="req">Company</label><input name="company"></div>
+      <div><label>Phone</label><input name="phone"></div>
+      <div><label class="req">Service needed</label><select name="service"><option value="">Select…</option></select></div>
+      <div><label class="req">Budget range</label><select name="budget"><option value="">Select…</option><option>Under ₹50k</option><option>₹50k – ₹2L</option><option>₹2L – ₹5L</option><option>Above ₹5L</option></select></div>
+      <div><label>Timeline</label><select name="timeline"><option>Flexible</option><option>Within 3 months</option><option>Within 1 month</option></select></div>
+      <div><label>How did you find us?</label><select name="source"><option value="">Auto-detect</option><option>Google search</option><option>LinkedIn</option><option>Referral</option><option>Other</option></select></div>
+      <div class="full"><label class="req">Message</label><textarea name="message" rows="4" placeholder="What are you trying to achieve?"></textarea></div>
+    </div>
+    <div class="err" id="ferr"></div>
+    <button class="p">Send enquiry</button>
+  </form>
+  <div id="conf" class="conf hide"></div>
+</section>
+
+<section id="crm" class="panel hide">
+  <h2>CRM queue</h2><p class="sub">Every enquiry lands here with an owner, priority and a reply deadline.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="tools">
+    <select id="fOwner"><option value="">All owners</option></select>
+    <select id="fStatus"><option value="">All statuses</option></select>
+    <input id="q" placeholder="Search name, company, message">
+    <button class="s" id="csv">⬇ CSV</button><button class="s" id="demo">+ Add sample enquiries</button>
+  </div>
+  <div class="tw"><table><thead><tr><th>Lead</th><th>Service / Source</th><th>Budget</th><th>Priority</th><th>Owner</th><th>Reply due</th><th>Status</th></tr></thead><tbody id="body"></tbody></table></div>
+</section>
+
+<section id="rules" class="hide">
+  <div class="panel"><h2>01 · Form field specification</h2><p class="sub">What the website form collects, and how each field is validated.</p>
+    <div class="tw"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Validation</th></tr></thead><tbody>
+      <tr><td>name</td><td>text</td><td>Yes</td><td>2–80 characters</td></tr>
+      <tr><td>email</td><td>email</td><td>Yes</td><td>Valid format; free-mail domains flagged</td></tr>
+      <tr><td>company</td><td>text</td><td>Yes</td><td>2–100 characters</td></tr>
+      <tr><td>phone</td><td>text</td><td>No</td><td>7–15 digits if given</td></tr>
+      <tr><td>service</td><td>select</td><td>Yes</td><td>Must be one of the listed services (drives routing)</td></tr>
+      <tr><td>budget</td><td>select</td><td>Yes</td><td>One of 4 ranges (drives priority)</td></tr>
+      <tr><td>timeline</td><td>select</td><td>No</td><td>Defaults to “Flexible”</td></tr>
+      <tr><td>source</td><td>select / auto</td><td>No</td><td>Taken from <code>?utm_source=</code> if present, else the dropdown, else “Website form”</td></tr>
+      <tr><td>message</td><td>textarea</td><td>Yes</td><td>10–1000 characters</td></tr></tbody></table></div></div>
+
+  <div class="panel"><h2>02 · CRM field mapping</h2><p class="sub">Where each form field lands in the CRM record.</p>
+    <div class="tw"><table><thead><tr><th>Form field</th><th>CRM object.field</th><th>Note</th></tr></thead><tbody>
+      <tr><td>name</td><td>Contact.full_name</td><td></td></tr>
+      <tr><td>email</td><td>Contact.email</td><td>Used to de-duplicate repeat enquiries</td></tr>
+      <tr><td>phone</td><td>Contact.phone</td><td></td></tr>
+      <tr><td>company</td><td>Account.name</td><td></td></tr>
+      <tr><td>service</td><td>Lead.service_interest</td><td>Routing key</td></tr>
+      <tr><td>budget</td><td>Lead.budget_band</td><td>Priority input</td></tr>
+      <tr><td>timeline</td><td>Lead.timeline</td><td>Priority input</td></tr>
+      <tr><td>source</td><td>Lead.source</td><td>Always filled</td></tr>
+      <tr><td>message</td><td>Lead.notes</td><td>First note on the record</td></tr>
+      <tr><td><i>generated</i></td><td>Lead.owner, Lead.priority, Lead.status, Lead.reply_due</td><td>Set by the rules below</td></tr></tbody></table></div></div>
+
+  <div class="panel"><h2>03 · Owner and status rules</h2><p class="sub">Edit the owner for each service — new enquiries use these immediately.</p>
+    <div id="ownerRules" class="fg" style="margin-bottom:14px"></div>
+    <b>Priority:</b> <span class="pill High">High</span> if budget is above ₹2L, or timeline is “Within 1 month”. Otherwise <span class="pill Normal">Normal</span>.<br>
+    <b>Reply deadline:</b> 4 hours for High, 24 hours for Normal.<br>
+    <b>Status flow:</b> <span class="pill New">New</span> → <span class="pill Contacted">Contacted</span> → <span class="pill Qualified">Qualified</span> → <span class="pill Won">Won</span> / <span class="pill Lost">Lost</span><br>
+    <b>Fallback:</b> a service with no owner goes to the triage owner. Repeat enquiries from the same email are attached to the existing lead as a note instead of creating a duplicate.
+  </div>
+</section>
+<section id="email" class="hide">
+  <div class="panel"><h2>Email sending</h2><p class="sub">Choose how confirmations and owner alerts are sent.</p>
+    <div class="fg">
+      <div class="full"><label>Provider</label>
+        <select data-e="provider"><option value="demo">Demo – log only, nothing is sent</option><option value="emailjs">EmailJS – sends real emails from this page</option></select></div>
+      <div><label>Sender name</label><input data-e="fromName"></div>
+      <div><label>Sender email (From)</label><input data-e="fromEmail" type="email"></div>
+      <div><label>Reply-to address</label><input data-e="replyTo" type="email"></div>
+      <div><label>Notify owner on new enquiry</label><select data-e="notifyOwner"><option value="1">Yes</option><option value="0">No</option></select></div>
+      <div><label>Send confirmation to enquirer</label><select data-e="confirmCustomer"><option value="1">Yes</option><option value="0">No</option></select></div>
+    </div>
+    <div id="ejsBox" style="margin-top:14px">
+      <b>EmailJS settings</b> <small style="color:var(--mute)">– create a free account at emailjs.com, add an email service and a template that uses <code>{{to_email}}</code>, <code>{{subject}}</code>, <code>{{message}}</code>, <code>{{from_name}}</code>, <code>{{reply_to}}</code>. The public key is safe to use in a web page; never paste a private key here.</small>
+      <div class="fg" style="margin-top:8px">
+        <div><label>Service ID</label><input data-e="ejs.service" placeholder="service_xxxxx"></div>
+        <div><label>Template ID</label><input data-e="ejs.template" placeholder="template_xxxxx"></div>
+        <div class="full"><label>Public key</label><input data-e="ejs.key"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel"><h2>Owner email addresses</h2><p class="sub">Alerts go to the owner assigned by the routing rules.</p>
+    <div id="ownerEmails" class="fg"></div></div>
+
+  <div class="panel"><h2>Templates</h2><p class="sub">Placeholders: <code>{{name}}</code> <code>{{company}}</code> <code>{{service}}</code> <code>{{budget}}</code> <code>{{owner}}</code> <code>{{id}}</code> <code>{{priority}}</code> <code>{{reply_time}}</code> <code>{{message}}</code></p>
+    <div class="fg">
+      <div class="full"><label>Enquirer confirmation – subject</label><input data-e="subject"></div>
+      <div class="full"><label>Enquirer confirmation – body</label><textarea data-e="body" rows="5"></textarea></div>
+      <div class="full"><label>Owner alert – subject</label><input data-e="ownerSubject"></div>
+      <div class="full"><label>Owner alert – body</label><textarea data-e="ownerBody" rows="5"></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input id="testTo" type="email" placeholder="Send a test email to…" style="max-width:280px">
+      <button class="p" id="testBtn" type="button">Send test email</button><span id="testMsg" class="err"></span>
+    </div></div>
+
+  <div class="panel"><h2>Outbox</h2><p class="sub">Last 50 emails this page has sent or tried to send.</p>
+    <div class="tw"><table><thead><tr><th>Time</th><th>To</th><th>Subject</th><th>Result</th><th></th></tr></thead><tbody id="outbox"></tbody></table></div>
+    <button class="s" id="clearOut" style="margin-top:10px">Clear outbox</button></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const SERVICES=["Website design","SEO & content","CRM & integrations","Support & maintenance"];
+const STATUSES=["New","Contacted","Qualified","Won","Lost"];
+const KEY="enquiry-pipeline-v1";
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.leads)S={leads:[],owners:{"Website design":"Aisha","SEO & content":"Rohan","CRM & integrations":"Meera","Support & maintenance":"Sam"},triage:"Sam",seq:100};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// ---- Email configuration ----
+const EMAIL_DEFAULT={provider:"demo",fromName:"Your Company",fromEmail:"hello@example.com",replyTo:"hello@example.com",notifyOwner:"1",confirmCustomer:"1",
+  ejs:{service:"",template:"",key:""},ownerEmails:{},
+  subject:"We received your enquiry ({{id}})",
+  body:"Hi {{name}},\n\nThanks for contacting us about {{service}}. Your enquiry {{id}} has been assigned to {{owner}}, who will reply within {{reply_time}}.\n\nYour message:\n{{message}}\n\nRegards,\nThe team",
+  ownerSubject:"[{{priority}}] New enquiry {{id}} – {{company}}",
+  ownerBody:"New enquiry for you, {{owner}}.\n\nFrom: {{name}} ({{company}})\nService: {{service}}\nBudget: {{budget}}\nPriority: {{priority}} – reply within {{reply_time}}\n\nMessage:\n{{message}}"};
+S.email=Object.assign({},EMAIL_DEFAULT,S.email||{});S.email.ejs=Object.assign({},EMAIL_DEFAULT.ejs,S.email.ejs||{});S.email.ownerEmails=S.email.ownerEmails||{};
+S.outbox=S.outbox||[];
+const fill=(t,v)=>t.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]!==undefined?v[k]:m);
+const validEmail=x=>/^\S+@\S+\.\S+$/.test(x||"");
+async function sendMail(to,subject,body){
+  const E=S.email,rec={at:new Date().toISOString(),to,subject,body,result:""};
+  if(!validEmail(to)){rec.result="Skipped – no valid recipient address"}
+  else if(E.provider==="emailjs"){
+    if(!E.ejs.service||!E.ejs.template||!E.ejs.key)rec.result="Failed – EmailJS settings incomplete";
+    else try{
+      const r=await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({service_id:E.ejs.service,template_id:E.ejs.template,user_id:E.ejs.key,
+          template_params:{to_email:to,subject,message:body,from_name:E.fromName,from_email:E.fromEmail,reply_to:E.replyTo}})});
+      rec.result=r.ok?"Sent":"Failed – "+r.status+" "+(await r.text()).slice(0,80);
+    }catch(err){rec.result="Failed – "+err.message}
+  }else rec.result="Demo – logged only (not sent)";
+  S.outbox.unshift(rec);S.outbox=S.outbox.slice(0,50);save();renderEmail();return rec;
+}
+function vars(l){return{name:l.name,company:l.company,service:l.service,budget:l.budget,owner:l.owner,id:l.id,priority:l.priority,
+  reply_time:l.priority==="High"?"4 hours":"24 hours",message:l.notes[l.notes.length-1].text}}
+function sendEnquiryEmails(l,duplicate){
+  const E=S.email,v=vars(l);
+  if(E.confirmCustomer==="1")sendMail(l.email,fill(E.subject,v),fill(E.body,v));
+  if(E.notifyOwner==="1")sendMail(E.ownerEmails[l.owner],fill(E.ownerSubject,v),fill(E.ownerBody,v));
+}
+function renderEmail(){
+  const E=S.email;
+  document.querySelectorAll("[data-e]").forEach(el=>{
+    if(document.activeElement===el)return;
+    const p=el.dataset.e.split("."),val=p.length>1?E[p[0]][p[1]]:E[p[0]];el.value=val;
+  });
+  $("#ejsBox").classList.toggle("hide",E.provider!=="emailjs");
+  const names=[...new Set([...Object.values(S.owners),S.triage])].filter(Boolean);
+  const oe=$("#ownerEmails");
+  if(!oe.contains(document.activeElement))
+    oe.innerHTML=names.map(n=>`<div><label>${esc(n)}</label><input data-oe="${esc(n)}" type="email" placeholder="${esc(n.toLowerCase())}@yourcompany.com" value="${esc(E.ownerEmails[n]||"")}"></div>`).join("");
+  $("#outbox").innerHTML=S.outbox.map((m,i)=>`<tr><td>${fmt(m.at)}</td><td>${esc(m.to||"—")}</td><td>${esc(m.subject)}</td>
+    <td class="${/^Sent/.test(m.result)?"":/^Failed/.test(m.result)?"late":""}">${esc(m.result)}</td>
+    <td>${validEmail(m.to)?`<a class="s" style="text-decoration:none;color:inherit" href="mailto:${encodeURIComponent(m.to)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}">Open in mail app</a>`:""}</td></tr>`).join("")||`<tr><td colspan="5">No emails yet.</td></tr>`;
+}
+document.addEventListener("input",e=>{
+  const k=e.target.dataset.e;
+  if(k){const p=k.split(".");if(p.length>1)S.email[p[0]][p[1]]=e.target.value.trim();else S.email[k]=e.target.value;save();
+    if(k==="provider")$("#ejsBox").classList.toggle("hide",e.target.value!=="emailjs")}
+  if(e.target.dataset.oe){S.email.ownerEmails[e.target.dataset.oe]=e.target.value.trim();save()}
+});
+document.addEventListener("click",async e=>{
+  if(e.target.id==="clearOut"){S.outbox=[];save();renderEmail()}
+  if(e.target.id==="testBtn"){
+    const to=$("#testTo").value.trim();
+    if(!validEmail(to)){$("#testMsg").textContent="Enter a valid test address.";return}
+    $("#testMsg").textContent="Sending…";
+    const r=await sendMail(to,"Test email from your enquiry pipeline","If you can read this, your email setup works.\n\nProvider: "+S.email.provider);
+    $("#testMsg").textContent=r.result;
+  }
+});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("#f [name=service]").innerHTML+=SERVICES.map(s=>`<option>${s}</option>`).join("");
+$("#fStatus").innerHTML+=STATUSES.map(s=>`<option>${s}</option>`).join("");
+
+// tabs
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  ["form","crm","rules","email"].forEach(id=>$("#"+id).classList.toggle("hide",id!==b.dataset.tab));
+  render();
+});
+
+// ---- the pipeline: validate -> map -> route -> confirm ----
+function validate(d){
+  const e=[];
+  if(d.name.trim().length<2)e.push("Please enter your name.");
+  if(!/^\S+@\S+\.\S+$/.test(d.email))e.push("Please enter a valid email.");
+  if(d.company.trim().length<2)e.push("Please enter your company.");
+  if(d.phone&&!/^\+?[\d\s-]{7,15}$/.test(d.phone))e.push("Phone should be 7–15 digits.");
+  if(!d.service)e.push("Please choose a service.");
+  if(!d.budget)e.push("Please choose a budget range.");
+  if(d.message.trim().length<10)e.push("Message should be at least 10 characters.");
+  return e;
+}
+function route(d){
+  const owner=S.owners[d.service]||S.triage;
+  const high=["₹2L – ₹5L","Above ₹5L"].includes(d.budget)||d.timeline==="Within 1 month";
+  const priority=high?"High":"Normal";
+  const reply_due=new Date(Date.now()+(high?4:24)*3600e3).toISOString();
+  return{owner,priority,reply_due};
+}
+function createLead(d,silent){
+  const dup=S.leads.find(l=>l.email.toLowerCase()===d.email.toLowerCase());
+  if(dup){dup.notes.push({at:new Date().toISOString(),text:d.message});save();return{lead:dup,duplicate:true}}
+  const src=d.source||new URLSearchParams(location.search).get("utm_source")||"Website form";
+  const lead={id:"L-"+(++S.seq),name:d.name.trim(),email:d.email.trim(),phone:d.phone||"",company:d.company.trim(),
+    service:d.service,budget:d.budget,timeline:d.timeline,source:src,notes:[{at:new Date().toISOString(),text:d.message}],
+    status:"New",created:new Date().toISOString(),...route(d)};
+  S.leads.unshift(lead);save();return{lead,duplicate:false};
+}
+$("#f").onsubmit=e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const errs=validate(d);$("#ferr").textContent=errs.join(" ");
+  if(errs.length)return;
+  const {lead,duplicate}=createLead(d);
+  const c=$("#conf");c.classList.remove("hide");
+  c.innerHTML=duplicate
+   ?`<b>Thanks ${esc(lead.name)} — we already have you on file.</b><br>Your message was added to lead ${lead.id}; <b>${esc(lead.owner)}</b> will reply.`
+   :`<b>✓ Thanks ${esc(lead.name)}, enquiry ${lead.id} received.</b><br><b>${esc(lead.owner)}</b> will reply within <b>${lead.priority==="High"?"4 hours":"24 hours"}</b>. A confirmation has been sent to ${esc(lead.email)} (demo).`;
+  c.innerHTML+=`<details><summary>CRM record created</summary><pre>${esc(JSON.stringify({Contact:{full_name:lead.name,email:lead.email,phone:lead.phone},Account:{name:lead.company},Lead:{id:lead.id,service_interest:lead.service,budget_band:lead.budget,timeline:lead.timeline,source:lead.source,owner:lead.owner,priority:lead.priority,status:lead.status,reply_due:lead.reply_due,notes:lead.notes.map(n=>n.text)}},null,2))}</pre></details>`;
+  e.target.reset();
+  sendEnquiryEmails(lead,duplicate);
+};
+
+// ---- CRM queue ----
+const fmt=iso=>new Date(iso).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+function render(){
+  const owners=[...new Set([...Object.values(S.owners),S.triage])];
+  const cur=$("#fOwner").value;
+  $("#fOwner").innerHTML='<option value="">All owners</option>'+owners.map(o=>`<option ${o===cur?"selected":""}>${o}</option>`).join("");
+  const now=Date.now(),open=l=>l.status==="New";
+  const overdue=S.leads.filter(l=>open(l)&&new Date(l.reply_due)<now).length;
+  $("#kpis").innerHTML=`<div class="kpi"><small>Total enquiries</small><div>${S.leads.length}</div></div>
+   <div class="kpi"><small>New (unanswered)</small><div>${S.leads.filter(open).length}</div></div>
+   <div class="kpi"><small>Overdue replies</small><div ${overdue?'class="late"':""}>${overdue}</div></div>
+   <div class="kpi"><small>High priority</small><div>${S.leads.filter(l=>l.priority==="High"&&!["Won","Lost"].includes(l.status)).length}</div></div>
+   <div class="kpi"><small>Won</small><div>${S.leads.filter(l=>l.status==="Won").length}</div></div>`;
+  const fo=$("#fOwner").value,fs=$("#fStatus").value,q=$("#q").value.toLowerCase();
+  const rows=S.leads.filter(l=>(!fo||l.owner===fo)&&(!fs||l.status===fs)&&(l.name+l.company+l.notes.map(n=>n.text).join(" ")).toLowerCase().includes(q));
+  $("#body").innerHTML=rows.map(l=>{
+    const late=open(l)&&new Date(l.reply_due)<now;
+    return `<tr><td><b>${esc(l.name)}</b><br><small>${esc(l.company)} · ${esc(l.email)}</small><br><small style="color:#667085">${esc(l.notes[0].text.slice(0,70))}${l.notes.length>1?" (+"+(l.notes.length-1)+" more)":""}</small></td>
+    <td>${esc(l.service)}<br><small>${esc(l.source)}</small></td><td>${esc(l.budget)}<br><small>${esc(l.timeline)}</small></td>
+    <td><span class="pill ${l.priority}">${l.priority}</span></td><td>${esc(l.owner)}</td>
+    <td class="${late?"late":""}">${fmt(l.reply_due)}${late?"<br>overdue":""}</td>
+    <td><select data-id="${l.id}" class="st">${STATUSES.map(s=>`<option ${s===l.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`}).join("")
+    ||`<tr><td colspan="7">No enquiries yet. Submit the website form or add sample enquiries.</td></tr>`;
+  // owner rules editor
+  $("#ownerRules").innerHTML=SERVICES.map(s=>`<div><label>${s} →</label><input data-svc="${s}" value="${esc(S.owners[s]||"")}"></div>`).join("")
+    +`<div><label>Triage owner (fallback)</label><input data-triage value="${esc(S.triage)}"></div>`;
+  renderEmail();
+}
+document.addEventListener("change",e=>{
+  if(e.target.classList.contains("st")){S.leads.find(l=>l.id===e.target.dataset.id).status=e.target.value;save();render()}
+});
+document.addEventListener("input",e=>{
+  if(e.target.dataset.svc){S.owners[e.target.dataset.svc]=e.target.value.trim();save()}
+  if(e.target.dataset.triage!==undefined){S.triage=e.target.value.trim()||"Sam";save()}
+});
+["fOwner","fStatus","q"].forEach(id=>$("#"+id).addEventListener("input",render));
+$("#demo").onclick=()=>{
+  [["Priya Nair","priya@acmelogistics.in","Acme Logistics","CRM & integrations","Above ₹5L","Within 1 month","LinkedIn","Need website forms connected to our CRM, urgent."],
+   ["Karan Shah","karan@brightpay.com","BrightPay","SEO & content","₹50k – ₹2L","Flexible","Google search","Looking for a content plan for fintech blogs."],
+   ["Neha Rao","neha@orbitlabs.io","Orbit Labs","Website design","₹2L – ₹5L","Within 3 months","Referral","Redesign of our marketing site."]]
+  .forEach(([name,email,company,service,budget,timeline,source,message])=>createLead({name,email,company,phone:"",service,budget,timeline,source,message}));
+  render()};
+$("#csv").onclick=()=>{
+  const rows=[["ID","Created","Name","Email","Company","Service","Budget","Timeline","Source","Priority","Owner","Reply due","Status","Message"],
+   ...S.leads.map(l=>[l.id,l.created,l.name,l.email,l.company,l.service,l.budget,l.timeline,l.source,l.priority,l.owner,l.reply_due,l.status,l.notes.map(n=>n.text).join(" | ")])];
+  const csv="﻿"+rows.map(r=>r.map(v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="enquiries.csv";
+  document.body.appendChild(a);a.click();a.remove();
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">ek order me kai febrik add karo
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textile Stock & Dispatch</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#22201d;--mute:#6f6a63;--line:#e3ded7;--accent:#1f6f6b;--accent-d:#164f4c;--warn:#b7791f;--bad:#c0392b;--ok:#2b8a3e}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--accent-d);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:18px}
+nav{display:flex;gap:6px}
+nav button{background:transparent;border:1px solid #ffffff55;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:#fff;color:var(--accent-d);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi small{color:var(--mute);text-transform:uppercase;letter-spacing:.8px;font-size:11px}
+.kpi div{font-size:26px;font-weight:700;margin-top:2px}
+.kpi.warn div{color:var(--bad)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+button.p{background:var(--accent);color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
+button.p:hover{background:var(--accent-d)}
+button.s{background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:7px;cursor:pointer;font:inherit}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--mute)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid #0002}
+.meter{height:6px;background:#ece8e2;border-radius:99px;overflow:hidden;margin-top:4px;width:110px}
+.meter i{display:block;height:100%;background:var(--ok)}
+.meter.low i{background:var(--bad)}
+.pill{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.Pending{background:#fdf0d5;color:var(--warn)}.Packed{background:#dcebf7;color:#245b8a}
+.Dispatched{background:#e2e0f7;color:#4a3fa0}.Delivered{background:#dcf2e1;color:var(--ok)}
+.low-t{color:var(--bad);font-weight:600}
+.hide{display:none}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:14px;z-index:9}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:460px}
+.box h2{margin-top:0}.box form{display:grid;gap:10px}
+.box input,.box select{width:100%}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.row{display:flex;gap:8px}
+#challan{display:none}
+@media print{
+  body>*:not(#challan){display:none!important}
+  body{background:#fff}
+  #challan{display:block;padding:24px;font:14px/1.6 Arial,sans-serif;color:#000}
+  #challan h1{margin:0;font-size:22px;text-align:center}
+  #challan .sub{text-align:center;margin-bottom:16px;font-size:13px}
+  #challan .meta{display:flex;justify-content:space-between;margin:12px 0;border-top:2px solid #000;border-bottom:1px solid #000;padding:8px 0}
+  #challan table{min-width:0;margin-top:10px}
+  #challan th,#challan td{border:1px solid #000;padding:7px 8px;color:#000}
+  #challan .sign{display:flex;justify-content:space-between;margin-top:80px}
+  #challan .sign div{border-top:1px solid #000;padding-top:4px;width:30%;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧵 Textile Stock &amp; Dispatch</h1>
+  <nav><button class="on" data-tab="stock">Stock</button><button data-tab="disp">Dispatch</button></nav>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+
+  <section id="stock" class="panel">
+    <div class="tools">
+      <input id="q" placeholder="Search fabric, SKU, colour">
+      <select id="fType"><option value="">All types</option></select>
+      <label style="align-self:center"><input type="checkbox" id="fLow"> Low stock only</label>
+      <button class="p" id="addItem" style="margin-left:auto">+ Add fabric</button>
+      <button class="s" data-export="csv">⬇ CSV</button><button class="s" data-export="xlsx">⬇ Excel</button>
+    </div>
+    <div class="tw"><table><thead><tr><th>Fabric</th><th>SKU</th><th>Type</th><th>Stock (m)</th><th>Reorder at</th><th>Rate ₹/m</th><th></th></tr></thead><tbody id="sBody"></tbody></table></div>
+  </section>
+
+  <section id="disp" class="panel hide">
+    <div class="tools">
+      <select id="fStatus"><option value="">All statuses</option><option>Pending</option><option>Packed</option><option>Dispatched</option><option>Delivered</option></select>
+      <button class="p" id="addOrder" style="margin-left:auto">+ New dispatch</button>
+      <button class="s" data-export="csv">⬇ CSV</button><button class="s" data-export="xlsx">⬇ Excel</button>
+    </div>
+    <div class="tw"><table><thead><tr><th>Order</th><th>Customer</th><th>City</th><th>Fabric</th><th>Qty (m)</th><th>Status</th><th></th></tr></thead><tbody id="dBody"></tbody></table></div>
+  </section>
+</main>
+
+<div id="challan"></div>
+
+<div class="modal" id="mItem"><div class="box"><h2>Add fabric</h2>
+<form id="fItem">
+  <input name="name" placeholder="Fabric name (e.g. Cotton Poplin)" required>
+  <input name="sku" placeholder="SKU" required>
+  <div class="row"><select name="type"><option>Cotton</option><option>Silk</option><option>Polyester</option><option>Linen</option><option>Wool</option><option>Rayon</option></select><input name="color" type="color" value="#1f6f6b" style="max-width:60px;padding:2px"></div>
+  <div class="row"><input name="stock" type="number" min="0" placeholder="Stock (m)" required><input name="reorder" type="number" min="0" placeholder="Reorder at" required></div>
+  <input name="rate" type="number" min="0" placeholder="Rate ₹/m" required>
+  <div class="row"><button class="p">Save</button><button type="button" class="s" data-close>Cancel</button></div>
+</form></div></div>
+
+<div class="modal" id="mOrder"><div class="box"><h2>New dispatch order</h2>
+<form id="fOrder">
+  <input name="customer" placeholder="Customer" required>
+  <input name="city" placeholder="City" required>
+  <div id="oLines" style="display:grid;gap:8px"></div>
+  <button type="button" class="s" id="addLine">+ Add another fabric</button>
+  <div class="err" id="oErr"></div>
+  <div class="row"><button class="p">Create</button><button type="button" class="s" data-close>Cancel</button></div>
+</form></div></div>
+
+<div class="modal" id="mAdj"><div class="box"><h2 id="aTitle">Adjust stock</h2>
+<form id="fAdj">
+  <input name="delta" type="number" placeholder="+ received / − damaged or returned (m)" required>
+  <div class="row"><button class="p">Apply</button><button type="button" class="s" data-close>Cancel</button></div>
+</form></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="textile-dash-v1";
+const seed={items:[
+ {sku:"COT-POP-01",name:"Cotton Poplin",type:"Cotton",color:"#e8d9b5",stock:1850,reorder:500,rate:145},
+ {sku:"SLK-DUP-02",name:"Dupion Silk",type:"Silk",color:"#b5294b",stock:240,reorder:300,rate:620},
+ {sku:"POL-GEO-03",name:"Georgette Polyester",type:"Polyester",color:"#2d6a9f",stock:3200,reorder:800,rate:95},
+ {sku:"LIN-NAT-04",name:"Natural Linen",type:"Linen",color:"#cbbf9e",stock:720,reorder:400,rate:310},
+ {sku:"WOL-TWD-05",name:"Wool Tweed",type:"Wool",color:"#6b5b4b",stock:130,reorder:200,rate:540},
+ {sku:"RAY-CRP-06",name:"Rayon Crepe",type:"Rayon",color:"#3d8b6e",stock:980,reorder:350,rate:120}],
+ orders:[
+ {id:1001,customer:"Shree Fashions",city:"Surat",sku:"COT-POP-01",qty:300,status:"Delivered",date:today()},
+ {id:1002,customer:"Mehta Garments",city:"Mumbai",sku:"POL-GEO-03",qty:800,status:"Dispatched",date:today()},
+ {id:1003,customer:"Royal Boutique",city:"Jaipur",sku:"SLK-DUP-02",qty:60,status:"Packed",date:today()},
+ {id:1004,customer:"Anand Textiles",city:"Ahmedabad",sku:"LIN-NAT-04",qty:150,status:"Pending",date:today()}]};
+function today(){return new Date().toISOString().slice(0,10)}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.items){S=JSON.parse(JSON.stringify(seed))}
+// migrate old single-fabric orders to multi-line orders
+S.orders.forEach(o=>{if(!o.lines){o.lines=[{sku:o.sku,qty:o.qty}];delete o.sku;delete o.qty}});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const nums=n=>n.toLocaleString("en-IN");
+const find=sku=>S.items.find(i=>i.sku===sku);
+const isLow=i=>i.stock<=i.reorder;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function render(){
+  const low=S.items.filter(isLow).length;
+  const open=S.orders.filter(o=>o.status==="Pending"||o.status==="Packed").length;
+  const dToday=S.orders.filter(o=>o.status==="Dispatched"&&o.date===today()).length;
+  const value=S.items.reduce((a,i)=>a+i.stock*i.rate,0);
+  $("#kpis").innerHTML=`
+   <div class="kpi"><small>Total stock</small><div>${nums(S.items.reduce((a,i)=>a+i.stock,0))} m</div></div>
+   <div class="kpi"><small>Stock value</small><div>₹${nums(value)}</div></div>
+   <div class="kpi ${low?"warn":""}"><small>Low-stock items</small><div>${low}</div></div>
+   <div class="kpi"><small>Awaiting dispatch</small><div>${open}</div></div>
+   <div class="kpi"><small>Dispatched today</small><div>${dToday}</div></div>`;
+  // stock
+  const types=[...new Set(S.items.map(i=>i.type))];
+  const cur=$("#fType").value;
+  $("#fType").innerHTML='<option value="">All types</option>'+types.map(t=>`<option ${t===cur?"selected":""}>${t}</option>`).join("");
+  const q=$("#q").value.toLowerCase(),ft=$("#fType").value,fl=$("#fLow").checked;
+  const rows=S.items.filter(i=>(!ft||i.type===ft)&&(!fl||isLow(i))&&(i.name+i.sku+i.type).toLowerCase().includes(q));
+  $("#sBody").innerHTML=rows.map(i=>{
+    const pct=Math.min(100,Math.round(i.stock/(i.reorder*3)*100));
+    return `<tr><td><span class="sw" style="background:${i.color}"></span>${esc(i.name)}</td><td>${esc(i.sku)}</td><td>${i.type}</td>
+    <td class="${isLow(i)?"low-t":""}">${nums(i.stock)}${isLow(i)?" ⚠ low":""}<div class="meter ${isLow(i)?"low":""}"><i style="width:${pct}%"></i></div></td>
+    <td>${nums(i.reorder)}</td><td>${i.rate}</td><td><button class="s" data-adj="${i.sku}">Adjust</button></td></tr>`}).join("")||`<tr><td colspan="7">No fabrics match.</td></tr>`;
+  // orders
+  const fs=$("#fStatus").value;
+  const next={Pending:"Packed",Packed:"Dispatched",Dispatched:"Delivered"};
+  $("#dBody").innerHTML=S.orders.filter(o=>!fs||o.status===fs).slice().reverse().map(o=>{
+    const names=o.lines.map(l=>{const it=find(l.sku);return esc(it?it.name:l.sku)+" × "+nums(l.qty)+" m"}).join("<br>");
+    const total=o.lines.reduce((a,l)=>a+l.qty,0);
+    return `<tr><td>#${o.id}</td><td>${esc(o.customer)}</td><td>${esc(o.city)}</td><td>${names}</td><td>${nums(total)}</td>
+    <td><span class="pill ${o.status}">${o.status}</span></td>
+    <td>${next[o.status]?`<button class="s" data-next="${o.id}">Mark ${next[o.status]}</button> `:""}${o.status!=="Pending"?`<button class="s" data-challan="${o.id}">🖨 Challan</button>`:""}</td></tr>`}).join("")||`<tr><td colspan="7">No orders.</td></tr>`;
+}
+// tabs
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  $("#stock").classList.toggle("hide",b.dataset.tab!=="stock");
+  $("#disp").classList.toggle("hide",b.dataset.tab!=="disp");
+});
+["q","fType","fLow","fStatus"].forEach(id=>$("#"+id).addEventListener("input",render));
+const open=id=>$(id).classList.add("open");
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.hasAttribute("data-close")||t.classList.contains("modal"))document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
+  if(t.dataset.adj){adjSku=t.dataset.adj;$("#aTitle").textContent="Adjust stock – "+find(adjSku).name;$("#fAdj").reset();open("#mAdj")}
+  if(t.dataset.challan){printChallan(S.orders.find(x=>x.id==t.dataset.challan))}
+  if(t.dataset.next){
+    const o=S.orders.find(x=>x.id==t.dataset.next);
+    if(o.status==="Packed"){ // stock leaves on dispatch: check every line first
+      for(const l of o.lines){const it=find(l.sku);
+        if(!it||it.stock<l.qty){alert("Not enough stock for "+(it?it.name:l.sku)+" ("+(it?nums(it.stock):0)+" m available).");return}}
+      o.lines.forEach(l=>{find(l.sku).stock-=l.qty});o.date=today();
+    }
+    o.status=({Pending:"Packed",Packed:"Dispatched",Dispatched:"Delivered"})[o.status];
+    save();render();
+  }
+});
+const COMPANY={name:"Your Company Name",addr:"Shop No., Market, City – PIN",gst:"GSTIN: ____________"}; // edit these
+function printChallan(o){
+  const L=o.lines.map(l=>{const it=find(l.sku)||{name:l.sku,rate:0,sku:l.sku};return{it,qty:l.qty,amt:l.qty*it.rate}});
+  const amt=L.reduce((a,x)=>a+x.amt,0),tq=L.reduce((a,x)=>a+x.qty,0);
+  $("#challan").innerHTML=`
+   <h1>${esc(COMPANY.name)}</h1>
+   <div class="sub">${esc(COMPANY.addr)}<br>${esc(COMPANY.gst)}</div>
+   <h2 style="text-align:center;margin:6px 0">DELIVERY CHALLAN</h2>
+   <div class="meta"><div><b>Challan No:</b> CH-${o.id}<br><b>Date:</b> ${o.date}</div>
+   <div><b>To:</b> ${esc(o.customer)}<br>${esc(o.city)}</div></div>
+   <table><thead><tr><th>#</th><th>Description</th><th>SKU</th><th>Qty (m)</th><th>Rate ₹/m</th><th>Amount ₹</th></tr></thead>
+   <tbody>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.it.name)}</td><td>${esc(x.it.sku)}</td><td>${nums(x.qty)}</td><td>${x.it.rate}</td><td>${nums(x.amt)}</td></tr>`).join("")}
+   <tr><td colspan="3" style="text-align:right"><b>Total</b></td><td><b>${nums(tq)}</b></td><td></td><td><b>${nums(amt)}</b></td></tr></tbody></table>
+   <p style="font-size:12px;margin-top:14px">Goods received in good condition. Subject to jurisdiction of ${esc(o.city)}.</p>
+   <div class="sign"><div>Prepared by</div><div>Driver / Transporter</div><div>Receiver's sign &amp; stamp</div></div>`;
+  window.print();
+}
+// ---- Export (respects current filters) ----
+function stockRows(){
+  const q=$("#q").value.toLowerCase(),ft=$("#fType").value,fl=$("#fLow").checked;
+  return [["SKU","Fabric","Type","Stock (m)","Reorder at","Rate (INR/m)","Stock value (INR)","Low stock"],
+    ...S.items.filter(i=>(!ft||i.type===ft)&&(!fl||isLow(i))&&(i.name+i.sku+i.type).toLowerCase().includes(q))
+    .map(i=>[i.sku,i.name,i.type,i.stock,i.reorder,i.rate,i.stock*i.rate,isLow(i)?"Yes":"No"])];
+}
+function orderRows(){
+  const fs=$("#fStatus").value,rows=[["Order","Date","Customer","City","Status","SKU","Fabric","Qty (m)","Rate (INR/m)","Amount (INR)"]];
+  S.orders.filter(o=>!fs||o.status===fs).forEach(o=>o.lines.forEach(l=>{
+    const it=find(l.sku)||{name:l.sku,rate:0};
+    rows.push(["#"+o.id,o.date,o.customer,o.city,o.status,l.sku,it.name,l.qty,it.rate,l.qty*it.rate]);
+  }));
+  return rows;
+}
+function download(blob,name){
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function toCSV(rows){
+  return "﻿"+rows.map(r=>r.map(v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")).join("\r\n");
+}
+document.addEventListener("click",e=>{
+  const kind=e.target.dataset.export; if(!kind) return;
+  const onStock=!$("#stock").classList.contains("hide"),d=today();
+  if(kind==="csv"){
+    download(new Blob([toCSV(onStock?stockRows():orderRows())],{type:"text/csv;charset=utf-8"}),(onStock?"stock-":"dispatch-")+d+".csv");
+  }else{
+    if(!window.XLSX){alert("Excel library could not load (check internet). Use CSV instead – it opens in Excel too.");return}
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(stockRows()),"Stock");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(orderRows()),"Dispatch");
+    XLSX.writeFile(wb,"textile-stock-dispatch-"+d+".xlsx");
+  }
+});
+let adjSku;
+$("#fAdj").onsubmit=e=>{e.preventDefault();const it=find(adjSku),d=+new FormData(e.target).get("delta");
+  if(it.stock+d<0){alert("Stock cannot go below zero.");return}
+  it.stock+=d;save();render();document.querySelector("#mAdj").classList.remove("open")};
+$("#addItem").onclick=()=>{$("#fItem").reset();open("#mItem")};
+$("#fItem").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  if(find(d.sku)){alert("SKU already exists.");return}
+  S.items.push({sku:d.sku,name:d.name,type:d.type,color:d.color,stock:+d.stock,reorder:+d.reorder,rate:+d.rate});
+  save();render();$("#mItem").classList.remove("open")};
+function addLine(){
+  const div=document.createElement("div");div.className="row";
+  div.innerHTML=`<select class="lSku" style="flex:2">${S.items.map(i=>`<option value="${esc(i.sku)}">${esc(i.name)} (${nums(i.stock)} m)</option>`).join("")}</select>
+  <input class="lQty" type="number" min="1" placeholder="Qty (m)" required style="flex:1">
+  <button type="button" class="s" data-rm title="Remove">✕</button>`;
+  $("#oLines").appendChild(div);
+}
+$("#addLine").onclick=addLine;
+$("#oLines").addEventListener("click",e=>{
+  if(e.target.hasAttribute("data-rm")&&$("#oLines").children.length>1)e.target.parentElement.remove();
+});
+$("#addOrder").onclick=()=>{
+  $("#fOrder").reset();$("#oErr").textContent="";$("#oLines").innerHTML="";addLine();open("#mOrder")};
+$("#fOrder").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  const lines=[];
+  document.querySelectorAll("#oLines .row").forEach(r=>{ // merge duplicate fabrics
+    const sku=r.querySelector(".lSku").value,qty=+r.querySelector(".lQty").value,ex=lines.find(l=>l.sku===sku);
+    ex?ex.qty+=qty:lines.push({sku,qty});
+  });
+  for(const l of lines){const it=find(l.sku);
+    if(l.qty>it.stock){$("#oErr").textContent=it.name+": only "+nums(it.stock)+" m in stock.";return}}
+  S.orders.push({id:Math.max(1000,...S.orders.map(o=>o.id))+1,customer:d.customer,city:d.city,lines,status:"Pending",date:today()});
+  save();render();$("#mOrder").classList.remove("open")};
+render();
+</script>
+</body>
+</html>
