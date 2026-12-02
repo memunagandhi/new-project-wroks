@@ -37,6 +37,12 @@ class Logistics(unittest.TestCase):
         self.ship()
         self.assertEqual(self.q("SELECT COUNT(DISTINCT tracking_no) FROM shipments")[0], self.q("SELECT COUNT(*) FROM shipments")[0])
 
+    def test_weight_is_shown_as_a_plain_number_not_as_money(self):
+        self.ship(weight_kg="250.5")
+        page = self.a.get("/e/shipments/").get_data(as_text=True)
+        self.assertIn("250.5", page)
+        self.assertNotRegex(page, r"[₹$£€]\s?250")
+
     def test_validation_rules(self):
         self.assertIn("different hub", self.ship(destination_hub_id="1").get_data(as_text=True))
         self.assertIn("maintenance", self.ship(vehicle_id="3").get_data(as_text=True))                 # vehicle 3 is in maintenance

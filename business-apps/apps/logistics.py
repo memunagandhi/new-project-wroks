@@ -166,7 +166,7 @@ SPEC = {
                                  {"name": "sender_name", "label": "Sender", "type": "text", "required": True, "max": 80}, {"name": "receiver_name", "label": "Receiver", "type": "text", "required": True, "max": 80},
                                  {"name": "receiver_phone", "label": "Receiver phone", "type": "phone", "required": True},
                                  {"name": "origin_hub_id", "label": "Origin hub", "type": "fk", "to": "hubs", "show": "name", "required": True}, {"name": "destination_hub_id", "label": "Destination hub", "type": "fk", "to": "hubs", "show": "name", "required": True},
-                                 {"name": "weight_kg", "label": "Weight (kg)", "type": "money", "required": True, "min": 0.1, "max": 40000},
+                                 {"name": "weight_kg", "label": "Weight (kg)", "type": "float", "required": True, "min": 0.1, "max": 40000},
                                  {"name": "status", "type": "choice", "choices": ["Created", "Picked up", "In transit", "Out for delivery", "Delivered", "Exception", "Returned"], "default": "Created", "required": True, "readonly": True},
                                  {"name": "vehicle_id", "label": "Vehicle", "type": "fk", "to": "vehicles", "show": "reg_no"}, {"name": "driver_id", "label": "Driver", "type": "fk", "to": "drivers", "show": "name"},
                                  {"name": "promised_by", "label": "Promised by", "type": "date"}, {"name": "delivered_at", "type": "text", "hidden": True}, {"name": "notes", "type": "textarea", "max": 300}],
