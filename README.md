@@ -13,3 +13,5 @@ Sample concept projects (single-file dashboards and tools). Open any `index.html
 | `parts-catalogue-app` | Next.js full-stack parts catalogue: SQLite database, admin login, quote emails (needs a Node server, see its README) |
 | `topic-clusters` | Two content clusters (inventory software, home renovation) with a build and link audit |
 | `clinic-local-seo` | Local SEO structure for a clinic: branch pages, location data checklist, profile audit |
+| `gym-crm` | Gym member CRM dashboard (dark theme, Core/Pro/Elite tiers, CSV export, localStorage) |
+| `equipment-rental-locations` | Location page architecture for an equipment rental company: page rules, briefs, link audit |

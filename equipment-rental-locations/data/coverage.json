@@ -1,0 +1,93 @@
+{
+  "domain": "https://www.example-hire.co.uk",
+  "company": { "name": "Ridgeway Equipment Hire", "phone": "+44 113 496 0300" },
+  "rules": {
+    "_doc": "A city gets its own page if it has a depot, OR has at least minMonthlyEnquiries AND at least minUniqueFacts filled-in local facts. Everything else is listed on its region page only.",
+    "minMonthlyEnquiries": 25,
+    "minUniqueFacts": 3,
+    "minNeighbourLinks": 2,
+    "nearDuplicateThreshold": 0.6
+  },
+  "categories": [
+    { "slug": "excavators", "name": "Excavators", "blurb": "Mini and midi excavators for groundworks, drainage and landscaping." },
+    { "slug": "scaffolding", "name": "Scaffolding", "blurb": "Tube-and-fitting and system scaffold for access during building and repair work." },
+    { "slug": "generators", "name": "Generators", "blurb": "Site and event generators for temporary power." },
+    { "slug": "access-platforms", "name": "Access platforms", "blurb": "Scissor lifts and boom lifts for work at height." },
+    { "slug": "compaction", "name": "Compaction equipment", "blurb": "Plate compactors and rollers for groundworks." }
+  ],
+  "regions": [
+    { "slug": "west-yorkshire", "name": "West Yorkshire", "intro": "Our main depots are in West Yorkshire, so most equipment can be collected or delivered the same day." },
+    { "slug": "south-yorkshire", "name": "South Yorkshire", "intro": "Sheffield is our depot for South Yorkshire and the Peak District edge." },
+    { "slug": "north-yorkshire", "name": "North Yorkshire", "intro": "We serve North Yorkshire by delivery from our Leeds and Sheffield depots." }
+  ],
+  "cities": [
+    {
+      "slug": "leeds", "name": "Leeds", "region": "west-yorkshire", "enquiries": 140,
+      "depot": { "address": "Unit 4, Hunslet Trade Park, Leeds LS10 1AB", "hours": "Mon–Fri 07:00–17:30, Sat 08:00–12:00", "phone": "+44 113 496 0301" },
+      "neighbours": ["bradford", "wakefield", "harrogate", "york"],
+      "availability": { "excavators": ["In stock at depot", "Same day"], "scaffolding": ["In stock at depot", "Same day"], "generators": ["In stock at depot", "Same day"], "access-platforms": ["In stock at depot", "Next day"], "compaction": ["In stock at depot", "Same day"] },
+      "localNote": "Most Leeds jobs are inner-city refurbishments and drainage repairs, where compact excavators and plate compactors are the most requested items.",
+      "localJobs": ["Basement and cellar works in older terraced streets", "Drainage repairs", "Temporary power for city-centre events"],
+      "accessNote": "Some city-centre streets have width and weight limits, so we confirm the delivery vehicle size when you book."
+    },
+    {
+      "slug": "bradford", "name": "Bradford", "region": "west-yorkshire", "enquiries": 85,
+      "depot": { "address": "12 Canal Wharf, Bradford BD1 4XX", "hours": "Mon–Fri 07:30–17:00", "phone": "+44 1274 555 010" },
+      "neighbours": ["leeds", "huddersfield"],
+      "availability": { "excavators": ["In stock at depot", "Same day"], "scaffolding": ["In stock at depot", "Same day"], "generators": ["In stock at depot", "Next day"], "access-platforms": ["Delivered from Leeds depot", "Next day"], "compaction": ["In stock at depot", "Same day"] },
+      "localNote": "Bradford's stone-built mills and terraces drive demand for scaffolding and access platforms during restoration work.",
+      "localJobs": ["Mill conversion and restoration", "Roof and chimney repairs on terraces"],
+      "accessNote": "Steep side streets around Manningham and Great Horton can limit the size of delivery lorry."
+    },
+    {
+      "slug": "sheffield", "name": "Sheffield", "region": "south-yorkshire", "enquiries": 95,
+      "depot": { "address": "Unit 9, Attercliffe Road Industrial Estate, Sheffield S9 3AB", "hours": "Mon–Fri 07:00–17:30, Sat 08:00–12:00", "phone": "+44 114 555 0123" },
+      "neighbours": ["rotherham"],
+      "availability": { "excavators": ["In stock at depot", "Same day"], "scaffolding": ["In stock at depot", "Next day"], "generators": ["In stock at depot", "Same day"], "access-platforms": ["In stock at depot", "Same day"], "compaction": ["In stock at depot", "Same day"] },
+      "localNote": "Sheffield's steep gradients mean we advise on machine stability and towing for hillside sites.",
+      "localJobs": ["Hillside groundworks and retaining walls", "Industrial site maintenance"],
+      "accessNote": "Hillside delivery points may need a smaller lorry; tell us the postcode when booking."
+    },
+    {
+      "slug": "york", "name": "York", "region": "north-yorkshire", "enquiries": 60,
+      "depot": null, "deliveryFrom": "Leeds",
+      "neighbours": ["leeds", "harrogate"],
+      "availability": { "excavators": ["Delivered from Leeds depot", "Next day"], "scaffolding": ["Delivered from Leeds depot", "Next day"], "generators": ["Delivered from Leeds depot", "Same day"], "access-platforms": ["Delivered from Leeds depot", "Next day"], "compaction": ["Delivered from Leeds depot", "Next day"] },
+      "localNote": "Work inside York's historic centre often needs permission for vehicle access and restricted delivery hours.",
+      "localJobs": ["Listed building repairs", "Event power for festivals and markets"],
+      "accessNote": "The city walls area has restricted vehicle hours, so deliveries are booked in advance."
+    },
+    {
+      "slug": "harrogate", "name": "Harrogate", "region": "north-yorkshire", "enquiries": 32,
+      "depot": null, "deliveryFrom": "Leeds",
+      "neighbours": ["leeds", "york"],
+      "availability": { "excavators": ["Delivered from Leeds depot", "Next day"], "scaffolding": ["Delivered from Leeds depot", "Next day"], "generators": ["Delivered from Leeds depot", "Same day"], "access-platforms": ["Delivered from Leeds depot", "Next day"], "compaction": ["Delivered from Leeds depot", "Next day"] },
+      "localNote": "Victorian townhouses near the Stray often need scaffolding for stonework and roof repairs.",
+      "localJobs": ["Stonework and roof repairs", "Garden and drainage works"],
+      "accessNote": "Parking restrictions in the town centre mean we agree a delivery window with you."
+    },
+    {
+      "slug": "wakefield", "name": "Wakefield", "region": "west-yorkshire", "enquiries": 18,
+      "depot": null, "deliveryFrom": "Leeds",
+      "neighbours": ["leeds"],
+      "availability": { "excavators": ["Delivered from Leeds depot", "Same day"], "scaffolding": ["Delivered from Leeds depot", "Same day"], "generators": ["Delivered from Leeds depot", "Same day"], "access-platforms": ["Delivered from Leeds depot", "Next day"], "compaction": ["Delivered from Leeds depot", "Same day"] },
+      "localNote": "", "localJobs": [], "accessNote": ""
+    },
+    {
+      "slug": "huddersfield", "name": "Huddersfield", "region": "west-yorkshire", "enquiries": 20,
+      "depot": null, "deliveryFrom": "Bradford",
+      "neighbours": ["bradford"],
+      "availability": { "excavators": ["Delivered from Bradford depot", "Next day"], "scaffolding": ["Delivered from Bradford depot", "Next day"], "generators": ["Delivered from Bradford depot", "Next day"], "access-platforms": ["Delivered from Leeds depot", "Next day"], "compaction": ["Delivered from Bradford depot", "Next day"] },
+      "localNote": "Stone terraces and hillside plots are common here.", "localJobs": [], "accessNote": ""
+    },
+    {
+      "slug": "rotherham", "name": "Rotherham", "region": "south-yorkshire", "enquiries": 30,
+      "depot": null, "deliveryFrom": "Sheffield",
+      "neighbours": ["sheffield"],
+      "availability": { "excavators": ["Delivered from Sheffield depot", "Same day"], "scaffolding": ["Delivered from Sheffield depot", "Next day"], "generators": ["Delivered from Sheffield depot", "Same day"], "access-platforms": ["Delivered from Sheffield depot", "Next day"], "compaction": ["Delivered from Sheffield depot", "Same day"] },
+      "localNote": "Rotherham jobs are mostly commercial and industrial units near the M1, where generators and access platforms are requested most.",
+      "localJobs": ["Warehouse and unit maintenance", "Temporary power for industrial sites"],
+      "accessNote": "Industrial estates usually allow full-size lorry access, with gate times confirmed at booking."
+    }
+  ]
+}
